@@ -1,0 +1,2532 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+        content="HTML Master Academy - جميع دروس HTML">
+
+    <title>الدروس | HTML Master Academy 🚀</title>
+
+
+    <!-- =====================================================
+         FIREBASE
+    ====================================================== -->
+
+    <script type="module">
+
+        import { initializeApp }
+        from "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+        import {
+            getAuth,
+            onAuthStateChanged
+        }
+        from "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+        import {
+            getFirestore,
+            doc,
+            getDoc,
+            setDoc
+        }
+        from "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+        /* Firebase Configuration */
+
+        const firebaseConfig = {
+
+            apiKey: "AIzaSyC20M4Hy2vTBI_kzygUlZbQNez9CliFz3I",
+
+            authDomain: "html-master-academy.firebaseapp.com",
+
+            projectId: "html-master-academy",
+
+            storageBucket: "html-master-academy.firebasestorage.app",
+
+            messagingSenderId: "785265810868",
+
+            appId: "1:785265810868:web:c78627e96898b15aaca6e1",
+
+            measurementId: "G-1283VTPB5W"
+
+        };
+
+
+        /* Initialize Firebase */
+
+        const app = initializeApp(firebaseConfig);
+
+        const auth = getAuth(app);
+
+        const db = getFirestore(app);
+
+
+        /* Make Firebase available to the page */
+
+        window.firebaseAuth = auth;
+
+        window.firebaseDB = db;
+
+        window.firebaseDoc = doc;
+
+        window.firebaseGetDoc = getDoc;
+
+        window.firebaseSetDoc = setDoc;
+
+
+        /* Listen for login */
+
+        onAuthStateChanged(auth, async (user) => {
+
+            window.currentFirebaseUser = user;
+
+            if (user) {
+
+                await loadFirebaseProgress(user);
+
+            } else {
+
+                loadLocalProgress();
+
+            }
+
+        });
+
+
+        /* =====================================================
+           LOAD FIREBASE PROGRESS
+        ====================================================== */
+
+        async function loadFirebaseProgress(user) {
+
+            try {
+
+                const userRef = doc(db, "users", user.uid);
+
+                const snapshot = await getDoc(userRef);
+
+
+                if (snapshot.exists()) {
+
+                    const data = snapshot.data();
+
+
+                    let currentLesson =
+                        Number(data.currentLesson) || 1;
+
+
+                    let completedLessons =
+                        Number(data.completedLessons) || 0;
+
+
+                    if (currentLesson < 1) {
+                        currentLesson = 1;
+                    }
+
+                    if (currentLesson > 20) {
+                        currentLesson = 20;
+                    }
+
+
+                    window.currentLesson = currentLesson;
+
+                    window.completedLessons = completedLessons;
+
+
+                } else {
+
+                    window.currentLesson = 1;
+
+                    window.completedLessons = 0;
+
+
+                    await setDoc(
+
+                        userRef,
+
+                        {
+
+                            currentLesson: 1,
+
+                            completedLessons: 0,
+
+                            progress: 0,
+
+                            name: user.displayName || "",
+
+                            email: user.email || ""
+
+                        },
+
+                        { merge: true }
+
+                    );
+
+                }
+
+
+                updatePage();
+
+
+            } catch (error) {
+
+                console.error(
+                    "Firebase progress error:",
+                    error
+                );
+
+                loadLocalProgress();
+
+            }
+
+        }
+
+
+        /* =====================================================
+           LOAD LOCAL PROGRESS
+        ====================================================== */
+
+        function loadLocalProgress() {
+
+            const savedLesson =
+                Number(
+                    localStorage.getItem(
+                        "htmlAcademyCurrentLesson"
+                    )
+                ) || 1;
+
+
+            const savedCompleted =
+                Number(
+                    localStorage.getItem(
+                        "htmlAcademyCompletedLessons"
+                    )
+                ) || 0;
+
+
+            window.currentLesson =
+                Math.min(
+                    Math.max(savedLesson, 1),
+                    20
+                );
+
+
+            window.completedLessons =
+                Math.min(
+                    Math.max(savedCompleted, 0),
+                    20
+                );
+
+
+            updatePage();
+
+        }
+
+
+        /* =====================================================
+           UPDATE PAGE
+        ====================================================== */
+
+        window.updatePage = function () {
+
+            if (
+                typeof window.currentLesson !==
+                "number"
+            ) {
+
+                window.currentLesson = 1;
+
+            }
+
+
+            if (
+                typeof window.completedLessons !==
+                "number"
+            ) {
+
+                window.completedLessons = 0;
+
+            }
+
+
+            renderLessons();
+
+            updateProgress();
+
+            updateContinueButton();
+
+            updateUserArea();
+
+        };
+
+
+        /* =====================================================
+           RENDER LESSONS
+        ====================================================== */
+
+        function renderLessons() {
+
+            const container =
+                document.getElementById(
+                    "lessonsContainer"
+                );
+
+
+            if (!container) {
+                return;
+            }
+
+
+            container.innerHTML = "";
+
+
+            for (
+                let i = 1;
+                i <= 20;
+                i++
+            ) {
+
+
+                /*
+                   الدرس متاح إذا كان:
+                   - الدرس الحالي
+                   - أو درس سابق مكتمل
+                */
+
+                const unlocked =
+                    i <= window.currentLesson;
+
+
+                const completed =
+                    i < window.currentLesson;
+
+
+                const card =
+                    document.createElement("div");
+
+
+                card.className =
+                    "lesson-card";
+
+
+                if (unlocked) {
+
+                    card.classList.add(
+                        "unlocked"
+                    );
+
+                } else {
+
+                    card.classList.add(
+                        "locked"
+                    );
+
+                }
+
+
+                if (completed) {
+
+                    card.classList.add(
+                        "completed"
+                    );
+
+                }
+
+
+                let icon = "🔒";
+
+
+                if (completed) {
+
+                    icon = "✅";
+
+                } else if (unlocked) {
+
+                    icon = "📖";
+
+                }
+
+
+                card.innerHTML = `
+
+                    <div class="lesson-number">
+                        ${i}
+                    </div>
+
+                    <div class="lesson-info">
+
+                        <h3>
+                            الدرس ${i}
+                        </h3>
+
+                        <p>
+                            ${getLessonTitle(i)}
+                        </p>
+
+                    </div>
+
+                    <div class="lesson-status">
+                        ${icon}
+                    </div>
+
+                `;
+
+
+                card.addEventListener(
+                    "click",
+                    () => {
+
+                        if (unlocked) {
+
+                            openLesson(i);
+
+                        } else {
+
+                            showLockedMessage(i);
+
+                        }
+
+                    }
+                );
+
+
+                container.appendChild(card);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           LESSON TITLES
+        ====================================================== */
+
+        function getLessonTitle(number) {
+
+            const titles = {
+
+                1: "مقدمة في HTML",
+
+                2: "العناوين والنصوص",
+
+                3: "الصور في HTML",
+
+                4: "الروابط",
+
+                5: "القوائم",
+
+                6: "الجداول",
+
+                7: "النماذج",
+
+                8: "المدخلات Forms",
+
+                9: "الأزرار",
+
+                10: "الـ Semantic HTML",
+
+                11: "Div و Span",
+
+                12: "الفيديو والصوت",
+
+                13: "التعليقات",
+
+                14: "الخصائص Attributes",
+
+                15: "تنظيم صفحة HTML",
+
+                16: "HTML5",
+
+                17: "Meta Tags",
+
+                18: "ربط CSS مع HTML",
+
+                19: "ربط JavaScript مع HTML",
+
+                20: "مراجعة HTML الشاملة"
+
+            };
+
+
+            return (
+                titles[number] ||
+                `تعلم أساسيات HTML - الدرس ${number}`
+            );
+
+        }
+
+
+        /* =====================================================
+           OPEN LESSON
+        ====================================================== */
+
+        function openLesson(number) {
+
+            const lessonURL =
+                `Lessons/lesson${number}.html`;
+
+
+            /*
+               لو الطالب غير مسجل دخول:
+               نسمح له بالدخول عادي.
+            */
+
+            if (!window.currentFirebaseUser) {
+
+                showLoginReminder();
+
+            }
+
+
+            setTimeout(() => {
+
+                window.location.href =
+                    lessonURL;
+
+            }, 350);
+
+        }
+
+
+        /* =====================================================
+           LOCKED MESSAGE
+        ====================================================== */
+
+        function showLockedMessage(number) {
+
+            const previous =
+                number - 1;
+
+
+            showToast(
+
+                `🔒 يجب إكمال الدرس ${previous} أولًا`,
+
+                "error"
+
+            );
+
+        }
+
+
+        /* =====================================================
+           LOGIN REMINDER
+        ====================================================== */
+
+        function showLoginReminder() {
+
+            showToast(
+
+                "💡 سجّل الدخول لحفظ تقدمك في Firebase",
+
+                "info"
+
+            );
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ====================================================== */
+
+        function showToast(
+            message,
+            type = "info"
+        ) {
+
+            const old =
+                document.querySelector(
+                    ".academy-toast"
+                );
+
+
+            if (old) {
+                old.remove();
+            }
+
+
+            const toast =
+                document.createElement("div");
+
+
+            toast.className =
+                `academy-toast ${type}`;
+
+
+            toast.innerHTML = `
+
+                <span class="toast-icon">
+                    ${
+                        type === "error"
+                        ? "🔒"
+                        : "💡"
+                    }
+                </span>
+
+                <span>
+                    ${message}
+                </span>
+
+            `;
+
+
+            document.body.appendChild(toast);
+
+
+            setTimeout(() => {
+
+                toast.classList.add(
+                    "hide"
+                );
+
+
+                setTimeout(() => {
+
+                    toast.remove();
+
+                }, 300);
+
+
+            }, 2800);
+
+        }
+
+
+        /* =====================================================
+           PROGRESS BAR
+        ====================================================== */
+
+        function updateProgress() {
+
+            const completed =
+                window.completedLessons || 0;
+
+
+            const percentage =
+                Math.round(
+                    (completed / 20) * 100
+                );
+
+
+            const bar =
+                document.getElementById(
+                    "progressBar"
+                );
+
+
+            const text =
+                document.getElementById(
+                    "progressText"
+                );
+
+
+            if (bar) {
+
+                bar.style.width =
+                    `${percentage}%`;
+
+            }
+
+
+            if (text) {
+
+                text.textContent =
+                    `${completed} / 20 درس`;
+
+            }
+
+
+            const percentageText =
+                document.getElementById(
+                    "percentage"
+                );
+
+
+            if (percentageText) {
+
+                percentageText.textContent =
+                    `${percentage}%`;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           CONTINUE BUTTON
+        ====================================================== */
+
+        function updateContinueButton() {
+
+            const button =
+                document.getElementById(
+                    "continueButton"
+                );
+
+
+            const number =
+                window.currentLesson || 1;
+
+
+            if (!button) {
+                return;
+            }
+
+
+            button.innerHTML = `
+
+                <span>🚀</span>
+
+                <span>
+                    متابعة الدرس ${number}
+                </span>
+
+                <span>←</span>
+
+            `;
+
+
+            button.onclick = () => {
+
+                openLesson(number);
+
+            };
+
+        }
+
+
+        /* =====================================================
+           USER AREA
+        ====================================================== */
+
+        function updateUserArea() {
+
+            const userArea =
+                document.getElementById(
+                    "userArea"
+                );
+
+
+            if (!userArea) {
+                return;
+            }
+
+
+            if (window.currentFirebaseUser) {
+
+                const user =
+                    window.currentFirebaseUser;
+
+
+                const name =
+                    user.displayName ||
+                    user.email?.split("@")[0] ||
+                    "الطالب";
+
+
+                userArea.innerHTML = `
+
+                    <div class="user-badge">
+
+                        <span class="user-icon">
+                            👤
+                        </span>
+
+                        <span>
+                            ${escapeHTML(name)}
+                        </span>
+
+                    </div>
+
+                `;
+
+            } else {
+
+                userArea.innerHTML = `
+
+                    <a
+                        href="login.html"
+                        class="login-small"
+                    >
+                        🔐 تسجيل الدخول
+                    </a>
+
+                `;
+
+            }
+
+        }
+
+
+        /* =====================================================
+           ESCAPE HTML
+        ====================================================== */
+
+        function escapeHTML(text) {
+
+            const div =
+                document.createElement("div");
+
+            div.textContent = text;
+
+            return div.innerHTML;
+
+        }
+
+
+        /* =====================================================
+           SAVE PROGRESS
+        ====================================================== */
+
+        window.saveLessonProgress =
+            async function (
+                completedLesson
+            ) {
+
+                completedLesson =
+                    Number(completedLesson);
+
+
+                if (
+                    completedLesson < 1 ||
+                    completedLesson > 20
+                ) {
+
+                    return;
+
+                }
+
+
+                /*
+                   الدرس التالي
+                */
+
+                const nextLesson =
+                    Math.min(
+                        completedLesson + 1,
+                        20
+                    );
+
+
+                /*
+                   عدد الدروس المكتملة
+                */
+
+                const completed =
+                    Math.max(
+                        window.completedLessons || 0,
+                        completedLesson
+                    );
+
+
+                window.completedLessons =
+                    completed;
+
+
+                window.currentLesson =
+                    nextLesson;
+
+
+                /*
+                   حفظ محلي
+                */
+
+                localStorage.setItem(
+
+                    "htmlAcademyCurrentLesson",
+
+                    String(nextLesson)
+
+                );
+
+
+                localStorage.setItem(
+
+                    "htmlAcademyCompletedLessons",
+
+                    String(completed)
+
+                );
+
+
+                /*
+                   لو الطالب مسجل دخول
+                   نحفظ في Firebase
+                */
+
+                const user =
+                    window.currentFirebaseUser;
+
+
+                if (user) {
+
+                    try {
+
+                        const userRef =
+                            doc(
+                                db,
+                                "users",
+                                user.uid
+                            );
+
+
+                        const progress =
+                            Math.round(
+                                (completed / 20) * 100
+                            );
+
+
+                        await setDoc(
+
+                            userRef,
+
+                            {
+
+                                currentLesson:
+                                    nextLesson,
+
+                                completedLessons:
+                                    completed,
+
+                                progress:
+                                    progress,
+
+                                name:
+                                    user.displayName ||
+                                    "",
+
+                                email:
+                                    user.email ||
+                                    ""
+
+                            },
+
+                            {
+                                merge: true
+                            }
+
+                        );
+
+
+                        console.log(
+                            "Progress saved to Firebase"
+                        );
+
+
+                    } catch (error) {
+
+                        console.error(
+                            "Could not save progress:",
+                            error
+                        );
+
+                    }
+
+                }
+
+
+                updatePage();
+
+            };
+
+
+        /* =====================================================
+           THEME
+        ====================================================== */
+
+        window.toggleTheme =
+            function () {
+
+                const current =
+                    localStorage.getItem(
+                        "academyTheme"
+                    );
+
+
+                if (current === "light") {
+
+                    document.body.classList.add(
+                        "dark"
+                    );
+
+
+                    localStorage.setItem(
+                        "academyTheme",
+                        "dark"
+                    );
+
+
+                } else {
+
+                    document.body.classList.remove(
+                        "dark"
+                    );
+
+
+                    localStorage.setItem(
+                        "academyTheme",
+                        "light"
+                    );
+
+                }
+
+            };
+
+
+        /* =====================================================
+           LOAD THEME
+        ====================================================== */
+
+        const savedTheme =
+            localStorage.getItem(
+                "academyTheme"
+            );
+
+
+        if (savedTheme === "dark") {
+
+            document.documentElement
+                .classList.add("dark");
+
+        }
+
+
+        window.addEventListener(
+            "DOMContentLoaded",
+            () => {
+
+                if (
+                    localStorage.getItem(
+                        "academyTheme"
+                    ) === "dark"
+                ) {
+
+                    document.body.classList.add(
+                        "dark"
+                    );
+
+                }
+
+
+                renderLessons();
+
+                updateProgress();
+
+                updateContinueButton();
+
+            }
+        );
+
+    </script>
+
+
+    <!-- =====================================================
+         CSS
+    ====================================================== -->
+
+    <style>
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        :root {
+
+            --bg:
+                #f5f7fb;
+
+            --card:
+                #ffffff;
+
+            --text:
+                #111827;
+
+            --muted:
+                #6b7280;
+
+            --border:
+                #e5e7eb;
+
+            --primary:
+                #2563eb;
+
+            --primary-dark:
+                #1d4ed8;
+
+            --shadow:
+                0 15px 40px rgba(
+                    15,
+                    23,
+                    42,
+                    .08
+                );
+
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            font-family:
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Tahoma,
+                Arial,
+                sans-serif;
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(
+                        37,
+                        99,
+                        235,
+                        .12
+                    ),
+                    transparent 35%
+                ),
+                var(--bg);
+
+            color:
+                var(--text);
+
+            transition:
+                background .35s ease,
+                color .35s ease;
+
+        }
+
+
+        /* =====================================================
+           DARK MODE
+        ====================================================== */
+
+        body.dark {
+
+            --bg:
+                #070b16;
+
+            --card:
+                #101827;
+
+            --text:
+                #f8fafc;
+
+            --muted:
+                #94a3b8;
+
+            --border:
+                #1e293b;
+
+            --shadow:
+                0 20px 50px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    .30
+                );
+
+            background:
+                radial-gradient(
+                    circle at top right,
+                    rgba(
+                        37,
+                        99,
+                        235,
+                        .16
+                    ),
+                    transparent 35%
+                ),
+                var(--bg);
+
+        }
+
+
+        /* =====================================================
+           HEADER
+        ====================================================== */
+
+        header {
+
+            position:
+                sticky;
+
+            top: 0;
+
+            z-index: 100;
+
+            height: 78px;
+
+            background:
+                rgba(
+                    255,
+                    255,
+                    255,
+                    .86
+                );
+
+            backdrop-filter:
+                blur(18px);
+
+            border-bottom:
+                1px solid var(--border);
+
+        }
+
+
+        body.dark header {
+
+            background:
+                rgba(
+                    7,
+                    11,
+                    22,
+                    .86
+                );
+
+        }
+
+
+        .header-inner {
+
+            max-width:
+                1200px;
+
+            height: 100%;
+
+            margin:
+                auto;
+
+            padding:
+                0 22px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            gap: 20px;
+
+        }
+
+
+        .logo {
+
+            font-size:
+                22px;
+
+            font-weight:
+                900;
+
+            letter-spacing:
+                -.5px;
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap: 9px;
+
+        }
+
+
+        .logo span {
+
+            font-size:
+                25px;
+
+        }
+
+
+        .header-actions {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap: 10px;
+
+        }
+
+
+        .user-badge {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap: 8px;
+
+            padding:
+                9px 15px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                999px;
+
+            background:
+                var(--card);
+
+            box-shadow:
+                0 5px 18px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    .05
+                );
+
+            font-weight:
+                700;
+
+            font-size:
+                14px;
+
+        }
+
+
+        .user-icon {
+
+            width:
+                30px;
+
+            height:
+                30px;
+
+            border-radius:
+                50%;
+
+            display:
+                grid;
+
+            place-items:
+                center;
+
+            background:
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .12
+                );
+
+        }
+
+
+        .login-small {
+
+            text-decoration:
+                none;
+
+            color:
+                var(--primary);
+
+            font-weight:
+                800;
+
+            padding:
+                9px 14px;
+
+            border-radius:
+                12px;
+
+            background:
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .09
+                );
+
+        }
+
+
+        .theme-button {
+
+            width:
+                43px;
+
+            height:
+                43px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                13px;
+
+            background:
+                var(--card);
+
+            color:
+                var(--text);
+
+            cursor:
+                pointer;
+
+            font-size:
+                19px;
+
+            transition:
+                .25s ease;
+
+        }
+
+
+        .theme-button:hover {
+
+            transform:
+                translateY(-2px);
+
+            box-shadow:
+                var(--shadow);
+
+        }
+
+
+        /* =====================================================
+           MAIN
+        ====================================================== */
+
+        main {
+
+            width:
+                min(
+                    1200px,
+                    calc(
+                        100% - 32px
+                    )
+                );
+
+            margin:
+                auto;
+
+            padding:
+                55px 0 80px;
+
+        }
+
+
+        .hero {
+
+            text-align:
+                center;
+
+            margin-bottom:
+                35px;
+
+        }
+
+
+        .hero-badge {
+
+            display:
+                inline-flex;
+
+            align-items:
+                center;
+
+            gap: 7px;
+
+            padding:
+                8px 15px;
+
+            border-radius:
+                999px;
+
+            background:
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .10
+                );
+
+            color:
+                var(--primary);
+
+            font-weight:
+                800;
+
+            font-size:
+                13px;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                clamp(
+                    32px,
+                    5vw,
+                    52px
+                );
+
+            line-height:
+                1.15;
+
+            font-weight:
+                950;
+
+            margin-bottom:
+                12px;
+
+        }
+
+
+        .hero h1 span {
+
+            color:
+                var(--primary);
+
+        }
+
+
+        .hero p {
+
+            color:
+                var(--muted);
+
+            font-size:
+                17px;
+
+        }
+
+
+        /* =====================================================
+           PROGRESS
+        ====================================================== */
+
+        .progress-card {
+
+            background:
+                var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                24px;
+
+            padding:
+                25px;
+
+            box-shadow:
+                var(--shadow);
+
+            margin-bottom:
+                30px;
+
+        }
+
+
+        .progress-top {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            align-items:
+                center;
+
+            margin-bottom:
+                15px;
+
+        }
+
+
+        .progress-title {
+
+            font-weight:
+                900;
+
+            font-size:
+                17px;
+
+        }
+
+
+        #percentage {
+
+            color:
+                var(--primary);
+
+            font-weight:
+                900;
+
+        }
+
+
+        .progress-track {
+
+            height:
+                12px;
+
+            border-radius:
+                999px;
+
+            background:
+                var(--border);
+
+            overflow:
+                hidden;
+
+        }
+
+
+        #progressBar {
+
+            height:
+                100%;
+
+            width:
+                0%;
+
+            border-radius:
+                inherit;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    #2563eb,
+                    #06b6d4
+                );
+
+            transition:
+                width .6s
+                cubic-bezier(
+                    .2,
+                    .8,
+                    .2,
+                    1
+                );
+
+        }
+
+
+        .progress-bottom {
+
+            display:
+                flex;
+
+            justify-content:
+                space-between;
+
+            margin-top:
+                12px;
+
+            color:
+                var(--muted);
+
+            font-size:
+                13px;
+
+        }
+
+
+        /* =====================================================
+           CONTINUE
+        ====================================================== */
+
+        #continueButton {
+
+            width:
+                100%;
+
+            border:
+                0;
+
+            border-radius:
+                18px;
+
+            padding:
+                17px 20px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #2563eb,
+                    #1d4ed8
+                );
+
+            color:
+                white;
+
+            font-size:
+                17px;
+
+            font-weight:
+                900;
+
+            cursor:
+                pointer;
+
+            display:
+                flex;
+
+            justify-content:
+                center;
+
+            align-items:
+                center;
+
+            gap:
+                12px;
+
+            box-shadow:
+                0 15px 30px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .25
+                );
+
+            transition:
+                .25s ease;
+
+            margin-bottom:
+                35px;
+
+        }
+
+
+        #continueButton:hover {
+
+            transform:
+                translateY(-3px);
+
+            box-shadow:
+                0 20px 40px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .32
+                );
+
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ====================================================== */
+
+        .section-title {
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                space-between;
+
+            margin-bottom:
+                20px;
+
+        }
+
+
+        .section-title h2 {
+
+            font-size:
+                25px;
+
+            font-weight:
+                950;
+
+        }
+
+
+        #progressText {
+
+            color:
+                var(--muted);
+
+            font-weight:
+                700;
+
+        }
+
+
+        /* =====================================================
+           LESSONS GRID
+        ====================================================== */
+
+        .lessons-grid {
+
+            display:
+                grid;
+
+            grid-template-columns:
+                repeat(
+                    4,
+                    1fr
+                );
+
+            gap:
+                18px;
+
+        }
+
+
+        .lesson-card {
+
+            min-height:
+                145px;
+
+            padding:
+                21px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                22px;
+
+            background:
+                var(--card);
+
+            box-shadow:
+                0 8px 25px
+                rgba(
+                    15,
+                    23,
+                    42,
+                    .05
+                );
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            gap:
+                15px;
+
+            position:
+                relative;
+
+            overflow:
+                hidden;
+
+            transition:
+                .28s ease;
+
+        }
+
+
+        .lesson-card.unlocked {
+
+            cursor:
+                pointer;
+
+        }
+
+
+        .lesson-card.unlocked:hover {
+
+            transform:
+                translateY(-6px);
+
+            border-color:
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .45
+                );
+
+            box-shadow:
+                0 18px 40px
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .12
+                );
+
+        }
+
+
+        .lesson-card.locked {
+
+            opacity:
+                .55;
+
+            cursor:
+                not-allowed;
+
+            filter:
+                grayscale(.35);
+
+        }
+
+
+        .lesson-card.completed {
+
+            border-color:
+                rgba(
+                    34,
+                    197,
+                    94,
+                    .25
+                );
+
+        }
+
+
+        .lesson-number {
+
+            min-width:
+                54px;
+
+            height:
+                54px;
+
+            border-radius:
+                16px;
+
+            display:
+                grid;
+
+            place-items:
+                center;
+
+            background:
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .10
+                );
+
+            color:
+                var(--primary);
+
+            font-size:
+                19px;
+
+            font-weight:
+                950;
+
+        }
+
+
+        .lesson-info {
+
+            flex:
+                1;
+
+            min-width:
+                0;
+
+        }
+
+
+        .lesson-info h3 {
+
+            font-size:
+                17px;
+
+            margin-bottom:
+                5px;
+
+            font-weight:
+                900;
+
+        }
+
+
+        .lesson-info p {
+
+            font-size:
+                12px;
+
+            line-height:
+                1.6;
+
+            color:
+                var(--muted);
+
+        }
+
+
+        .lesson-status {
+
+            font-size:
+                22px;
+
+        }
+
+
+        /* =====================================================
+           TOAST
+        ====================================================== */
+
+        .academy-toast {
+
+            position:
+                fixed;
+
+            top:
+                95px;
+
+            left:
+                50%;
+
+            transform:
+                translateX(-50%);
+
+            z-index:
+                9999;
+
+            min-width:
+                min(
+                    350px,
+                    calc(
+                        100% - 30px
+                    )
+                );
+
+            padding:
+                15px 20px;
+
+            border:
+                1px solid var(--border);
+
+            border-radius:
+                16px;
+
+            background:
+                var(--card);
+
+            color:
+                var(--text);
+
+            box-shadow:
+                0 20px 50px
+                rgba(
+                    0,
+                    0,
+                    0,
+                    .18
+                );
+
+            display:
+                flex;
+
+            align-items:
+                center;
+
+            justify-content:
+                center;
+
+            gap:
+                10px;
+
+            font-weight:
+                800;
+
+            animation:
+                toastIn .35s ease;
+
+        }
+
+
+        .academy-toast.error {
+
+            border-color:
+                rgba(
+                    239,
+                    68,
+                    68,
+                    .35
+                );
+
+        }
+
+
+        .academy-toast.info {
+
+            border-color:
+                rgba(
+                    37,
+                    99,
+                    235,
+                    .30
+                );
+
+        }
+
+
+        .academy-toast.hide {
+
+            opacity:
+                0;
+
+            transform:
+                translate(
+                    -50%,
+                    -15px
+                );
+
+        }
+
+
+        @keyframes toastIn {
+
+            from {
+
+                opacity:
+                    0;
+
+                transform:
+                    translate(
+                        -50%,
+                        -15px
+                    );
+
+            }
+
+            to {
+
+                opacity:
+                    1;
+
+                transform:
+                    translateX(-50%);
+
+            }
+
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ====================================================== */
+
+        footer {
+
+            border-top:
+                1px solid var(--border);
+
+            padding:
+                30px 20px;
+
+            text-align:
+                center;
+
+            color:
+                var(--muted);
+
+        }
+
+
+        footer strong {
+
+            display:
+                block;
+
+            color:
+                var(--text);
+
+            font-size:
+                19px;
+
+            margin-bottom:
+                7px;
+
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ====================================================== */
+
+        @media (max-width: 1000px) {
+
+            .lessons-grid {
+
+                grid-template-columns:
+                    repeat(
+                        3,
+                        1fr
+                    );
+
+            }
+
+        }
+
+
+        @media (max-width: 720px) {
+
+            header {
+
+                height:
+                    70px;
+
+            }
+
+
+            .logo {
+
+                font-size:
+                    18px;
+
+            }
+
+
+            .header-inner {
+
+                padding:
+                    0 14px;
+
+            }
+
+
+            .user-badge {
+
+                padding:
+                    7px 10px;
+
+            }
+
+
+            .user-badge span:last-child {
+
+                display:
+                    none;
+
+            }
+
+
+            main {
+
+                width:
+                    min(
+                        100% - 20px,
+                        600px
+                    );
+
+                padding-top:
+                    35px;
+
+            }
+
+
+            .lessons-grid {
+
+                grid-template-columns:
+                    repeat(
+                        2,
+                        1fr
+                    );
+
+                gap:
+                    12px;
+
+            }
+
+
+            .lesson-card {
+
+                min-height:
+                    125px;
+
+                padding:
+                    15px;
+
+            }
+
+
+            .lesson-number {
+
+                min-width:
+                    44px;
+
+                height:
+                    44px;
+
+            }
+
+        }
+
+
+        @media (max-width: 450px) {
+
+            .lessons-grid {
+
+                grid-template-columns:
+                    1fr;
+
+            }
+
+
+            .lesson-card {
+
+                min-height:
+                    105px;
+
+            }
+
+
+            .hero h1 {
+
+                font-size:
+                    34px;
+
+            }
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         HEADER
+    ====================================================== -->
+
+    <header>
+
+        <div class="header-inner">
+
+
+            <div class="logo">
+
+                <span>🚀</span>
+
+                HTML Master Academy
+
+            </div>
+
+
+            <div class="header-actions">
+
+
+                <div id="userArea">
+
+                    <a
+                        href="login.html"
+                        class="login-small"
+                    >
+                        🔐 تسجيل الدخول
+                    </a>
+
+                </div>
+
+
+                <button
+                    class="theme-button"
+                    onclick="toggleTheme()"
+                    title="تغيير الوضع"
+                >
+                    🌓
+                </button>
+
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+
+
+        <section class="hero">
+
+            <div class="hero-badge">
+
+                🎓 منصة HTML التعليمية
+
+            </div>
+
+
+            <h1>
+
+                دروس
+                <span>HTML</span>
+                الخاصة بك
+
+            </h1>
+
+
+            <p>
+
+                ابدأ من حيث توقفت وتعلم خطوة بخطوة 🚀
+
+            </p>
+
+        </section>
+
+
+
+        <!-- =================================================
+             PROGRESS
+        ================================================== -->
+
+        <section class="progress-card">
+
+            <div class="progress-top">
+
+                <div class="progress-title">
+
+                    📊 تقدمك في الكورس
+
+                </div>
+
+
+                <div id="percentage">
+
+                    0%
+
+                </div>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div
+                    id="progressBar"
+                    style="width:0%"
+                ></div>
+
+            </div>
+
+
+            <div class="progress-bottom">
+
+                <span>
+                    أكملت
+                    <span id="progressText">
+                        0 / 20 درس
+                    </span>
+                </span>
+
+
+                <span>
+                    استمر! 💪
+                </span>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CONTINUE
+        ================================================== -->
+
+        <button
+            id="continueButton"
+        >
+
+            🚀 متابعة الدرس 1 ←
+
+        </button>
+
+
+
+        <!-- =================================================
+             LESSONS TITLE
+        ================================================== -->
+
+        <div class="section-title">
+
+            <h2>
+                📚 جميع الدروس
+            </h2>
+
+        </div>
+
+
+
+        <!-- =================================================
+             LESSONS
+        ================================================== -->
+
+        <section
+            id="lessonsContainer"
+            class="lessons-grid"
+        >
+
+            <!-- JavaScript will create the 20 lessons -->
+
+        </section>
+
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer>
+
+        <strong>
+            HTML Master Academy 🚀
+        </strong>
+
+        تعلم HTML خطوة بخطوة من الصفر حتى الاحتراف.
+
+        <br><br>
+
+        HTML Master Academy © 2026
+
+    </footer>
+
+
+</body>
+
+</html>

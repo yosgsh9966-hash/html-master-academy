@@ -1,0 +1,2650 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0">
+
+<meta
+    name="description"
+    content="قائمة الطلاب المتفوقين - HTML Master Academy">
+
+<title>🏆 الطلاب المتفوقون | HTML Master Academy</title>
+
+
+<style>
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+
+}
+
+
+/* =====================================================
+   VARIABLES
+===================================================== */
+
+:root {
+
+    --bg-main: #070b14;
+    --bg-secondary: #0d1322;
+
+    --card: rgba(17, 24, 39, 0.82);
+
+    --text-primary: #f8fafc;
+    --text-secondary: #cbd5e1;
+    --text-muted: #94a3b8;
+
+    --border: rgba(255,255,255,0.09);
+
+    --primary: #6366f1;
+    --secondary: #8b5cf6;
+    --cyan: #06b6d4;
+
+    --success: #10b981;
+
+    --gold: #f59e0b;
+    --silver: #94a3b8;
+    --bronze: #cd7f32;
+
+    --danger: #ef4444;
+
+    --radius: 20px;
+
+}
+
+
+/* =====================================================
+   LIGHT MODE
+===================================================== */
+
+body.light-mode {
+
+    --bg-main: #f8fafc;
+    --bg-secondary: #ffffff;
+
+    --card: rgba(255,255,255,0.95);
+
+    --text-primary: #0f172a;
+    --text-secondary: #334155;
+    --text-muted: #64748b;
+
+    --border: #e2e8f0;
+
+    --primary: #4f46e5;
+    --secondary: #7c3aed;
+    --cyan: #0891b2;
+
+}
+
+
+/* =====================================================
+   BODY
+===================================================== */
+
+body {
+
+    min-height: 100vh;
+
+    background:
+
+        radial-gradient(
+            circle at 10% 10%,
+            rgba(99,102,241,0.10),
+            transparent 30%
+        ),
+
+        radial-gradient(
+            circle at 90% 80%,
+            rgba(6,182,212,0.08),
+            transparent 30%
+        ),
+
+        var(--bg-main);
+
+    color: var(--text-primary);
+
+    font-family:
+
+        system-ui,
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    line-height: 1.7;
+
+    transition:
+
+        background 0.4s ease,
+        color 0.4s ease;
+
+    overflow-x: hidden;
+
+}
+
+
+/* =====================================================
+   HEADER
+===================================================== */
+
+.header {
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 1000;
+
+    background:
+        rgba(7,11,20,0.82);
+
+    border-bottom:
+        1px solid var(--border);
+
+    backdrop-filter:
+        blur(18px);
+
+    -webkit-backdrop-filter:
+        blur(18px);
+
+}
+
+
+body.light-mode .header {
+
+    background:
+        rgba(255,255,255,0.88);
+
+}
+
+
+.header-inner {
+
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding: 15px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+
+}
+
+
+/* =====================================================
+   LOGO
+===================================================== */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 20px;
+
+    font-weight: 900;
+
+}
+
+
+.logo-icon {
+
+    width: 45px;
+
+    height: 45px;
+
+    border-radius: 14px;
+
+    display: grid;
+
+    place-items: center;
+
+    color: white;
+
+    font-size: 22px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+
+        0 8px 22px
+        rgba(99,102,241,0.30);
+
+}
+
+
+/* =====================================================
+   HEADER ACTIONS
+===================================================== */
+
+.header-actions {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+}
+
+
+/* =====================================================
+   ICON BUTTON
+===================================================== */
+
+.icon-button {
+
+    width: 46px;
+
+    height: 46px;
+
+    border-radius: 50%;
+
+    border:
+        1px solid var(--border);
+
+    background:
+        var(--bg-secondary);
+
+    color:
+        var(--text-primary);
+
+    cursor: pointer;
+
+    font-size: 20px;
+
+    transition: 0.3s ease;
+
+}
+
+
+.icon-button:hover {
+
+    transform:
+        rotate(15deg)
+        scale(1.05);
+
+    border-color:
+        var(--primary);
+
+    color:
+        var(--primary);
+
+}
+
+
+/* =====================================================
+   CONTAINER
+===================================================== */
+
+.container {
+
+    width:
+        min(1100px, 94%);
+
+    margin:
+        55px auto 70px;
+
+}
+
+
+/* =====================================================
+   HERO
+===================================================== */
+
+.hero {
+
+    text-align: center;
+
+    margin-bottom: 40px;
+
+}
+
+
+.crown {
+
+    width: 105px;
+
+    height: 105px;
+
+    margin:
+        0 auto 20px;
+
+    border-radius: 32px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 54px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            rgba(245,158,11,0.15),
+            rgba(99,102,241,0.12)
+        );
+
+    border:
+        1px solid
+        rgba(245,158,11,0.25);
+
+    box-shadow:
+
+        0 20px 45px
+        rgba(245,158,11,0.12);
+
+    animation:
+        floating 3s ease-in-out infinite;
+
+}
+
+
+@keyframes floating {
+
+    0%,
+    100% {
+
+        transform:
+            translateY(0);
+
+    }
+
+    50% {
+
+        transform:
+            translateY(-8px);
+
+    }
+
+}
+
+
+.badge {
+
+    display:
+        inline-flex;
+
+    align-items:
+        center;
+
+    gap: 7px;
+
+    padding:
+        8px 16px;
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(99,102,241,0.10);
+
+    color:
+        var(--primary);
+
+    font-size:
+        14px;
+
+    font-weight:
+        900;
+
+    margin-bottom:
+        14px;
+
+}
+
+
+.hero h1 {
+
+    font-size:
+        clamp(32px, 6vw, 55px);
+
+    margin-bottom:
+        13px;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary),
+            var(--cyan)
+        );
+
+    -webkit-background-clip:
+        text;
+
+    background-clip:
+        text;
+
+    color:
+        transparent;
+
+}
+
+
+.hero p {
+
+    color:
+        var(--text-secondary);
+
+    font-size:
+        17px;
+
+    line-height:
+        1.9;
+
+}
+
+
+/* =====================================================
+   STATS
+===================================================== */
+
+.stats {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        17px;
+
+    margin-bottom:
+        25px;
+
+}
+
+
+.stat {
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        18px;
+
+    padding:
+        22px;
+
+    text-align:
+        center;
+
+    backdrop-filter:
+        blur(12px);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,0.10);
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.stat:hover {
+
+    transform:
+        translateY(-5px);
+
+    border-color:
+        rgba(99,102,241,0.45);
+
+}
+
+
+.stat-icon {
+
+    font-size:
+        27px;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.stat-number {
+
+    font-size:
+        30px;
+
+    font-weight:
+        1000;
+
+    margin-bottom:
+        5px;
+
+}
+
+
+.stat-label {
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        14px;
+
+}
+
+
+/* =====================================================
+   CARD
+===================================================== */
+
+.card {
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        0 20px 50px
+        rgba(0,0,0,0.10);
+
+    padding:
+        28px;
+
+    margin-bottom:
+        25px;
+
+    backdrop-filter:
+        blur(12px);
+
+}
+
+
+/* =====================================================
+   CARD HEADER
+===================================================== */
+
+.card-header {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    justify-content:
+        space-between;
+
+    gap:
+        15px;
+
+    margin-bottom:
+        25px;
+
+}
+
+
+.card-title {
+
+    font-size:
+        23px;
+
+    font-weight:
+        1000;
+
+}
+
+
+.card-subtitle {
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        14px;
+
+    margin-top:
+        6px;
+
+}
+
+
+/* =====================================================
+   REFRESH BUTTON
+===================================================== */
+
+.refresh-button {
+
+    border:
+        1px solid var(--border);
+
+    padding:
+        12px 18px;
+
+    border-radius:
+        12px;
+
+    background:
+        rgba(99,102,241,0.10);
+
+    color:
+        var(--primary);
+
+    cursor:
+        pointer;
+
+    font-weight:
+        800;
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.refresh-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    background:
+        rgba(99,102,241,0.18);
+
+}
+
+
+.refresh-button:disabled {
+
+    opacity:
+        0.6;
+
+    cursor:
+        not-allowed;
+
+}
+
+
+/* =====================================================
+   TOP THREE
+===================================================== */
+
+.top-three {
+
+    display:
+        grid;
+
+    grid-template-columns:
+        repeat(3, 1fr);
+
+    gap:
+        18px;
+
+}
+
+
+.top-card {
+
+    position:
+        relative;
+
+    padding:
+        25px;
+
+    text-align:
+        center;
+
+    border-radius:
+        22px;
+
+    border:
+        1px solid var(--border);
+
+    overflow:
+        hidden;
+
+    transition:
+        0.3s ease;
+
+}
+
+
+.top-card:hover {
+
+    transform:
+        translateY(-7px);
+
+}
+
+
+.top-card.first {
+
+    order:
+        2;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(245,158,11,0.16),
+            rgba(245,158,11,0.03)
+        );
+
+    border-color:
+        rgba(245,158,11,0.35);
+
+}
+
+
+.top-card.second {
+
+    order:
+        1;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(148,163,184,0.14),
+            transparent
+        );
+
+}
+
+
+.top-card.third {
+
+    order:
+        3;
+
+    background:
+
+        linear-gradient(
+            145deg,
+            rgba(205,127,50,0.13),
+            transparent
+        );
+
+}
+
+
+.medal {
+
+    font-size:
+        48px;
+
+    margin-bottom:
+        12px;
+
+}
+
+
+.top-name {
+
+    font-size:
+        20px;
+
+    font-weight:
+        1000;
+
+    margin-bottom:
+        8px;
+
+    overflow-wrap:
+        anywhere;
+
+}
+
+
+.top-score {
+
+    display:
+        inline-block;
+
+    padding:
+        7px 13px;
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(16,185,129,0.12);
+
+    color:
+        var(--success);
+
+    font-weight:
+        1000;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.top-date {
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        13px;
+
+}
+
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.table-wrapper {
+
+    overflow-x:
+        auto;
+
+}
+
+
+.leaderboard {
+
+    width:
+        100%;
+
+    border-collapse:
+        separate;
+
+    border-spacing:
+        0 10px;
+
+    min-width:
+        650px;
+
+}
+
+
+.leaderboard th {
+
+    text-align:
+        right;
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        14px;
+
+    padding:
+        10px 15px;
+
+}
+
+
+.leaderboard td {
+
+    padding:
+        17px 15px;
+
+    background:
+        var(--bg-secondary);
+
+    border-top:
+        1px solid var(--border);
+
+    border-bottom:
+        1px solid var(--border);
+
+}
+
+
+.leaderboard td:first-child {
+
+    border-right:
+        1px solid var(--border);
+
+    border-radius:
+        0 14px 14px 0;
+
+}
+
+
+.leaderboard td:last-child {
+
+    border-left:
+        1px solid var(--border);
+
+    border-radius:
+        14px 0 0 14px;
+
+}
+
+
+/* =====================================================
+   RANK
+===================================================== */
+
+.rank {
+
+    font-size:
+        20px;
+
+    font-weight:
+        1000;
+
+}
+
+
+/* =====================================================
+   STUDENT
+===================================================== */
+
+.student-cell {
+
+    display:
+        flex;
+
+    align-items:
+        center;
+
+    gap:
+        12px;
+
+}
+
+
+.avatar {
+
+    width:
+        43px;
+
+    height:
+        43px;
+
+    border-radius:
+        13px;
+
+    display:
+        grid;
+
+    place-items:
+        center;
+
+    color:
+        white;
+
+    font-weight:
+        1000;
+
+    background:
+
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    flex-shrink:
+        0;
+
+}
+
+
+.student-name {
+
+    font-weight:
+        900;
+
+    overflow-wrap:
+        anywhere;
+
+}
+
+
+/* =====================================================
+   SCORE
+===================================================== */
+
+.score-badge {
+
+    display:
+        inline-block;
+
+    padding:
+        7px 13px;
+
+    border-radius:
+        999px;
+
+    color:
+        var(--success);
+
+    background:
+        rgba(16,185,129,0.10);
+
+    font-weight:
+        1000;
+
+}
+
+
+/* =====================================================
+   DATE
+===================================================== */
+
+.date {
+
+    color:
+        var(--text-muted);
+
+    font-size:
+        14px;
+
+}
+
+
+/* =====================================================
+   EMPTY
+===================================================== */
+
+.empty {
+
+    text-align:
+        center;
+
+    padding:
+        60px 20px;
+
+    color:
+        var(--text-muted);
+
+}
+
+
+.empty-icon {
+
+    font-size:
+        60px;
+
+    margin-bottom:
+        15px;
+
+}
+
+
+.empty h3 {
+
+    color:
+        var(--text-primary);
+
+    font-size:
+        22px;
+
+    margin-bottom:
+        8px;
+
+}
+
+
+/* =====================================================
+   LOADING
+===================================================== */
+
+.loading {
+
+    text-align:
+        center;
+
+    padding:
+        55px 20px;
+
+    color:
+        var(--text-muted);
+
+}
+
+
+.loading-icon {
+
+    font-size:
+        45px;
+
+    margin-bottom:
+        12px;
+
+    animation:
+        spin 1s linear infinite;
+
+}
+
+
+@keyframes spin {
+
+    from {
+
+        transform:
+            rotate(0deg);
+
+    }
+
+    to {
+
+        transform:
+            rotate(360deg);
+
+    }
+
+}
+
+
+/* =====================================================
+   ERROR
+===================================================== */
+
+.error-box {
+
+    text-align:
+        center;
+
+    padding:
+        45px 20px;
+
+}
+
+
+.error-icon {
+
+    font-size:
+        50px;
+
+    margin-bottom:
+        12px;
+
+}
+
+
+.error-box h3 {
+
+    margin-bottom:
+        8px;
+
+}
+
+
+.error-box p {
+
+    color:
+        var(--text-muted);
+
+}
+
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+
+    text-align:
+        center;
+
+    color:
+        var(--text-muted);
+
+    padding:
+        10px 20px 40px;
+
+    line-height:
+        1.8;
+
+}
+
+
+.footer strong {
+
+    color:
+        var(--primary);
+
+}
+
+
+/* =====================================================
+   RESPONSIVE
+===================================================== */
+
+@media (max-width: 750px) {
+
+    .stats {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .top-three {
+
+        grid-template-columns:
+            1fr;
+
+    }
+
+
+    .top-card.first,
+    .top-card.second,
+    .top-card.third {
+
+        order:
+            initial;
+
+    }
+
+
+    .card {
+
+        padding:
+            20px;
+
+    }
+
+
+    .card-header {
+
+        align-items:
+            flex-start;
+
+        flex-direction:
+            column;
+
+    }
+
+
+    .refresh-button {
+
+        width:
+            100%;
+
+    }
+
+
+    .logo {
+
+        font-size:
+            16px;
+
+    }
+
+
+    .header-inner {
+
+        padding:
+            14px;
+
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .container {
+
+        width:
+            92%;
+
+        margin-top:
+            30px;
+
+    }
+
+
+    .logo-icon {
+
+        width:
+            40px;
+
+        height:
+            40px;
+
+        border-radius:
+            12px;
+
+    }
+
+
+    .icon-button {
+
+        width:
+            42px;
+
+        height:
+            42px;
+
+    }
+
+
+    .leaderboard th,
+    .leaderboard td {
+
+        padding:
+            12px 9px;
+
+        font-size:
+            13px;
+
+    }
+
+
+    .avatar {
+
+        width:
+            36px;
+
+        height:
+            36px;
+
+        border-radius:
+            10px;
+
+    }
+
+
+    .student-cell {
+
+        gap:
+            7px;
+
+    }
+
+}
+
+
+/* =====================================================
+   ANIMATION
+===================================================== */
+
+.fade-in {
+
+    animation:
+        fadeIn 0.5s ease;
+
+}
+
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity:
+            0;
+
+        transform:
+            translateY(15px);
+
+    }
+
+    to {
+
+        opacity:
+            1;
+
+        transform:
+            translateY(0);
+
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+<div class="header-inner">
+
+
+    <div class="logo">
+
+        <div class="logo-icon">
+            🏆
+        </div>
+
+        HTML Master Academy
+
+    </div>
+
+
+    <div class="header-actions">
+
+
+        <button
+            class="icon-button"
+            id="homeButton"
+            title="الرئيسية"
+            type="button"
+        >
+
+            🏠
+
+        </button>
+
+
+        <!-- نفس زر الوضع الليلي / النهاري -->
+
+        <button
+            class="icon-button"
+            id="themeButton"
+            title="الوضع الليلي"
+            type="button"
+            aria-label="تفعيل الوضع الليلي"
+        >
+
+            🌙
+
+        </button>
+
+
+    </div>
+
+</div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container">
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+
+    <div class="crown">
+        👑
+    </div>
+
+
+    <div class="badge">
+
+        🏆 قائمة المتفوقين
+
+    </div>
+
+
+    <h1>
+
+        HTML Master Academy
+
+    </h1>
+
+
+    <p>
+
+        هنا أبطال الامتحان النهائي الذين
+        <br>
+
+        حققوا الدرجة النهائية في HTML 🔥
+
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     STATS
+===================================================== -->
+
+<section class="stats">
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            👨‍🎓
+        </div>
+
+        <div
+            class="stat-number"
+            id="studentCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            طالب متفوق
+        </div>
+
+    </div>
+
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            💯
+        </div>
+
+        <div class="stat-number">
+            100%
+        </div>
+
+        <div class="stat-label">
+            الدرجة النهائية
+        </div>
+
+    </div>
+
+
+
+    <div class="stat">
+
+        <div class="stat-icon">
+            🏆
+        </div>
+
+        <div
+            class="stat-number"
+            id="successCount"
+        >
+            0
+        </div>
+
+        <div class="stat-label">
+            حققوا الإتقان
+        </div>
+
+    </div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     TOP THREE
+===================================================== -->
+
+<section
+    class="card"
+    id="topThreeSection"
+>
+
+
+    <div class="card-header">
+
+        <div>
+
+            <div class="card-title">
+
+                🥇 أبطال HTML Master Academy
+
+            </div>
+
+            <div class="card-subtitle">
+
+                أفضل الطلاب الذين حققوا الدرجة النهائية
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div
+        class="top-three"
+        id="topThree"
+    ></div>
+
+
+</section>
+
+
+
+<!-- =====================================================
+     LEADERBOARD
+===================================================== -->
+
+<section class="card">
+
+
+    <div class="card-header">
+
+        <div>
+
+            <div class="card-title">
+
+                🏆 جميع الطلاب المتفوقين
+
+            </div>
+
+            <div class="card-subtitle">
+
+                الطلاب الذين اجتازوا الامتحان النهائي بدرجة 100%
+
+            </div>
+
+        </div>
+
+
+        <button
+            class="refresh-button"
+            id="refreshButton"
+            type="button"
+        >
+
+            🔄 تحديث القائمة
+
+        </button>
+
+    </div>
+
+
+    <div id="leaderboardContent">
+
+        <div class="loading">
+
+            <div class="loading-icon">
+                ⏳
+            </div>
+
+            <p>
+                جاري تحميل قائمة المتفوقين...
+            </p>
+
+        </div>
+
+    </div>
+
+
+</section>
+
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    <p>
+
+        🚀
+        <strong>
+            HTML Master Academy
+        </strong>
+
+    </p>
+
+
+    <p>
+
+        استمر في التعلم، فكل سطر كود يقربك من الاحتراف 💻🔥
+
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     FIREBASE + LEADERBOARD
+===================================================== -->
+
+<script type="module">
+
+/* =====================================================
+   FIREBASE IMPORTS
+===================================================== */
+
+import {
+
+    initializeApp
+
+} from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+
+import {
+
+    getFirestore,
+    collection,
+    getDocs
+
+} from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+/* =====================================================
+   FIREBASE CONFIG
+===================================================== */
+
+const firebaseConfig = {
+
+    apiKey:
+        "AIzaSyC20M4Hy2vTBI_kzygUlZbQNezCliFz3I",
+
+    authDomain:
+        "html-master-academy.firebaseapp.com",
+
+    projectId:
+        "html-master-academy",
+
+    storageBucket:
+        "html-master-academy.firebasestorage.app",
+
+    messagingSenderId:
+        "785265810868",
+
+    appId:
+        "1:785265810868:web:c78627e96898b15aaca6e1",
+
+    measurementId:
+        "G-1283VTPB5W"
+
+};
+
+
+/* =====================================================
+   INITIALIZE FIREBASE
+===================================================== */
+
+const app =
+    initializeApp(firebaseConfig);
+
+
+const db =
+    getFirestore(app);
+
+
+/* =====================================================
+   ELEMENTS
+===================================================== */
+
+const themeButton =
+    document.getElementById(
+        "themeButton"
+    );
+
+
+const homeButton =
+    document.getElementById(
+        "homeButton"
+    );
+
+
+const refreshButton =
+    document.getElementById(
+        "refreshButton"
+    );
+
+
+const leaderboardContent =
+    document.getElementById(
+        "leaderboardContent"
+    );
+
+
+const topThree =
+    document.getElementById(
+        "topThree"
+    );
+
+
+const studentCount =
+    document.getElementById(
+        "studentCount"
+    );
+
+
+const successCount =
+    document.getElementById(
+        "successCount"
+    );
+
+
+/* =====================================================
+   DARK / LIGHT MODE
+   نفس نظام index.html
+===================================================== */
+
+const savedTheme =
+    localStorage.getItem(
+        "site_theme"
+    );
+
+
+if (savedTheme === "light") {
+
+    document.body.classList.add(
+        "light-mode"
+    );
+
+    themeButton.textContent =
+        "☀️";
+
+    themeButton.title =
+        "الوضع النهاري";
+
+    themeButton.setAttribute(
+        "aria-label",
+        "تفعيل الوضع الليلي"
+    );
+
+} else {
+
+    themeButton.textContent =
+        "🌙";
+
+    themeButton.title =
+        "الوضع الليلي";
+
+    themeButton.setAttribute(
+        "aria-label",
+        "تفعيل الوضع النهاري"
+    );
+
+}
+
+
+themeButton.addEventListener(
+    "click",
+    function () {
+
+
+        const isLight =
+            document.body.classList.toggle(
+                "light-mode"
+            );
+
+
+        localStorage.setItem(
+
+            "site_theme",
+
+            isLight
+                ? "light"
+                : "dark"
+
+        );
+
+
+        themeButton.textContent =
+            isLight
+                ? "☀️"
+                : "🌙";
+
+
+        themeButton.title =
+            isLight
+                ? "الوضع النهاري"
+                : "الوضع الليلي";
+
+
+        themeButton.setAttribute(
+
+            "aria-label",
+
+            isLight
+
+                ? "تفعيل الوضع الليلي"
+
+                : "تفعيل الوضع النهاري"
+
+        );
+
+    }
+);
+
+
+/* =====================================================
+   HOME
+===================================================== */
+
+homeButton.addEventListener(
+    "click",
+    function () {
+
+        window.location.href =
+            "index.html";
+
+    }
+);
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(value) {
+
+    if (
+        value === undefined ||
+        value === null
+    ) {
+
+        return "";
+
+    }
+
+
+    return String(value)
+
+        .replace(
+            /&/g,
+            "&amp;"
+        )
+
+        .replace(
+            /</g,
+            "&lt;"
+        )
+
+        .replace(
+            />/g,
+            "&gt;"
+        )
+
+        .replace(
+            /"/g,
+            "&quot;"
+        )
+
+        .replace(
+            /'/g,
+            "&#039;"
+        );
+
+}
+
+
+/* =====================================================
+   AVATAR
+===================================================== */
+
+function getAvatar(name) {
+
+    if (!name) {
+
+        return "👤";
+
+    }
+
+
+    return name
+        .trim()
+        .charAt(0)
+        .toUpperCase();
+
+}
+
+
+/* =====================================================
+   FORMAT DATE
+===================================================== */
+
+function formatDate(dateValue) {
+
+    if (!dateValue) {
+
+        return "—";
+
+    }
+
+
+    try {
+
+        if (
+            typeof dateValue === "object" &&
+            dateValue.seconds
+        ) {
+
+            const date =
+                new Date(
+                    dateValue.seconds * 1000
+                );
+
+            return date.toLocaleDateString(
+                "ar-EG",
+                {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }
+            );
+
+        }
+
+
+        const date =
+            new Date(dateValue);
+
+
+        if (!isNaN(date.getTime())) {
+
+            return date.toLocaleDateString(
+                "ar-EG",
+                {
+                    year: "numeric",
+                    month: "long",
+                    day: "numeric"
+                }
+            );
+
+        }
+
+
+        return String(dateValue);
+
+    } catch {
+
+        return String(dateValue);
+
+    }
+
+}
+
+
+/* =====================================================
+   GET STUDENTS FROM FIRESTORE
+===================================================== */
+
+async function getStudentsFromFirebase() {
+
+    const students = [];
+
+
+    const usersSnapshot =
+        await getDocs(
+            collection(
+                db,
+                "users"
+            )
+        );
+
+
+    usersSnapshot.forEach(
+        function(documentSnapshot) {
+
+
+            const data =
+                documentSnapshot.data();
+
+
+            /*
+             * الامتحان النهائي المفروض
+             * يحفظ finalScore داخل users
+             */
+
+            const score =
+                Number(
+                    data.finalScore ??
+                    data.examScore ??
+                    data.score ??
+                    0
+                );
+
+
+            /*
+             * نعرض فقط من حصل على 100%
+             */
+
+            if (score === 100) {
+
+                students.push({
+
+                    id:
+                        documentSnapshot.id,
+
+                    name:
+                        data.examName ||
+                        data.name ||
+                        "الطالب",
+
+                    score:
+                        100,
+
+                    date:
+                        data.examDate ||
+                        data.completedAt ||
+                        data.updatedAt ||
+                        null
+
+                });
+
+            }
+
+        }
+    );
+
+
+    /*
+     * ترتيب الطلاب
+     *
+     * الأحدث أولاً
+     */
+
+    students.sort(
+        function(a, b) {
+
+            const dateA =
+                getTimeValue(a.date);
+
+            const dateB =
+                getTimeValue(b.date);
+
+            return dateB - dateA;
+
+        }
+    );
+
+
+    return students;
+
+}
+
+
+/* =====================================================
+   DATE VALUE
+===================================================== */
+
+function getTimeValue(value) {
+
+    if (!value) {
+
+        return 0;
+
+    }
+
+
+    if (
+        typeof value === "object" &&
+        value.seconds
+    ) {
+
+        return value.seconds * 1000;
+
+    }
+
+
+    const time =
+        new Date(value).getTime();
+
+
+    return isNaN(time)
+        ? 0
+        : time;
+
+}
+
+
+/* =====================================================
+   LOAD LEADERBOARD
+===================================================== */
+
+async function loadLeaderboard() {
+
+
+    leaderboardContent.innerHTML = `
+
+        <div class="loading">
+
+            <div class="loading-icon">
+                ⏳
+            </div>
+
+            <p>
+                جاري تحميل قائمة المتفوقين...
+            </p>
+
+        </div>
+
+    `;
+
+
+    try {
+
+
+        const students =
+            await getStudentsFromFirebase();
+
+
+        /* =================================================
+           STATS
+        ================================================= */
+
+        studentCount.textContent =
+            students.length;
+
+
+        successCount.textContent =
+            students.length;
+
+
+        /* =================================================
+           EMPTY
+        ================================================= */
+
+        if (students.length === 0) {
+
+
+            topThree.innerHTML = "";
+
+
+            leaderboardContent.innerHTML = `
+
+                <div class="empty">
+
+                    <div class="empty-icon">
+                        🏆
+                    </div>
+
+                    <h3>
+                        لا يوجد طلاب متفوقون بعد
+                    </h3>
+
+                    <p>
+                        كن أول طالب يحصل على 100% في الامتحان النهائي!
+                    </p>
+
+                </div>
+
+            `;
+
+
+            return;
+
+        }
+
+
+        /* =================================================
+           TOP THREE
+        ================================================= */
+
+        const medals = [
+
+            "🥇",
+            "🥈",
+            "🥉"
+
+        ];
+
+
+        const classes = [
+
+            "first",
+            "second",
+            "third"
+
+        ];
+
+
+        let topHTML = "";
+
+
+        students
+            .slice(0, 3)
+            .forEach(
+                function(student, index) {
+
+
+                    topHTML += `
+
+                        <div
+                            class="top-card
+                            ${classes[index]}">
+
+                            <div class="medal">
+
+                                ${medals[index]}
+
+                            </div>
+
+
+                            <div class="top-name">
+
+                                ${escapeHTML(
+                                    student.name
+                                )}
+
+                            </div>
+
+
+                            <div class="top-score">
+
+                                💯 ${student.score}%
+
+                            </div>
+
+
+                            <div class="top-date">
+
+                                📅
+                                ${escapeHTML(
+                                    formatDate(
+                                        student.date
+                                    )
+                                )}
+
+                            </div>
+
+                        </div>
+
+                    `;
+
+                }
+            );
+
+
+        topThree.innerHTML =
+            topHTML;
+
+
+        /* =================================================
+           TABLE
+        ================================================= */
+
+        let tableHTML = `
+
+            <div class="table-wrapper">
+
+                <table class="leaderboard">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>
+                                المركز
+                            </th>
+
+                            <th>
+                                الطالب
+                            </th>
+
+                            <th>
+                                الدرجة
+                            </th>
+
+                            <th>
+                                تاريخ النجاح
+                            </th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+        `;
+
+
+        students.forEach(
+            function(student, index) {
+
+
+                let rankDisplay =
+                    index + 1;
+
+
+                if (index === 0) {
+
+                    rankDisplay =
+                        "🥇";
+
+                }
+
+                else if (index === 1) {
+
+                    rankDisplay =
+                        "🥈";
+
+                }
+
+                else if (index === 2) {
+
+                    rankDisplay =
+                        "🥉";
+
+                }
+
+
+                tableHTML += `
+
+                    <tr class="fade-in">
+
+
+                        <td>
+
+                            <span class="rank">
+
+                                ${rankDisplay}
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <div class="student-cell">
+
+
+                                <div class="avatar">
+
+                                    ${escapeHTML(
+                                        getAvatar(
+                                            student.name
+                                        )
+                                    )}
+
+                                </div>
+
+
+                                <div class="student-name">
+
+                                    ${escapeHTML(
+                                        student.name
+                                    )}
+
+                                </div>
+
+
+                            </div>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="score-badge">
+
+                                💯
+                                ${student.score}%
+
+                            </span>
+
+                        </td>
+
+
+                        <td>
+
+                            <span class="date">
+
+                                📅
+                                ${escapeHTML(
+                                    formatDate(
+                                        student.date
+                                    )
+                                )}
+
+                            </span>
+
+                        </td>
+
+
+                    </tr>
+
+                `;
+
+            }
+        );
+
+
+        tableHTML += `
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        `;
+
+
+        leaderboardContent.innerHTML =
+            tableHTML;
+
+
+    } catch (error) {
+
+
+        console.error(
+            "Leaderboard Error:",
+            error
+        );
+
+
+        topThree.innerHTML =
+            "";
+
+
+        leaderboardContent.innerHTML = `
+
+            <div class="error-box">
+
+                <div class="error-icon">
+                    ❌
+                </div>
+
+                <h3>
+                    حدث خطأ أثناء تحميل القائمة
+                </h3>
+
+                <p>
+                    تأكد من اتصال الإنترنت وإعدادات Firebase ثم حاول مرة أخرى.
+                </p>
+
+            </div>
+
+        `;
+
+    }
+
+}
+
+
+/* =====================================================
+   REFRESH
+===================================================== */
+
+refreshButton.addEventListener(
+    "click",
+    async function() {
+
+
+        refreshButton.disabled =
+            true;
+
+
+        refreshButton.textContent =
+            "⏳ جاري التحديث...";
+
+
+        await loadLeaderboard();
+
+
+        refreshButton.disabled =
+            false;
+
+
+        refreshButton.textContent =
+            "🔄 تحديث القائمة";
+
+    }
+);
+
+
+/* =====================================================
+   INITIAL LOAD
+===================================================== */
+
+loadLeaderboard();
+
+
+/* =====================================================
+   SUCCESS
+===================================================== */
+
+console.log(
+    "🏆 Firebase Leaderboard Loaded Successfully"
+);
+
+</script>
+
+
+</body>
+
+</html>

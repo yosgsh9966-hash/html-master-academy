@@ -1,0 +1,2449 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>الدرس الثامن عشر | SEO في HTML 🚀</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#080d1d;
+    --bg-secondary:#0d1428;
+    --card:rgba(18,27,52,.78);
+    --text:#f5f7ff;
+    --text-secondary:#aeb8d0;
+    --primary:#19a7ff;
+    --purple:#7657ff;
+    --green:#20d47b;
+    --red:#ff5364;
+    --border:rgba(255,255,255,.08);
+    --radius:20px;
+    --shadow:0 20px 60px rgba(0,0,0,.30);
+    --transition:.25s ease;
+}
+
+body.light-mode{
+    --bg:#f4f7fc;
+    --bg-secondary:#fff;
+    --card:rgba(255,255,255,.92);
+    --text:#172033;
+    --text-secondary:#667085;
+    --border:rgba(16,24,40,.10);
+    --shadow:0 20px 50px rgba(16,24,40,.10);
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(25,167,255,.10),transparent 30%),
+        radial-gradient(circle at 90% 15%,rgba(118,87,255,.12),transparent 30%),
+        var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.8;
+    transition:background var(--transition),color var(--transition);
+}
+
+button{
+    font-family:inherit;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    height:78px;
+    display:flex;
+    align-items:center;
+    background:rgba(8,13,29,.80);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+body.light-mode header{
+    background:rgba(255,255,255,.85);
+}
+
+.header-inner{
+    width:min(1200px,94%);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    box-shadow:0 8px 25px rgba(25,167,255,.25);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.student-name{
+    display:none;
+    align-items:center;
+    gap:8px;
+    padding:9px 15px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--card);
+    font-weight:700;
+}
+
+.student-name.show{
+    display:flex;
+}
+
+.theme-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    width:44px;
+    height:44px;
+    border-radius:13px;
+    cursor:pointer;
+    font-size:20px;
+    transition:var(--transition);
+}
+
+.theme-btn:hover{
+    transform:translateY(-2px);
+}
+
+.container{
+    width:min(1050px,92%);
+    margin:auto;
+}
+
+.lesson-hero{
+    padding:75px 0 45px;
+    text-align:center;
+}
+
+.lesson-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:999px;
+    background:rgba(25,167,255,.10);
+    border:1px solid rgba(25,167,255,.20);
+    color:var(--primary);
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.lesson-hero h1{
+    font-size:clamp(32px,6vw,58px);
+    line-height:1.2;
+    margin-bottom:18px;
+    font-weight:950;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,var(--primary),#6d8cff,var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.lesson-hero p{
+    max-width:750px;
+    margin:auto;
+    color:var(--text-secondary);
+    font-size:18px;
+}
+
+.progress-box{
+    margin:25px 0 35px;
+    padding:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+    font-weight:800;
+}
+
+.progress-number{
+    color:var(--primary);
+}
+
+.progress-track{
+    width:100%;
+    height:10px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;
+}
+
+body.light-mode .progress-track{
+    background:rgba(16,24,40,.08);
+}
+
+.progress-fill{
+    width:85%;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,var(--primary),var(--purple));
+}
+
+.lesson-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+    margin-bottom:25px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(15px);
+}
+
+.lesson-card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:26px;
+    margin-bottom:18px;
+}
+
+.lesson-card p{
+    color:var(--text-secondary);
+    font-size:17px;
+    margin-bottom:16px;
+}
+
+.highlight{
+    color:var(--primary);
+    font-weight:800;
+}
+
+.code-box{
+    direction:ltr;
+    margin-top:20px;
+    background:#050812;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.code-header{
+    direction:rtl;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px;
+    background:rgba(255,255,255,.04);
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.code-header span{
+    font-size:13px;
+    color:#aab4cb;
+    font-weight:700;
+}
+
+.copy-btn{
+    border:none;
+    padding:7px 12px;
+    border-radius:9px;
+    background:rgba(25,167,255,.12);
+    color:#45b9ff;
+    cursor:pointer;
+}
+
+pre{
+    margin:0;
+    padding:22px;
+    overflow-x:auto;
+    color:#dce7ff;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.example-box{
+    padding:22px;
+    margin-top:20px;
+    border-radius:16px;
+    border:1px solid rgba(32,212,123,.18);
+    background:rgba(32,212,123,.06);
+    overflow-x:auto;
+}
+
+.example-box strong{
+    color:var(--green);
+}
+
+.seo-demo{
+    padding:25px;
+    margin-top:20px;
+    border-radius:16px;
+    border:1px solid rgba(25,167,255,.18);
+    background:rgba(25,167,255,.05);
+}
+
+.seo-demo h3{
+    margin-bottom:10px;
+}
+
+.seo-list{
+    display:grid;
+    gap:12px;
+    margin-top:15px;
+}
+
+.seo-item{
+    padding:14px 16px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:rgba(255,255,255,.03);
+}
+
+.seo-item strong{
+    color:var(--primary);
+}
+
+.exam-section{
+    margin-top:50px;
+    padding-bottom:70px;
+}
+
+.exam-intro{
+    text-align:center;
+    padding:45px 25px;
+}
+
+.exam-icon{
+    width:75px;
+    height:75px;
+    margin:0 auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:22px;
+    background:linear-gradient(135deg,var(--purple),var(--primary));
+    font-size:34px;
+}
+
+.exam-intro h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.exam-intro p{
+    color:var(--text-secondary);
+    margin-bottom:25px;
+}
+
+.start-exam-btn{
+    border:none;
+    padding:15px 30px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    color:white;
+    font-size:17px;
+    font-weight:900;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.start-exam-btn:hover{
+    transform:translateY(-3px);
+}
+
+#examArea,
+#resultArea{
+    display:none;
+}
+
+.exam-header{
+    position:sticky;
+    top:90px;
+    z-index:20;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 20px;
+    margin-bottom:25px;
+    border-radius:16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.timer{
+    color:var(--red);
+    font-weight:950;
+    font-size:20px;
+}
+
+.question{
+    padding:25px;
+    margin-bottom:18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.question h3{
+    font-size:18px;
+    margin-bottom:18px;
+}
+
+.answers{
+    display:grid;
+    gap:10px;
+}
+
+.answer{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 15px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.answer:hover{
+    border-color:rgba(25,167,255,.35);
+    background:rgba(25,167,255,.05);
+}
+
+.answer input{
+    accent-color:var(--primary);
+}
+
+.submit-exam{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--green),#13a962);
+    color:white;
+    font-size:18px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.result{
+    text-align:center;
+    padding:40px 25px;
+    margin-top:25px;
+    border-radius:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.result-icon{
+    font-size:55px;
+}
+
+.result h2{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.result-score{
+    font-size:22px;
+    font-weight:900;
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.next-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 28px;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    color:white;
+    font-weight:900;
+    text-decoration:none;
+}
+
+.login-notice{
+    position:fixed;
+    left:25px;
+    bottom:25px;
+    z-index:2000;
+    max-width:360px;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1px solid rgba(25,167,255,.22);
+    border-radius:15px;
+    background:rgba(13,20,40,.94);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,.30);
+    animation:noticeIn .4s ease;
+}
+
+.login-notice.hidden{
+    display:none;
+}
+
+.notice-text{
+    font-size:14px;
+    color:#d9e2f5;
+}
+
+.login-notice a{
+    color:var(--primary);
+    font-weight:900;
+    white-space:nowrap;
+    text-decoration:none;
+}
+
+.close-notice{
+    background:transparent;
+    border:none;
+    color:#9ca8c0;
+    font-size:18px;
+    cursor:pointer;
+}
+
+@keyframes noticeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+footer{
+    margin-top:20px;
+    padding:40px 20px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    background:var(--bg-secondary);
+}
+
+footer h3{
+    font-size:22px;
+    margin-bottom:7px;
+}
+
+footer p{
+    color:var(--text-secondary);
+}
+
+@media(max-width:700px){
+
+    header{
+        height:70px;
+    }
+
+    .logo{
+        font-size:17px;
+    }
+
+    .logo-icon{
+        width:36px;
+        height:36px;
+    }
+
+    .student-name{
+        font-size:12px;
+        padding:7px 10px;
+    }
+
+    .theme-btn{
+        width:40px;
+        height:40px;
+    }
+
+    .lesson-hero{
+        padding-top:50px;
+    }
+
+    .lesson-card{
+        padding:22px 18px;
+    }
+
+    .lesson-card h2{
+        font-size:22px;
+    }
+
+    .lesson-card p{
+        font-size:15px;
+    }
+
+    .exam-header{
+        top:78px;
+    }
+
+    .login-notice{
+        left:12px;
+        right:12px;
+        bottom:12px;
+        max-width:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="header-inner">
+
+<div class="logo">
+
+<div class="logo-icon">
+🚀
+</div>
+
+HTML Master Academy
+
+</div>
+
+<div class="header-actions">
+
+<div id="studentName" class="student-name">
+
+👤
+
+<span id="studentNameText"></span>
+
+</div>
+
+<button id="themeBtn" class="theme-btn">
+🌙
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main>
+
+<section class="lesson-hero">
+
+<div class="container">
+
+<div class="lesson-badge">
+📚 الدرس 18 من 20
+</div>
+
+<h1>
+
+<span class="gradient-text">
+SEO في HTML
+</span>
+
+🔎
+
+</h1>
+
+<p>
+تعلم أساسيات تحسين صفحات HTML لمحركات البحث، وكيف تجعل محركات البحث تفهم محتوى موقعك بشكل أفضل.
+</p>
+
+</div>
+
+</section>
+
+
+<div class="container">
+
+<div class="progress-box">
+
+<div class="progress-top">
+
+<span>
+تقدمك في الأكاديمية
+</span>
+
+<span id="progressNumber" class="progress-number">
+85%
+</span>
+
+</div>
+
+<div class="progress-track">
+
+<div id="progressFill" class="progress-fill">
+</div>
+
+</div>
+
+</div>
+
+
+<section class="lesson-card">
+
+<h2>
+🔎 ما هو SEO؟
+</h2>
+
+<p>
+كلمة <span class="highlight">SEO</span> اختصار لـ
+<strong>Search Engine Optimization</strong>
+أي تحسين محركات البحث.
+</p>
+
+<p>
+وهو مجموعة من الطرق التي تساعد محركات البحث مثل Google على فهم محتوى صفحات موقعك بشكل أفضل.
+</p>
+
+<div class="example-box">
+
+<strong>💡 ببساطة:</strong>
+
+<p>
+كلما كانت صفحة HTML منظمة وواضحة، أصبح من الأسهل على محركات البحث فهم محتواها وعرضها للمستخدمين المناسبين.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+🏷️ عنوان الصفحة &lt;title&gt;
+</h2>
+
+<p>
+الوسم <span class="highlight">&lt;title&gt;</span> من أهم عناصر SEO داخل صفحة HTML.
+</p>
+
+<p>
+يحدد عنوان الصفحة الذي يظهر في تبويب المتصفح، ويمكن أن تستخدمه محركات البحث لفهم موضوع الصفحة.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+Page Title
+</span>
+
+<button
+class="copy-btn"
+data-code='<title>تعلم HTML للمبتدئين | HTML Master Academy</title>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;title&gt;تعلم HTML للمبتدئين | HTML Master Academy&lt;/title&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+📝 وصف الصفحة باستخدام meta description
+</h2>
+
+<p>
+يمكن استخدام <span class="highlight">meta description</span> لكتابة وصف مختصر يوضح محتوى الصفحة.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+Meta Description
+</span>
+
+<button
+class="copy-btn"
+data-code='<meta name="description" content="تعلم HTML من الصفر بطريقة سهلة واحترافية مع HTML Master Academy.">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;meta name="description" content="تعلم HTML من الصفر بطريقة سهلة واحترافية مع HTML Master Academy."&gt;</code></pre>
+
+</div>
+
+<div class="example-box">
+
+<strong>💡 نصيحة:</strong>
+
+<p>
+اجعل الوصف واضحًا ومختصرًا ويشرح للمستخدم ماذا سيجد في الصفحة.
+</p>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+🔤 استخدام العناوين بشكل صحيح
+</h2>
+
+<p>
+استخدام العناوين منظمًا يساعد على فهم محتوى الصفحة.
+</p>
+
+<p>
+يفضل أن يكون للصفحة عنوان رئيسي واضح باستخدام
+<span class="highlight">&lt;h1&gt;</span>
+ثم العناوين الفرعية باستخدام
+<span class="highlight">&lt;h2&gt;</span>
+و
+<span class="highlight">&lt;h3&gt;</span>.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+Headings
+</span>
+
+<button
+class="copy-btn"
+data-code='<h1>تعلم HTML</h1>
+
+<h2>أساسيات HTML</h2>
+
+<h3>العناوين في HTML</h3>
+
+<h3>الفقرات في HTML</h3>
+
+<h2>الجداول في HTML</h2>'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;h1&gt;تعلم HTML&lt;/h1&gt;
+
+&lt;h2&gt;أساسيات HTML&lt;/h2&gt;
+
+&lt;h3&gt;العناوين في HTML&lt;/h3&gt;
+
+&lt;h3&gt;الفقرات في HTML&lt;/h3&gt;
+
+&lt;h2&gt;الجداول في HTML&lt;/h2&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+🖼️ الصور وخاصية alt
+</h2>
+
+<p>
+خاصية <span class="highlight">alt</span> مهمة جدًا عند استخدام الصور.
+</p>
+
+<p>
+تقدم وصفًا للصورة، وهذا يساعد محركات البحث وكذلك المستخدمين الذين لا يستطيعون رؤية الصورة.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+Image SEO
+</span>
+
+<button
+class="copy-btn"
+data-code='<img src="html-course.jpg" alt="دورة تعلم HTML للمبتدئين">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;img src="html-course.jpg" alt="دورة تعلم HTML للمبتدئين"&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+🔗 الروابط الداخلية
+</h2>
+
+<p>
+الروابط الداخلية هي الروابط التي تنقل المستخدم من صفحة إلى صفحة أخرى داخل نفس الموقع.
+</p>
+
+<p>
+تساعد هذه الروابط المستخدم على التنقل، كما تساعد محركات البحث على اكتشاف صفحات الموقع.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+Internal Link
+</span>
+
+<button
+class="copy-btn"
+data-code='<a href="lesson19.html">الدرس التاسع عشر</a>'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;a href="lesson19.html"&gt;
+    الدرس التاسع عشر
+&lt;/a&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+📱 توافق الموقع مع الهاتف
+</h2>
+
+<p>
+تصميم الموقع بحيث يعمل جيدًا على الهواتف والأجهزة المختلفة مهم جدًا.
+</p>
+
+<p>
+يمكن استخدام وسم <span class="highlight">&lt;meta name="viewport"&gt;</span> لجعل الصفحة مناسبة لشاشات الأجهزة المختلفة.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+Viewport
+</span>
+
+<button
+class="copy-btn"
+data-code='<meta name="viewport" content="width=device-width, initial-scale=1.0">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+🏗️ HTML الدلالي و SEO
+</h2>
+
+<p>
+استخدام العناصر الدلالية مثل
+<span class="highlight">&lt;header&gt;</span>،
+<span class="highlight">&lt;nav&gt;</span>،
+<span class="highlight">&lt;main&gt;</span>،
+<span class="highlight">&lt;section&gt;</span>،
+<span class="highlight">&lt;article&gt;</span>
+يساعد في تنظيم الصفحة.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+Semantic HTML
+</span>
+
+<button
+class="copy-btn"
+data-code='<header>
+    <h1>HTML Master Academy</h1>
+</header>
+
+<nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="lessons.html">الدروس</a>
+</nav>
+
+<main>
+
+    <section>
+        <h2>تعلم HTML</h2>
+        <p>ابدأ تعلم HTML من الصفر.</p>
+    </section>
+
+</main>'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;header&gt;
+    &lt;h1&gt;HTML Master Academy&lt;/h1&gt;
+&lt;/header&gt;
+
+&lt;nav&gt;
+    &lt;a href="index.html"&gt;الرئيسية&lt;/a&gt;
+    &lt;a href="lessons.html"&gt;الدروس&lt;/a&gt;
+&lt;/nav&gt;
+
+&lt;main&gt;
+
+    &lt;section&gt;
+        &lt;h2&gt;تعلم HTML&lt;/h2&gt;
+        &lt;p&gt;ابدأ تعلم HTML من الصفر.&lt;/p&gt;
+    &lt;/section&gt;
+
+&lt;/main&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+🧠 أهم عناصر SEO في HTML
+</h2>
+
+<div class="seo-demo">
+
+<div class="seo-list">
+
+<div class="seo-item">
+<strong>&lt;title&gt;</strong>
+— عنوان الصفحة.
+</div>
+
+<div class="seo-item">
+<strong>meta description</strong>
+— وصف الصفحة.
+</div>
+
+<div class="seo-item">
+<strong>&lt;h1&gt; إلى &lt;h6&gt;</strong>
+— تنظيم العناوين.
+</div>
+
+<div class="seo-item">
+<strong>alt</strong>
+— وصف الصور.
+</div>
+
+<div class="seo-item">
+<strong>الروابط الداخلية</strong>
+— ربط صفحات الموقع.
+</div>
+
+<div class="seo-item">
+<strong>Semantic HTML</strong>
+— تنظيم محتوى الصفحة.
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+🧩 مثال عملي كامل
+</h2>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>
+SEO HTML Page
+</span>
+
+<button
+class="copy-btn"
+data-code='<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="تعلم HTML من الصفر بطريقة سهلة واحترافية.">
+
+    <title>
+        تعلم HTML للمبتدئين | HTML Master Academy
+    </title>
+
+</head>
+
+<body>
+
+    <header>
+
+        <h1>
+            تعلم HTML للمبتدئين
+        </h1>
+
+    </header>
+
+    <nav>
+
+        <a href="index.html">
+            الرئيسية
+        </a>
+
+        <a href="lesson1.html">
+            الدروس
+        </a>
+
+    </nav>
+
+    <main>
+
+        <section>
+
+            <h2>
+                ما هي HTML؟
+            </h2>
+
+            <p>
+                HTML هي لغة تستخدم لبناء هيكل صفحات الويب.
+            </p>
+
+            <img
+                src="html.jpg"
+                alt="تعلم HTML للمبتدئين">
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+
+&lt;head&gt;
+
+    &lt;meta charset="UTF-8"&gt;
+
+    &lt;meta name="viewport"
+          content="width=device-width, initial-scale=1.0"&gt;
+
+    &lt;meta name="description"
+          content="تعلم HTML من الصفر بطريقة سهلة واحترافية."&gt;
+
+    &lt;title&gt;
+        تعلم HTML للمبتدئين | HTML Master Academy
+    &lt;/title&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;header&gt;
+
+        &lt;h1&gt;
+            تعلم HTML للمبتدئين
+        &lt;/h1&gt;
+
+    &lt;/header&gt;
+
+    &lt;nav&gt;
+
+        &lt;a href="index.html"&gt;
+            الرئيسية
+        &lt;/a&gt;
+
+        &lt;a href="lesson1.html"&gt;
+            الدروس
+        &lt;/a&gt;
+
+    &lt;/nav&gt;
+
+    &lt;main&gt;
+
+        &lt;section&gt;
+
+            &lt;h2&gt;
+                ما هي HTML؟
+            &lt;/h2&gt;
+
+            &lt;p&gt;
+                HTML هي لغة تستخدم لبناء هيكل صفحات الويب.
+            &lt;/p&gt;
+
+            &lt;img
+                src="html.jpg"
+                alt="تعلم HTML للمبتدئين"&gt;
+
+        &lt;/section&gt;
+
+    &lt;/main&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>
+📝 ملخص الدرس
+</h2>
+
+<p>
+<span class="highlight">SEO</span>
+هو تحسين صفحات الموقع لمحركات البحث.
+</p>
+
+<p>
+<span class="highlight">&lt;title&gt;</span>
+يحدد عنوان الصفحة.
+</p>
+
+<p>
+<span class="highlight">meta description</span>
+يضيف وصفًا للصفحة.
+</p>
+
+<p>
+<span class="highlight">alt</span>
+يصف الصور.
+</p>
+
+<p>
+العناوين <span class="highlight">h1 - h6</span>
+تساعد على تنظيم المحتوى.
+</p>
+
+<p>
+الروابط الداخلية تساعد على ربط صفحات الموقع.
+</p>
+
+<p>
+العناصر الدلالية تساعد على تنظيم محتوى الصفحة.
+</p>
+
+</section>
+
+
+<section class="exam-section">
+
+<div id="examIntro" class="lesson-card exam-intro">
+
+<div class="exam-icon">
+📝
+</div>
+
+<h2>
+اختبار الدرس الثامن عشر
+</h2>
+
+<p>
+
+الاختبار يحتوي على
+<strong>10 أسئلة</strong>
+
+والوقت المحدد
+<strong>10 دقائق</strong>.
+
+<br>
+
+يجب الحصول على
+<strong>7 / 10</strong>
+على الأقل للانتقال إلى الدرس التاسع عشر.
+
+</p>
+
+<button id="startExamBtn" class="start-exam-btn">
+🚀 ابدأ الامتحان
+</button>
+
+</div>
+
+
+<div id="examArea">
+
+<div class="exam-header">
+
+<strong>
+📝 اختبار الدرس الثامن عشر
+</strong>
+
+<div id="timer" class="timer">
+⏱️ 10:00
+</div>
+
+</div>
+
+
+<form id="examForm">
+
+
+<div class="question">
+
+<h3>
+1. ماذا تعني SEO؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q1" value="a">
+
+Search Engine Optimization
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q1" value="b">
+
+Simple Engine Online
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q1" value="c">
+
+Search HTML Object
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+2. أي وسم يستخدم لتحديد عنوان الصفحة؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q2" value="a">
+
+&lt;title&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q2" value="b">
+
+&lt;heading&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q2" value="c">
+
+&lt;name&gt;
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+3. ما وظيفة meta description؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q3" value="a">
+
+إضافة وصف للصفحة
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q3" value="b">
+
+إضافة جدول
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q3" value="c">
+
+تغيير لون الصفحة
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+4. ما فائدة خاصية alt في الصور؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q4" value="a">
+
+وصف الصورة
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q4" value="b">
+
+تغيير حجم الصورة فقط
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q4" value="c">
+
+حذف الصورة
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+5. أي وسم يستخدم للعنوان الرئيسي؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q5" value="a">
+
+&lt;h1&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q5" value="b">
+
+&lt;main-title&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q5" value="c">
+
+&lt;heading1&gt;
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+6. ما المقصود بالروابط الداخلية؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q6" value="a">
+
+روابط بين صفحات الموقع نفسه
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q6" value="b">
+
+روابط إلى الصور فقط
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q6" value="c">
+
+روابط خارج الإنترنت
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+7. أي وسم يساعد على جعل الصفحة مناسبة للهواتف؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q7" value="a">
+
+meta viewport
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q7" value="b">
+
+mobile-page
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q7" value="c">
+
+phone
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+8. أي عنصر يعتبر من عناصر HTML الدلالية؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q8" value="a">
+
+&lt;main&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q8" value="b">
+
+&lt;color&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q8" value="c">
+
+&lt;design&gt;
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+9. لماذا نستخدم العناوين h1 و h2 و h3؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q9" value="a">
+
+لتنظيم محتوى الصفحة
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q9" value="b">
+
+لتشغيل JavaScript
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q9" value="c">
+
+لإنشاء قاعدة بيانات
+
+</label>
+
+</div>
+
+</div>
+
+
+<div class="question">
+
+<h3>
+10. أي كود صحيح لإضافة وصف للصفحة؟
+</h3>
+
+<div class="answers">
+
+<label class="answer">
+
+<input type="radio" name="q10" value="a">
+
+&lt;meta name="description" content="تعلم HTML"&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q10" value="b">
+
+&lt;description&gt;تعلم HTML&lt;/description&gt;
+
+</label>
+
+<label class="answer">
+
+<input type="radio" name="q10" value="c">
+
+&lt;seo&gt;تعلم HTML&lt;/seo&gt;
+
+</label>
+
+</div>
+
+</div>
+
+
+<button type="submit" class="submit-exam">
+
+✅ إنهاء الامتحان وتسليم الإجابات
+
+</button>
+
+</form>
+
+</div>
+
+
+<div id="resultArea">
+
+<div class="result">
+
+<div id="resultIcon" class="result-icon">
+🎉
+</div>
+
+<h2 id="resultTitle">
+النتيجة
+</h2>
+
+<div id="resultScore" class="result-score">
+</div>
+
+<p id="resultMessage">
+</p>
+
+<div id="nextLessonContainer">
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<footer>
+
+<h3>
+HTML Master Academy 🚀
+</h3>
+
+<p>
+تعلم HTML خطوة بخطوة من الصفر حتى الاحتراف.
+</p>
+
+<p>
+HTML Master Academy 2026 ©
+</p>
+
+</footer>
+
+
+<div id="loginNotice" class="login-notice hidden">
+
+<div class="notice-text">
+💡 سجل الدخول لحفظ تقدمك.
+</div>
+
+<a href="login.html">
+تسجيل الدخول
+</a>
+
+<button id="closeNotice" class="close-notice">
+×
+</button>
+
+</div>
+
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+getDoc,
+setDoc,
+updateDoc
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+
+apiKey:
+"AIzaSyC20M4Hy2vTBI_kzygUlZbQNezCliFz3I",
+
+authDomain:
+"html-master-academy.firebaseapp.com",
+
+projectId:
+"html-master-academy",
+
+storageBucket:
+"html-master-academy.firebasestorage.app",
+
+messagingSenderId:
+"785265810868",
+
+appId:
+"1:785265810868:web:c78627e96898b15aaca6e1",
+
+measurementId:
+"G-1283VTPB5W"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+const studentName =
+document.getElementById("studentName");
+
+const studentNameText =
+document.getElementById("studentNameText");
+
+const loginNotice =
+document.getElementById("loginNotice");
+
+const closeNotice =
+document.getElementById("closeNotice");
+
+const themeBtn =
+document.getElementById("themeBtn");
+
+const startExamBtn =
+document.getElementById("startExamBtn");
+
+const examIntro =
+document.getElementById("examIntro");
+
+const examArea =
+document.getElementById("examArea");
+
+const examForm =
+document.getElementById("examForm");
+
+const timerElement =
+document.getElementById("timer");
+
+const resultArea =
+document.getElementById("resultArea");
+
+const resultIcon =
+document.getElementById("resultIcon");
+
+const resultTitle =
+document.getElementById("resultTitle");
+
+const resultScore =
+document.getElementById("resultScore");
+
+const resultMessage =
+document.getElementById("resultMessage");
+
+const nextLessonContainer =
+document.getElementById("nextLessonContainer");
+
+
+let currentUser = null;
+
+let timeLeft = 600;
+
+let timerInterval = null;
+
+let examSubmitted = false;
+
+
+onAuthStateChanged(
+auth,
+async user => {
+
+currentUser = user;
+
+if(user){
+
+studentName.classList.add("show");
+
+studentNameText.textContent =
+user.displayName ||
+user.email?.split("@")[0] ||
+"الطالب";
+
+
+try{
+
+const userRef =
+doc(db,"users",user.uid);
+
+const snap =
+await getDoc(userRef);
+
+
+if(snap.exists()){
+
+updateProgressUI(
+Number(snap.data().currentLesson || 18)
+);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}else{
+
+studentName.classList.remove("show");
+
+showLoginNotice();
+
+updateProgressUI(
+Number(
+localStorage.getItem("currentLesson") || 18
+)
+);
+
+}
+
+});
+
+
+function showLoginNotice(){
+
+if(
+localStorage.getItem("loginNoticeClosed")
+===
+"true"
+){
+
+return;
+
+}
+
+loginNotice.classList.remove("hidden");
+
+}
+
+
+closeNotice.addEventListener(
+"click",
+()=>{
+
+loginNotice.classList.add("hidden");
+
+localStorage.setItem(
+"loginNoticeClosed",
+"true"
+);
+
+});
+
+
+function updateProgressUI(
+currentLesson
+){
+
+const percentage =
+Math.round(
+((currentLesson - 1) / 20) * 100
+);
+
+document.getElementById(
+"progressNumber"
+).textContent =
+percentage + "%";
+
+document.getElementById(
+"progressFill"
+).style.width =
+Math.max(
+85,
+percentage
+) + "%";
+
+}
+
+
+const savedTheme =
+localStorage.getItem(
+"htmlAcademyTheme"
+);
+
+
+if(savedTheme === "light"){
+
+document.body.classList.add(
+"light-mode"
+);
+
+themeBtn.textContent =
+"☀️";
+
+}
+
+
+themeBtn.addEventListener(
+"click",
+()=>{
+
+document.body.classList.toggle(
+"light-mode"
+);
+
+const light =
+document.body.classList.contains(
+"light-mode"
+);
+
+themeBtn.textContent =
+light ? "☀️" : "🌙";
+
+localStorage.setItem(
+"htmlAcademyTheme",
+light ? "light" : "dark"
+);
+
+});
+
+
+document.querySelectorAll(
+".copy-btn"
+).forEach(button => {
+
+button.addEventListener(
+"click",
+async () => {
+
+try{
+
+await navigator.clipboard.writeText(
+button.dataset.code
+);
+
+const oldText =
+button.textContent;
+
+button.textContent =
+"✅ تم النسخ";
+
+setTimeout(
+()=>{
+button.textContent =
+oldText;
+},
+1500
+);
+
+}catch(error){
+
+console.error(error);
+
+}
+
+});
+
+});
+
+
+const correctAnswers = {
+
+q1:"a",
+
+q2:"a",
+
+q3:"a",
+
+q4:"a",
+
+q5:"a",
+
+q6:"a",
+
+q7:"a",
+
+q8:"a",
+
+q9:"a",
+
+q10:"a"
+
+};
+
+
+function updateTimer(){
+
+const minutes =
+Math.floor(timeLeft / 60);
+
+const seconds =
+timeLeft % 60;
+
+timerElement.textContent =
+`⏱️ ${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+
+if(timeLeft <= 0){
+
+clearInterval(timerInterval);
+
+submitExam(true);
+
+return;
+
+}
+
+timeLeft--;
+
+}
+
+
+startExamBtn.addEventListener(
+"click",
+()=>{
+
+examIntro.style.display =
+"none";
+
+examArea.style.display =
+"block";
+
+timeLeft = 600;
+
+updateTimer();
+
+timerInterval =
+setInterval(
+updateTimer,
+1000
+);
+
+examArea.scrollIntoView({
+behavior:"smooth"
+});
+
+});
+
+
+examForm.addEventListener(
+"submit",
+event => {
+
+event.preventDefault();
+
+submitExam(false);
+
+});
+
+
+async function submitExam(
+automatic
+){
+
+if(examSubmitted){
+
+return;
+
+}
+
+examSubmitted = true;
+
+clearInterval(timerInterval);
+
+
+let score = 0;
+
+
+for(
+const question in correctAnswers
+){
+
+const selected =
+document.querySelector(
+`input[name="${question}"]:checked`
+);
+
+
+if(
+selected &&
+selected.value ===
+correctAnswers[question]
+){
+
+score++;
+
+}
+
+}
+
+
+const percentage =
+score * 10;
+
+
+examArea.style.display =
+"none";
+
+resultArea.style.display =
+"block";
+
+
+if(score >= 7){
+
+resultIcon.textContent =
+"🎉";
+
+resultTitle.textContent =
+"مبروك! نجحت في الدرس الثامن عشر";
+
+resultScore.textContent =
+`درجتك: ${score} / 10 — ${percentage}%`;
+
+
+resultMessage.textContent =
+automatic
+?
+"انتهى الوقت، لكنك حققت درجة النجاح."
+:
+"أحسنت! تم فتح الدرس التاسع عشر وحفظ تقدمك.";
+
+
+await saveProgress();
+
+
+nextLessonContainer.innerHTML = `
+
+<a
+href="lesson19.html"
+class="next-btn">
+
+🚀 الانتقال إلى الدرس التاسع عشر
+
+</a>
+
+`;
+
+}else{
+
+resultIcon.textContent =
+"📚";
+
+resultTitle.textContent =
+"لم تنجح هذه المرة";
+
+resultScore.textContent =
+`درجتك: ${score} / 10 — ${percentage}%`;
+
+resultMessage.textContent =
+"تحتاج إلى 7 إجابات صحيحة على الأقل. راجع الدرس وحاول مرة أخرى.";
+
+nextLessonContainer.innerHTML = `
+
+<button
+class="start-exam-btn"
+onclick="location.reload()">
+
+🔄 إعادة الدرس والاختبار
+
+</button>
+
+`;
+
+}
+
+
+resultArea.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+async function saveProgress(){
+
+localStorage.setItem(
+"currentLesson",
+"19"
+);
+
+localStorage.setItem(
+"lesson18Completed",
+"true"
+);
+
+updateProgressUI(19);
+
+
+if(!currentUser){
+
+console.log(
+"Progress saved locally."
+);
+
+return;
+
+}
+
+
+try{
+
+const userRef =
+doc(
+db,
+"users",
+currentUser.uid
+);
+
+const userSnap =
+await getDoc(userRef);
+
+
+if(userSnap.exists()){
+
+await updateDoc(
+userRef,
+{
+
+currentLesson:19,
+
+completedLessons:18,
+
+progress:90,
+
+lastLesson:18
+
+}
+);
+
+}else{
+
+await setDoc(
+userRef,
+{
+
+name:
+currentUser.displayName ||
+"الطالب",
+
+email:
+currentUser.email ||
+"",
+
+currentLesson:19,
+
+completedLessons:18,
+
+progress:90,
+
+lastLesson:18
+
+},
+
+{merge:true}
+);
+
+}
+
+}catch(error){
+
+console.error(
+"Firebase save error:",
+error
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

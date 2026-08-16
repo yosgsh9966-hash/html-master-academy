@@ -1,0 +1,2107 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>الدرس الثالث عشر | القوائم في HTML 🚀</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#080d1d;
+    --bg-secondary:#0d1428;
+    --card:rgba(18,27,52,.78);
+    --text:#f5f7ff;
+    --text-secondary:#aeb8d0;
+    --primary:#19a7ff;
+    --purple:#7657ff;
+    --green:#20d47b;
+    --red:#ff5364;
+    --border:rgba(255,255,255,.08);
+    --radius:20px;
+    --shadow:0 20px 60px rgba(0,0,0,.30);
+    --transition:.25s ease;
+}
+
+body.light-mode{
+    --bg:#f4f7fc;
+    --bg-secondary:#fff;
+    --card:rgba(255,255,255,.92);
+    --text:#172033;
+    --text-secondary:#667085;
+    --border:rgba(16,24,40,.10);
+    --shadow:0 20px 50px rgba(16,24,40,.10);
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(25,167,255,.10),transparent 30%),
+        radial-gradient(circle at 90% 15%,rgba(118,87,255,.12),transparent 30%),
+        var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.8;
+    transition:background var(--transition),color var(--transition);
+}
+
+button{
+    font-family:inherit;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    height:78px;
+    display:flex;
+    align-items:center;
+    background:rgba(8,13,29,.80);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+body.light-mode header{
+    background:rgba(255,255,255,.85);
+}
+
+.header-inner{
+    width:min(1200px,94%);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    box-shadow:0 8px 25px rgba(25,167,255,.25);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.student-name{
+    display:none;
+    align-items:center;
+    gap:8px;
+    padding:9px 15px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--card);
+    font-weight:700;
+}
+
+.student-name.show{
+    display:flex;
+}
+
+.theme-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    width:44px;
+    height:44px;
+    border-radius:13px;
+    cursor:pointer;
+    font-size:20px;
+    transition:var(--transition);
+}
+
+.theme-btn:hover{
+    transform:translateY(-2px);
+}
+
+.container{
+    width:min(1050px,92%);
+    margin:auto;
+}
+
+.lesson-hero{
+    padding:75px 0 45px;
+    text-align:center;
+}
+
+.lesson-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:999px;
+    background:rgba(25,167,255,.10);
+    border:1px solid rgba(25,167,255,.20);
+    color:var(--primary);
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.lesson-hero h1{
+    font-size:clamp(32px,6vw,58px);
+    line-height:1.2;
+    margin-bottom:18px;
+    font-weight:950;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,var(--primary),#6d8cff,var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.lesson-hero p{
+    max-width:700px;
+    margin:auto;
+    color:var(--text-secondary);
+    font-size:18px;
+}
+
+.progress-box{
+    margin:25px 0 35px;
+    padding:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+    font-weight:800;
+}
+
+.progress-number{
+    color:var(--primary);
+}
+
+.progress-track{
+    width:100%;
+    height:10px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;
+}
+
+body.light-mode .progress-track{
+    background:rgba(16,24,40,.08);
+}
+
+.progress-fill{
+    width:60%;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,var(--primary),var(--purple));
+}
+
+.lesson-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+    margin-bottom:25px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(15px);
+}
+
+.lesson-card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:26px;
+    margin-bottom:18px;
+}
+
+.lesson-card p{
+    color:var(--text-secondary);
+    font-size:17px;
+    margin-bottom:16px;
+}
+
+.highlight{
+    color:var(--primary);
+    font-weight:800;
+}
+
+.code-box{
+    direction:ltr;
+    margin-top:20px;
+    background:#050812;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.code-header{
+    direction:rtl;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px;
+    background:rgba(255,255,255,.04);
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.code-header span{
+    font-size:13px;
+    color:#aab4cb;
+    font-weight:700;
+}
+
+.copy-btn{
+    border:none;
+    padding:7px 12px;
+    border-radius:9px;
+    background:rgba(25,167,255,.12);
+    color:#45b9ff;
+    cursor:pointer;
+}
+
+pre{
+    margin:0;
+    padding:22px;
+    overflow-x:auto;
+    color:#dce7ff;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.example-box{
+    padding:22px;
+    margin-top:20px;
+    border-radius:16px;
+    border:1px solid rgba(32,212,123,.18);
+    background:rgba(32,212,123,.06);
+}
+
+.example-box strong{
+    color:var(--green);
+}
+
+.demo-list{
+    margin:20px 0;
+    padding:20px 45px;
+    background:rgba(25,167,255,.05);
+    border:1px solid var(--border);
+    border-radius:15px;
+}
+
+.demo-list li{
+    margin:7px 0;
+}
+
+.exam-section{
+    margin-top:50px;
+    padding-bottom:70px;
+}
+
+.exam-intro{
+    text-align:center;
+    padding:45px 25px;
+}
+
+.exam-icon{
+    width:75px;
+    height:75px;
+    margin:0 auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:22px;
+    background:linear-gradient(135deg,var(--purple),var(--primary));
+    font-size:34px;
+}
+
+.exam-intro h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.exam-intro p{
+    color:var(--text-secondary);
+    margin-bottom:25px;
+}
+
+.start-exam-btn{
+    border:none;
+    padding:15px 30px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    color:white;
+    font-size:17px;
+    font-weight:900;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.start-exam-btn:hover{
+    transform:translateY(-3px);
+}
+
+#examArea,
+#resultArea{
+    display:none;
+}
+
+.exam-header{
+    position:sticky;
+    top:90px;
+    z-index:20;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 20px;
+    margin-bottom:25px;
+    border-radius:16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.timer{
+    color:var(--red);
+    font-weight:950;
+    font-size:20px;
+}
+
+.question{
+    padding:25px;
+    margin-bottom:18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.question h3{
+    font-size:18px;
+    margin-bottom:18px;
+}
+
+.answers{
+    display:grid;
+    gap:10px;
+}
+
+.answer{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 15px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.answer:hover{
+    border-color:rgba(25,167,255,.35);
+    background:rgba(25,167,255,.05);
+}
+
+.answer input{
+    accent-color:var(--primary);
+}
+
+.submit-exam{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--green),#13a962);
+    color:white;
+    font-size:18px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.result{
+    text-align:center;
+    padding:40px 25px;
+    margin-top:25px;
+    border-radius:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.result-icon{
+    font-size:55px;
+}
+
+.result h2{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.result-score{
+    font-size:22px;
+    font-weight:900;
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.next-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 28px;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    color:white;
+    font-weight:900;
+    text-decoration:none;
+}
+
+.login-notice{
+    position:fixed;
+    left:25px;
+    bottom:25px;
+    z-index:2000;
+    max-width:360px;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1px solid rgba(25,167,255,.22);
+    border-radius:15px;
+    background:rgba(13,20,40,.94);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,.30);
+    animation:noticeIn .4s ease;
+}
+
+.login-notice.hidden{
+    display:none;
+}
+
+.notice-text{
+    font-size:14px;
+    color:#d9e2f5;
+}
+
+.login-notice a{
+    color:var(--primary);
+    font-weight:900;
+    white-space:nowrap;
+    text-decoration:none;
+}
+
+.close-notice{
+    background:transparent;
+    border:none;
+    color:#9ca8c0;
+    font-size:18px;
+    cursor:pointer;
+}
+
+@keyframes noticeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+footer{
+    margin-top:20px;
+    padding:40px 20px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    background:var(--bg-secondary);
+}
+
+footer h3{
+    font-size:22px;
+    margin-bottom:7px;
+}
+
+footer p{
+    color:var(--text-secondary);
+}
+
+@media(max-width:700px){
+
+    header{
+        height:70px;
+    }
+
+    .logo{
+        font-size:17px;
+    }
+
+    .logo-icon{
+        width:36px;
+        height:36px;
+    }
+
+    .student-name{
+        font-size:12px;
+        padding:7px 10px;
+    }
+
+    .theme-btn{
+        width:40px;
+        height:40px;
+    }
+
+    .lesson-hero{
+        padding-top:50px;
+    }
+
+    .lesson-card{
+        padding:22px 18px;
+    }
+
+    .lesson-card h2{
+        font-size:22px;
+    }
+
+    .lesson-card p{
+        font-size:15px;
+    }
+
+    .demo-list{
+        padding-right:35px;
+        padding-left:25px;
+    }
+
+    .exam-header{
+        top:78px;
+    }
+
+    .login-notice{
+        left:12px;
+        right:12px;
+        bottom:12px;
+        max-width:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="header-inner">
+
+<div class="logo">
+<div class="logo-icon">🚀</div>
+HTML Master Academy
+</div>
+
+<div class="header-actions">
+
+<div id="studentName" class="student-name">
+👤
+<span id="studentNameText"></span>
+</div>
+
+<button id="themeBtn" class="theme-btn">
+🌙
+</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main>
+
+<section class="lesson-hero">
+
+<div class="container">
+
+<div class="lesson-badge">
+📚 الدرس 13 من 20
+</div>
+
+<h1>
+<span class="gradient-text">
+القوائم في HTML
+</span>
+📋
+</h1>
+
+<p>
+تعلم كيفية إنشاء القوائم المرتبة وغير المرتبة وقوائم التعريف باستخدام HTML.
+</p>
+
+</div>
+
+</section>
+
+
+<div class="container">
+
+<div class="progress-box">
+
+<div class="progress-top">
+
+<span>تقدمك في الأكاديمية</span>
+
+<span id="progressNumber" class="progress-number">
+60%
+</span>
+
+</div>
+
+<div class="progress-track">
+
+<div id="progressFill" class="progress-fill"></div>
+
+</div>
+
+</div>
+
+
+<section class="lesson-card">
+
+<h2>📋 ما هي القوائم؟</h2>
+
+<p>
+القوائم تستخدم لترتيب مجموعة من العناصر بطريقة منظمة داخل صفحة الويب.
+</p>
+
+<p>
+في HTML يوجد أكثر من نوع للقوائم، وأهمها:
+</p>
+
+<ul class="demo-list">
+<li>القائمة غير المرتبة</li>
+<li>القائمة المرتبة</li>
+<li>قائمة التعريفات</li>
+</ul>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🔵 القائمة غير المرتبة</h2>
+
+<p>
+نستخدم الوسم
+<span class="highlight">&lt;ul&gt;</span>
+لإنشاء قائمة غير مرتبة.
+</p>
+
+<p>
+وكل عنصر داخل القائمة يتم وضعه داخل الوسم
+<span class="highlight">&lt;li&gt;</span>.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Unordered List</span>
+
+<button
+class="copy-btn"
+data-code='<ul>
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+</ul>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;ul&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+</div>
+
+<div class="example-box">
+
+<strong>💡 النتيجة:</strong>
+
+<ul class="demo-list">
+<li>HTML</li>
+<li>CSS</li>
+<li>JavaScript</li>
+</ul>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🔢 القائمة المرتبة</h2>
+
+<p>
+نستخدم الوسم
+<span class="highlight">&lt;ol&gt;</span>
+عندما نريد أن تظهر العناصر بترتيب رقمي.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Ordered List</span>
+
+<button
+class="copy-btn"
+data-code='<ol>
+    <li>فتح الموقع</li>
+    <li>اختيار الدرس</li>
+    <li>مذاكرة الدرس</li>
+    <li>حل الامتحان</li>
+</ol>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;ol&gt;
+    &lt;li&gt;فتح الموقع&lt;/li&gt;
+    &lt;li&gt;اختيار الدرس&lt;/li&gt;
+    &lt;li&gt;مذاكرة الدرس&lt;/li&gt;
+    &lt;li&gt;حل الامتحان&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+</div>
+
+<div class="example-box">
+
+<strong>💡 النتيجة:</strong>
+
+<ol class="demo-list">
+<li>فتح الموقع</li>
+<li>اختيار الدرس</li>
+<li>مذاكرة الدرس</li>
+<li>حل الامتحان</li>
+</ol>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>⚪ عنصر القائمة &lt;li&gt;</h2>
+
+<p>
+الوسم
+<span class="highlight">&lt;li&gt;</span>
+يعني List Item، أي عنصر داخل القائمة.
+</p>
+
+<p>
+لا نستخدم
+<span class="highlight">&lt;li&gt;</span>
+بمفرده عادةً، بل يكون داخل
+<span class="highlight">&lt;ul&gt;</span>
+أو
+<span class="highlight">&lt;ol&gt;</span>.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>List Item</span>
+
+<button
+class="copy-btn"
+data-code='<ul>
+    <li>العنصر الأول</li>
+    <li>العنصر الثاني</li>
+</ul>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;ul&gt;
+    &lt;li&gt;العنصر الأول&lt;/li&gt;
+    &lt;li&gt;العنصر الثاني&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🎨 تغيير شكل القائمة</h2>
+
+<p>
+يمكن باستخدام CSS تغيير شكل العلامات الموجودة بجانب عناصر القائمة.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>CSS List Style</span>
+
+<button
+class="copy-btn"
+data-code='ul {
+    list-style-type: square;
+}'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>ul {
+    list-style-type: square;
+}</code></pre>
+
+</div>
+
+<p>
+ومن القيم المشهورة:
+</p>
+
+<ul class="demo-list">
+<li>disc</li>
+<li>circle</li>
+<li>square</li>
+</ul>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🔤 تغيير بداية القائمة المرتبة</h2>
+
+<p>
+يمكن استخدام الخاصية
+<span class="highlight">start</span>
+لتحديد الرقم الذي تبدأ منه القائمة المرتبة.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Ordered List Start</span>
+
+<button
+class="copy-btn"
+data-code='<ol start="5">
+    <li>HTML</li>
+    <li>CSS</li>
+    <li>JavaScript</li>
+</ol>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;ol start="5"&gt;
+    &lt;li&gt;HTML&lt;/li&gt;
+    &lt;li&gt;CSS&lt;/li&gt;
+    &lt;li&gt;JavaScript&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+
+</div>
+
+<div class="example-box">
+
+<strong>💡 النتيجة:</strong>
+
+<ol start="5" class="demo-list">
+<li>HTML</li>
+<li>CSS</li>
+<li>JavaScript</li>
+</ol>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>📖 قائمة التعريفات</h2>
+
+<p>
+يمكن استخدام
+<span class="highlight">&lt;dl&gt;</span>
+لإنشاء قائمة تعريفات.
+</p>
+
+<p>
+ويتم استخدام
+<span class="highlight">&lt;dt&gt;</span>
+للمصطلح، و
+<span class="highlight">&lt;dd&gt;</span>
+للتعريف.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Description List</span>
+
+<button
+class="copy-btn"
+data-code='<dl>
+    <dt>HTML</dt>
+    <dd>لغة بناء هيكل صفحات الويب.</dd>
+
+    <dt>CSS</dt>
+    <dd>لغة تنسيق صفحات الويب.</dd>
+</dl>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;dl&gt;
+
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;لغة بناء هيكل صفحات الويب.&lt;/dd&gt;
+
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;لغة تنسيق صفحات الويب.&lt;/dd&gt;
+
+&lt;/dl&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🧠 مثال عملي كامل</h2>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Complete HTML</span>
+
+<button
+class="copy-btn"
+data-code='<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+    <meta charset="UTF-8">
+    <title>القوائم في HTML</title>
+</head>
+
+<body>
+
+    <h1>لغات البرمجة</h1>
+
+    <h2>قائمة غير مرتبة</h2>
+
+    <ul>
+        <li>HTML</li>
+        <li>CSS</li>
+        <li>JavaScript</li>
+    </ul>
+
+    <h2>قائمة مرتبة</h2>
+
+    <ol>
+        <li>تعلم HTML</li>
+        <li>تعلم CSS</li>
+        <li>تعلم JavaScript</li>
+    </ol>
+
+    <h2>قائمة تعريفات</h2>
+
+    <dl>
+        <dt>HTML</dt>
+        <dd>لغة بناء صفحات الويب.</dd>
+
+        <dt>CSS</dt>
+        <dd>لغة تنسيق صفحات الويب.</dd>
+    </dl>
+
+</body>
+
+</html>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;title&gt;القوائم في HTML&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;لغات البرمجة&lt;/h1&gt;
+
+    &lt;h2&gt;قائمة غير مرتبة&lt;/h2&gt;
+
+    &lt;ul&gt;
+        &lt;li&gt;HTML&lt;/li&gt;
+        &lt;li&gt;CSS&lt;/li&gt;
+        &lt;li&gt;JavaScript&lt;/li&gt;
+    &lt;/ul&gt;
+
+    &lt;h2&gt;قائمة مرتبة&lt;/h2&gt;
+
+    &lt;ol&gt;
+        &lt;li&gt;تعلم HTML&lt;/li&gt;
+        &lt;li&gt;تعلم CSS&lt;/li&gt;
+        &lt;li&gt;تعلم JavaScript&lt;/li&gt;
+    &lt;/ol&gt;
+
+    &lt;h2&gt;قائمة تعريفات&lt;/h2&gt;
+
+    &lt;dl&gt;
+        &lt;dt&gt;HTML&lt;/dt&gt;
+        &lt;dd&gt;لغة بناء صفحات الويب.&lt;/dd&gt;
+
+        &lt;dt&gt;CSS&lt;/dt&gt;
+        &lt;dd&gt;لغة تنسيق صفحات الويب.&lt;/dd&gt;
+    &lt;/dl&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>📝 ملخص الدرس</h2>
+
+<p>
+<span class="highlight">&lt;ul&gt;</span>
+لإنشاء قائمة غير مرتبة.
+</p>
+
+<p>
+<span class="highlight">&lt;ol&gt;</span>
+لإنشاء قائمة مرتبة.
+</p>
+
+<p>
+<span class="highlight">&lt;li&gt;</span>
+لإنشاء عنصر داخل القائمة.
+</p>
+
+<p>
+<span class="highlight">&lt;dl&gt;</span>
+لإنشاء قائمة تعريفات.
+</p>
+
+<p>
+<span class="highlight">&lt;dt&gt;</span>
+لتحديد المصطلح.
+</p>
+
+<p>
+<span class="highlight">&lt;dd&gt;</span>
+لكتابة تعريف المصطلح.
+</p>
+
+</section>
+
+
+<section class="exam-section">
+
+<div id="examIntro" class="lesson-card exam-intro">
+
+<div class="exam-icon">
+📝
+</div>
+
+<h2>اختبار الدرس الثالث عشر</h2>
+
+<p>
+الاختبار يحتوي على
+<strong>10 أسئلة</strong>
+والوقت المحدد
+<strong>10 دقائق</strong>.
+<br>
+يجب الحصول على
+<strong>7 / 10</strong>
+على الأقل للانتقال إلى الدرس الرابع عشر.
+</p>
+
+<button id="startExamBtn" class="start-exam-btn">
+🚀 ابدأ الامتحان
+</button>
+
+</div>
+
+
+<div id="examArea">
+
+<div class="exam-header">
+
+<strong>📝 اختبار الدرس الثالث عشر</strong>
+
+<div id="timer" class="timer">
+⏱️ 10:00
+</div>
+
+</div>
+
+
+<form id="examForm">
+
+
+<div class="question">
+
+<h3>1. أي وسم يستخدم لإنشاء قائمة غير مرتبة؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q1" value="a">
+&lt;ul&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q1" value="b">
+&lt;ol&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q1" value="c">
+&lt;li&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>2. أي وسم يستخدم لإنشاء قائمة مرتبة؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q2" value="a">
+&lt;ol&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q2" value="b">
+&lt;ul&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q2" value="c">
+&lt;list&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>3. ما وظيفة الوسم &lt;li&gt;؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q3" value="a">
+إنشاء عنصر داخل القائمة
+</label>
+
+<label class="answer">
+<input type="radio" name="q3" value="b">
+إنشاء صورة
+</label>
+
+<label class="answer">
+<input type="radio" name="q3" value="c">
+إنشاء رابط
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>4. ما الذي يميز القائمة المرتبة؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q4" value="a">
+تظهر العناصر بترتيب رقمي
+</label>
+
+<label class="answer">
+<input type="radio" name="q4" value="b">
+لا تحتوي على عناصر
+</label>
+
+<label class="answer">
+<input type="radio" name="q4" value="c">
+تستخدم للصور فقط
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>5. أي وسم يستخدم لقائمة التعريفات؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q5" value="a">
+&lt;dl&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q5" value="b">
+&lt;definition&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q5" value="c">
+&lt;info&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>6. أي وسم يستخدم لتحديد المصطلح في قائمة التعريفات؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q6" value="a">
+&lt;dt&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q6" value="b">
+&lt;term&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q6" value="c">
+&lt;title&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>7. أي وسم يستخدم لكتابة تعريف المصطلح؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q7" value="a">
+&lt;dd&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q7" value="b">
+&lt;definition&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q7" value="c">
+&lt;text&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>8. ما الخاصية التي تحدد شكل العلامة في القائمة باستخدام CSS؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q8" value="a">
+list-style-type
+</label>
+
+<label class="answer">
+<input type="radio" name="q8" value="b">
+list-type
+</label>
+
+<label class="answer">
+<input type="radio" name="q8" value="c">
+style-list
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>9. ما الخاصية التي تحدد رقم بداية القائمة المرتبة؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q9" value="a">
+start
+</label>
+
+<label class="answer">
+<input type="radio" name="q9" value="b">
+begin
+</label>
+
+<label class="answer">
+<input type="radio" name="q9" value="c">
+number
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>10. أي كود صحيح لإنشاء قائمة تحتوي على HTML و CSS؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q10" value="a">
+&lt;ul&gt;&lt;li&gt;HTML&lt;/li&gt;&lt;li&gt;CSS&lt;/li&gt;&lt;/ul&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q10" value="b">
+&lt;list&gt;HTML CSS&lt;/list&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q10" value="c">
+&lt;items&gt;HTML CSS&lt;/items&gt;
+</label>
+
+</div>
+</div>
+
+
+<button type="submit" class="submit-exam">
+✅ إنهاء الامتحان وتسليم الإجابات
+</button>
+
+</form>
+
+</div>
+
+
+<div id="resultArea">
+
+<div class="result">
+
+<div id="resultIcon" class="result-icon">
+🎉
+</div>
+
+<h2 id="resultTitle">النتيجة</h2>
+
+<div id="resultScore" class="result-score"></div>
+
+<p id="resultMessage"></p>
+
+<div id="nextLessonContainer"></div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<footer>
+
+<h3>HTML Master Academy 🚀</h3>
+
+<p>
+تعلم HTML خطوة بخطوة من الصفر حتى الاحتراف.
+</p>
+
+<p>
+HTML Master Academy 2026 ©
+</p>
+
+</footer>
+
+
+<div id="loginNotice" class="login-notice hidden">
+
+<div class="notice-text">
+💡 سجل الدخول لحفظ تقدمك.
+</div>
+
+<a href="login.html">
+تسجيل الدخول
+</a>
+
+<button id="closeNotice" class="close-notice">
+×
+</button>
+
+</div>
+
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+getDoc,
+setDoc,
+updateDoc
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+
+apiKey:
+"AIzaSyC20M4Hy2vTBI_kzygUlZbQNezCliFz3I",
+
+authDomain:
+"html-master-academy.firebaseapp.com",
+
+projectId:
+"html-master-academy",
+
+storageBucket:
+"html-master-academy.firebasestorage.app",
+
+messagingSenderId:
+"785265810868",
+
+appId:
+"1:785265810868:web:c78627e96898b15aaca6e1",
+
+measurementId:
+"G-1283VTPB5W"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+
+
+const studentName =
+document.getElementById("studentName");
+
+const studentNameText =
+document.getElementById("studentNameText");
+
+const loginNotice =
+document.getElementById("loginNotice");
+
+const closeNotice =
+document.getElementById("closeNotice");
+
+const themeBtn =
+document.getElementById("themeBtn");
+
+const startExamBtn =
+document.getElementById("startExamBtn");
+
+const examIntro =
+document.getElementById("examIntro");
+
+const examArea =
+document.getElementById("examArea");
+
+const examForm =
+document.getElementById("examForm");
+
+const timerElement =
+document.getElementById("timer");
+
+const resultArea =
+document.getElementById("resultArea");
+
+const resultIcon =
+document.getElementById("resultIcon");
+
+const resultTitle =
+document.getElementById("resultTitle");
+
+const resultScore =
+document.getElementById("resultScore");
+
+const resultMessage =
+document.getElementById("resultMessage");
+
+const nextLessonContainer =
+document.getElementById("nextLessonContainer");
+
+
+let currentUser = null;
+let timeLeft = 600;
+let timerInterval = null;
+let examSubmitted = false;
+
+
+onAuthStateChanged(
+auth,
+async user => {
+
+currentUser = user;
+
+if(user){
+
+studentName.classList.add("show");
+
+studentNameText.textContent =
+user.displayName ||
+user.email?.split("@")[0] ||
+"الطالب";
+
+try{
+
+const userRef =
+doc(db,"users",user.uid);
+
+const snap =
+await getDoc(userRef);
+
+if(snap.exists()){
+
+updateProgressUI(
+Number(snap.data().currentLesson || 13)
+);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}else{
+
+studentName.classList.remove("show");
+
+showLoginNotice();
+
+updateProgressUI(
+Number(
+localStorage.getItem("currentLesson") || 13
+)
+);
+
+}
+
+});
+
+
+function showLoginNotice(){
+
+if(
+localStorage.getItem("loginNoticeClosed")
+===
+"true"
+){
+
+return;
+
+}
+
+loginNotice.classList.remove("hidden");
+
+}
+
+
+closeNotice.addEventListener(
+"click",
+()=>{
+
+loginNotice.classList.add("hidden");
+
+localStorage.setItem(
+"loginNoticeClosed",
+"true"
+);
+
+});
+
+
+function updateProgressUI(
+currentLesson
+){
+
+const percentage =
+Math.round(
+((currentLesson - 1) / 20) * 100
+);
+
+document.getElementById(
+"progressNumber"
+).textContent =
+percentage + "%";
+
+document.getElementById(
+"progressFill"
+).style.width =
+Math.max(
+60,
+percentage
+) + "%";
+
+}
+
+
+const savedTheme =
+localStorage.getItem(
+"htmlAcademyTheme"
+);
+
+if(savedTheme === "light"){
+
+document.body.classList.add(
+"light-mode"
+);
+
+themeBtn.textContent = "☀️";
+
+}
+
+
+themeBtn.addEventListener(
+"click",
+()=>{
+
+document.body.classList.toggle(
+"light-mode"
+);
+
+const light =
+document.body.classList.contains(
+"light-mode"
+);
+
+themeBtn.textContent =
+light ? "☀️" : "🌙";
+
+localStorage.setItem(
+"htmlAcademyTheme",
+light ? "light" : "dark"
+);
+
+});
+
+
+document.querySelectorAll(
+".copy-btn"
+).forEach(button => {
+
+button.addEventListener(
+"click",
+async () => {
+
+try{
+
+await navigator.clipboard.writeText(
+button.dataset.code
+);
+
+const oldText =
+button.textContent;
+
+button.textContent =
+"✅ تم النسخ";
+
+setTimeout(
+()=>{
+button.textContent =
+oldText;
+},
+1500
+);
+
+}catch(error){
+
+console.error(error);
+
+}
+
+});
+
+});
+
+
+const correctAnswers = {
+
+q1:"a",
+q2:"a",
+q3:"a",
+q4:"a",
+q5:"a",
+q6:"a",
+q7:"a",
+q8:"a",
+q9:"a",
+q10:"a"
+
+};
+
+
+function updateTimer(){
+
+const minutes =
+Math.floor(timeLeft / 60);
+
+const seconds =
+timeLeft % 60;
+
+timerElement.textContent =
+`⏱️ ${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+if(timeLeft <= 0){
+
+clearInterval(timerInterval);
+
+submitExam(true);
+
+return;
+
+}
+
+timeLeft--;
+
+}
+
+
+startExamBtn.addEventListener(
+"click",
+()=>{
+
+examIntro.style.display = "none";
+examArea.style.display = "block";
+
+timeLeft = 600;
+
+updateTimer();
+
+timerInterval =
+setInterval(
+updateTimer,
+1000
+);
+
+examArea.scrollIntoView({
+behavior:"smooth"
+});
+
+});
+
+
+examForm.addEventListener(
+"submit",
+event => {
+
+event.preventDefault();
+
+submitExam(false);
+
+});
+
+
+async function submitExam(
+automatic
+){
+
+if(examSubmitted){
+return;
+}
+
+examSubmitted = true;
+
+clearInterval(timerInterval);
+
+let score = 0;
+
+for(
+const question in correctAnswers
+){
+
+const selected =
+document.querySelector(
+`input[name="${question}"]:checked`
+);
+
+if(
+selected &&
+selected.value ===
+correctAnswers[question]
+){
+
+score++;
+
+}
+
+}
+
+const percentage =
+score * 10;
+
+examArea.style.display = "none";
+resultArea.style.display = "block";
+
+
+if(score >= 7){
+
+resultIcon.textContent = "🎉";
+
+resultTitle.textContent =
+"مبروك! نجحت في الدرس الثالث عشر";
+
+resultScore.textContent =
+`درجتك: ${score} / 10 — ${percentage}%`;
+
+resultMessage.textContent =
+automatic
+?
+"انتهى الوقت، لكنك حققت درجة النجاح."
+:
+"أحسنت! تم فتح الدرس الرابع عشر وحفظ تقدمك.";
+
+await saveProgress();
+
+
+nextLessonContainer.innerHTML = `
+
+<a
+href="lesson14.html"
+class="next-btn">
+
+🚀 الانتقال إلى الدرس الرابع عشر
+
+</a>
+
+`;
+
+}else{
+
+resultIcon.textContent = "📚";
+
+resultTitle.textContent =
+"لم تنجح هذه المرة";
+
+resultScore.textContent =
+`درجتك: ${score} / 10 — ${percentage}%`;
+
+resultMessage.textContent =
+"تحتاج إلى 7 إجابات صحيحة على الأقل. راجع الدرس وحاول مرة أخرى.";
+
+nextLessonContainer.innerHTML = `
+
+<button
+class="start-exam-btn"
+onclick="location.reload()">
+
+🔄 إعادة الدرس والاختبار
+
+</button>
+
+`;
+
+}
+
+
+resultArea.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+async function saveProgress(){
+
+localStorage.setItem(
+"currentLesson",
+"14"
+);
+
+localStorage.setItem(
+"lesson13Completed",
+"true"
+);
+
+updateProgressUI(14);
+
+
+if(!currentUser){
+
+console.log(
+"Progress saved locally."
+);
+
+return;
+
+}
+
+
+try{
+
+const userRef =
+doc(
+db,
+"users",
+currentUser.uid
+);
+
+const userSnap =
+await getDoc(userRef);
+
+
+if(userSnap.exists()){
+
+await updateDoc(
+userRef,
+{
+
+currentLesson:14,
+
+completedLessons:13,
+
+progress:65,
+
+lastLesson:13
+
+}
+);
+
+}else{
+
+await setDoc(
+userRef,
+{
+
+name:
+currentUser.displayName ||
+"الطالب",
+
+email:
+currentUser.email ||
+"",
+
+currentLesson:14,
+
+completedLessons:13,
+
+progress:65,
+
+lastLesson:13
+
+},
+
+{merge:true}
+);
+
+}
+
+}catch(error){
+
+console.error(
+"Firebase save error:",
+error
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

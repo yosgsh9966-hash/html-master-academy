@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>الدرس الخامس عشر | النماذج Forms في HTML 🚀</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+:root{
+    --bg:#080d1d;
+    --bg-secondary:#0d1428;
+    --card:rgba(18,27,52,.78);
+    --text:#f5f7ff;
+    --text-secondary:#aeb8d0;
+    --primary:#19a7ff;
+    --purple:#7657ff;
+    --green:#20d47b;
+    --red:#ff5364;
+    --border:rgba(255,255,255,.08);
+    --radius:20px;
+    --shadow:0 20px 60px rgba(0,0,0,.30);
+    --transition:.25s ease;
+}
+
+body.light-mode{
+    --bg:#f4f7fc;
+    --bg-secondary:#fff;
+    --card:rgba(255,255,255,.92);
+    --text:#172033;
+    --text-secondary:#667085;
+    --border:rgba(16,24,40,.10);
+    --shadow:0 20px 50px rgba(16,24,40,.10);
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(circle at 10% 10%,rgba(25,167,255,.10),transparent 30%),
+        radial-gradient(circle at 90% 15%,rgba(118,87,255,.12),transparent 30%),
+        var(--bg);
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Tahoma,Arial,sans-serif;
+    line-height:1.8;
+    transition:background var(--transition),color var(--transition);
+}
+
+button{
+    font-family:inherit;
+}
+
+header{
+    position:sticky;
+    top:0;
+    z-index:1000;
+    height:78px;
+    display:flex;
+    align-items:center;
+    background:rgba(8,13,29,.80);
+    backdrop-filter:blur(18px);
+    border-bottom:1px solid var(--border);
+}
+
+body.light-mode header{
+    background:rgba(255,255,255,.85);
+}
+
+.header-inner{
+    width:min(1200px,94%);
+    margin:auto;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+}
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:22px;
+    font-weight:900;
+    white-space:nowrap;
+}
+
+.logo-icon{
+    width:42px;
+    height:42px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    box-shadow:0 8px 25px rgba(25,167,255,.25);
+}
+
+.header-actions{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.student-name{
+    display:none;
+    align-items:center;
+    gap:8px;
+    padding:9px 15px;
+    border:1px solid var(--border);
+    border-radius:999px;
+    background:var(--card);
+    font-weight:700;
+}
+
+.student-name.show{
+    display:flex;
+}
+
+.theme-btn{
+    border:1px solid var(--border);
+    background:var(--card);
+    color:var(--text);
+    width:44px;
+    height:44px;
+    border-radius:13px;
+    cursor:pointer;
+    font-size:20px;
+    transition:var(--transition);
+}
+
+.theme-btn:hover{
+    transform:translateY(-2px);
+}
+
+.container{
+    width:min(1050px,92%);
+    margin:auto;
+}
+
+.lesson-hero{
+    padding:75px 0 45px;
+    text-align:center;
+}
+
+.lesson-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:8px 16px;
+    border-radius:999px;
+    background:rgba(25,167,255,.10);
+    border:1px solid rgba(25,167,255,.20);
+    color:var(--primary);
+    font-weight:800;
+    margin-bottom:20px;
+}
+
+.lesson-hero h1{
+    font-size:clamp(32px,6vw,58px);
+    line-height:1.2;
+    margin-bottom:18px;
+    font-weight:950;
+}
+
+.gradient-text{
+    background:linear-gradient(90deg,var(--primary),#6d8cff,var(--purple));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+}
+
+.lesson-hero p{
+    max-width:700px;
+    margin:auto;
+    color:var(--text-secondary);
+    font-size:18px;
+}
+
+.progress-box{
+    margin:25px 0 35px;
+    padding:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    box-shadow:var(--shadow);
+}
+
+.progress-top{
+    display:flex;
+    justify-content:space-between;
+    margin-bottom:12px;
+    font-weight:800;
+}
+
+.progress-number{
+    color:var(--primary);
+}
+
+.progress-track{
+    width:100%;
+    height:10px;
+    border-radius:999px;
+    background:rgba(255,255,255,.08);
+    overflow:hidden;
+}
+
+body.light-mode .progress-track{
+    background:rgba(16,24,40,.08);
+}
+
+.progress-fill{
+    width:70%;
+    height:100%;
+    border-radius:inherit;
+    background:linear-gradient(90deg,var(--primary),var(--purple));
+}
+
+.lesson-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:32px;
+    margin-bottom:25px;
+    box-shadow:var(--shadow);
+    backdrop-filter:blur(15px);
+}
+
+.lesson-card h2{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:26px;
+    margin-bottom:18px;
+}
+
+.lesson-card p{
+    color:var(--text-secondary);
+    font-size:17px;
+    margin-bottom:16px;
+}
+
+.highlight{
+    color:var(--primary);
+    font-weight:800;
+}
+
+.code-box{
+    direction:ltr;
+    margin-top:20px;
+    background:#050812;
+    border:1px solid rgba(255,255,255,.08);
+    border-radius:16px;
+    overflow:hidden;
+}
+
+.code-header{
+    direction:rtl;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:12px 16px;
+    background:rgba(255,255,255,.04);
+    border-bottom:1px solid rgba(255,255,255,.07);
+}
+
+.code-header span{
+    font-size:13px;
+    color:#aab4cb;
+    font-weight:700;
+}
+
+.copy-btn{
+    border:none;
+    padding:7px 12px;
+    border-radius:9px;
+    background:rgba(25,167,255,.12);
+    color:#45b9ff;
+    cursor:pointer;
+}
+
+pre{
+    margin:0;
+    padding:22px;
+    overflow-x:auto;
+    color:#dce7ff;
+    font-family:Consolas,"Courier New",monospace;
+    font-size:15px;
+    line-height:1.7;
+}
+
+.example-box{
+    padding:22px;
+    margin-top:20px;
+    border-radius:16px;
+    border:1px solid rgba(32,212,123,.18);
+    background:rgba(32,212,123,.06);
+    overflow-x:auto;
+}
+
+.example-box strong{
+    color:var(--green);
+}
+
+.demo-form{
+    max-width:600px;
+    margin:15px auto 0;
+    padding:20px;
+    border-radius:15px;
+    background:rgba(255,255,255,.04);
+}
+
+.demo-form label{
+    display:block;
+    margin-bottom:7px;
+    font-weight:800;
+}
+
+.demo-form input,
+.demo-form select,
+.demo-form textarea{
+    width:100%;
+    padding:12px;
+    margin-bottom:15px;
+    border:1px solid rgba(25,167,255,.25);
+    border-radius:10px;
+    background:rgba(0,0,0,.15);
+    color:var(--text);
+    font-family:inherit;
+}
+
+.demo-form textarea{
+    min-height:100px;
+    resize:vertical;
+}
+
+.demo-form button{
+    padding:11px 25px;
+    border:none;
+    border-radius:10px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    color:white;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.exam-section{
+    margin-top:50px;
+    padding-bottom:70px;
+}
+
+.exam-intro{
+    text-align:center;
+    padding:45px 25px;
+}
+
+.exam-icon{
+    width:75px;
+    height:75px;
+    margin:0 auto 20px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    border-radius:22px;
+    background:linear-gradient(135deg,var(--purple),var(--primary));
+    font-size:34px;
+}
+
+.exam-intro h2{
+    font-size:32px;
+    margin-bottom:10px;
+}
+
+.exam-intro p{
+    color:var(--text-secondary);
+    margin-bottom:25px;
+}
+
+.start-exam-btn{
+    border:none;
+    padding:15px 30px;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    color:white;
+    font-size:17px;
+    font-weight:900;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.start-exam-btn:hover{
+    transform:translateY(-3px);
+}
+
+#examArea,
+#resultArea{
+    display:none;
+}
+
+.exam-header{
+    position:sticky;
+    top:90px;
+    z-index:20;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 20px;
+    margin-bottom:25px;
+    border-radius:16px;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.timer{
+    color:var(--red);
+    font-weight:950;
+    font-size:20px;
+}
+
+.question{
+    padding:25px;
+    margin-bottom:18px;
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:18px;
+}
+
+.question h3{
+    font-size:18px;
+    margin-bottom:18px;
+}
+
+.answers{
+    display:grid;
+    gap:10px;
+}
+
+.answer{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:13px 15px;
+    border:1px solid var(--border);
+    border-radius:12px;
+    cursor:pointer;
+    transition:var(--transition);
+}
+
+.answer:hover{
+    border-color:rgba(25,167,255,.35);
+    background:rgba(25,167,255,.05);
+}
+
+.answer input{
+    accent-color:var(--primary);
+}
+
+.submit-exam{
+    width:100%;
+    padding:16px;
+    border:none;
+    border-radius:14px;
+    background:linear-gradient(135deg,var(--green),#13a962);
+    color:white;
+    font-size:18px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.result{
+    text-align:center;
+    padding:40px 25px;
+    margin-top:25px;
+    border-radius:20px;
+    background:var(--card);
+    border:1px solid var(--border);
+    box-shadow:var(--shadow);
+}
+
+.result-icon{
+    font-size:55px;
+}
+
+.result h2{
+    font-size:30px;
+    margin-bottom:10px;
+}
+
+.result-score{
+    font-size:22px;
+    font-weight:900;
+    color:var(--primary);
+    margin-bottom:20px;
+}
+
+.next-btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding:14px 28px;
+    border-radius:13px;
+    background:linear-gradient(135deg,var(--primary),var(--purple));
+    color:white;
+    font-weight:900;
+    text-decoration:none;
+}
+
+.login-notice{
+    position:fixed;
+    left:25px;
+    bottom:25px;
+    z-index:2000;
+    max-width:360px;
+    padding:16px 18px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    border:1px solid rgba(25,167,255,.22);
+    border-radius:15px;
+    background:rgba(13,20,40,.94);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,.30);
+    animation:noticeIn .4s ease;
+}
+
+.login-notice.hidden{
+    display:none;
+}
+
+.notice-text{
+    font-size:14px;
+    color:#d9e2f5;
+}
+
+.login-notice a{
+    color:var(--primary);
+    font-weight:900;
+    white-space:nowrap;
+    text-decoration:none;
+}
+
+.close-notice{
+    background:transparent;
+    border:none;
+    color:#9ca8c0;
+    font-size:18px;
+    cursor:pointer;
+}
+
+@keyframes noticeIn{
+    from{
+        opacity:0;
+        transform:translateY(15px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0);
+    }
+}
+
+footer{
+    margin-top:20px;
+    padding:40px 20px;
+    text-align:center;
+    border-top:1px solid var(--border);
+    background:var(--bg-secondary);
+}
+
+footer h3{
+    font-size:22px;
+    margin-bottom:7px;
+}
+
+footer p{
+    color:var(--text-secondary);
+}
+
+@media(max-width:700px){
+
+    header{
+        height:70px;
+    }
+
+    .logo{
+        font-size:17px;
+    }
+
+    .logo-icon{
+        width:36px;
+        height:36px;
+    }
+
+    .student-name{
+        font-size:12px;
+        padding:7px 10px;
+    }
+
+    .theme-btn{
+        width:40px;
+        height:40px;
+    }
+
+    .lesson-hero{
+        padding-top:50px;
+    }
+
+    .lesson-card{
+        padding:22px 18px;
+    }
+
+    .lesson-card h2{
+        font-size:22px;
+    }
+
+    .lesson-card p{
+        font-size:15px;
+    }
+
+    .exam-header{
+        top:78px;
+    }
+
+    .login-notice{
+        left:12px;
+        right:12px;
+        bottom:12px;
+        max-width:none;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="header-inner">
+
+<div class="logo">
+<div class="logo-icon">🚀</div>
+HTML Master Academy
+</div>
+
+<div class="header-actions">
+
+<div id="studentName" class="student-name">
+👤
+<span id="studentNameText"></span>
+</div>
+
+<button id="themeBtn" class="theme-btn">🌙</button>
+
+</div>
+
+</div>
+
+</header>
+
+
+<main>
+
+<section class="lesson-hero">
+
+<div class="container">
+
+<div class="lesson-badge">
+📚 الدرس 15 من 20
+</div>
+
+<h1>
+<span class="gradient-text">النماذج Forms في HTML</span>
+📝
+</h1>
+
+<p>
+تعلم كيفية إنشاء النماذج وإضافة حقول إدخال مختلفة لجمع البيانات من المستخدمين.
+</p>
+
+</div>
+
+</section>
+
+
+<div class="container">
+
+<div class="progress-box">
+
+<div class="progress-top">
+<span>تقدمك في الأكاديمية</span>
+<span id="progressNumber" class="progress-number">70%</span>
+</div>
+
+<div class="progress-track">
+<div id="progressFill" class="progress-fill"></div>
+</div>
+
+</div>
+
+
+<section class="lesson-card">
+
+<h2>📝 ما هو Form؟</h2>
+
+<p>
+النموذج <span class="highlight">&lt;form&gt;</span> يستخدم لجمع البيانات من المستخدم وإرسالها إلى الخادم.
+</p>
+
+<p>
+يمكن استخدام النماذج في تسجيل الدخول، إنشاء الحسابات، البحث، التواصل، وإرسال البيانات.
+</p>
+
+<div class="example-box">
+
+<strong>💡 مثال بسيط:</strong>
+
+<form class="demo-form">
+
+<label>اسم المستخدم:</label>
+
+<input type="text" placeholder="اكتب اسمك">
+
+<button type="button">إرسال</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🏗️ إنشاء نموذج باستخدام &lt;form&gt;</h2>
+
+<p>
+نستخدم الوسم <span class="highlight">&lt;form&gt;</span> لإنشاء نموذج HTML.
+</p>
+
+<p>
+يمكن وضع عناصر الإدخال المختلفة داخل النموذج.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Basic Form</span>
+
+<button
+class="copy-btn"
+data-code='<form>
+    <input type="text">
+    <button type="submit">إرسال</button>
+</form>'>
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;form&gt;
+    &lt;input type="text"&gt;
+    &lt;button type="submit"&gt;إرسال&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>⌨️ حقل الإدخال &lt;input&gt;</h2>
+
+<p>
+الوسم <span class="highlight">&lt;input&gt;</span> يستخدم لإنشاء حقل يستطيع المستخدم إدخال البيانات بداخله.
+</p>
+
+<p>
+ويتغير نوع الحقل باستخدام الخاصية <span class="highlight">type</span>.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Input</span>
+
+<button
+class="copy-btn"
+data-code='<input type="text" placeholder="اكتب اسمك">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;input type="text" placeholder="اكتب اسمك"&gt;</code></pre>
+
+</div>
+
+<div class="example-box">
+
+<strong>💡 النتيجة:</strong>
+
+<form class="demo-form">
+
+<label>الاسم:</label>
+
+<input type="text" placeholder="اكتب اسمك">
+
+</form>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>📧 أنواع input المهمة</h2>
+
+<p>
+يمكن تغيير نوع حقل الإدخال باستخدام الخاصية <span class="highlight">type</span>.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Input Types</span>
+
+<button
+class="copy-btn"
+data-code='<input type="text">
+<input type="email">
+<input type="password">
+<input type="number">
+<input type="date">
+<input type="checkbox">
+<input type="radio">
+<input type="file">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;input type="text"&gt;
+&lt;input type="email"&gt;
+&lt;input type="password"&gt;
+&lt;input type="number"&gt;
+&lt;input type="date"&gt;
+&lt;input type="checkbox"&gt;
+&lt;input type="radio"&gt;
+&lt;input type="file"&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🔐 حقل كلمة المرور</h2>
+
+<p>
+عند استخدام <span class="highlight">type="password"</span> يتم إخفاء الأحرف التي يكتبها المستخدم.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Password</span>
+
+<button
+class="copy-btn"
+data-code='<label>كلمة المرور:</label>
+<input type="password" placeholder="اكتب كلمة المرور">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;label&gt;كلمة المرور:&lt;/label&gt;
+&lt;input type="password" placeholder="اكتب كلمة المرور"&gt;</code></pre>
+
+</div>
+
+<div class="example-box">
+
+<strong>💡 مثال:</strong>
+
+<form class="demo-form">
+
+<label>كلمة المرور:</label>
+
+<input type="password" placeholder="اكتب كلمة المرور">
+
+</form>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>📧 البريد الإلكتروني</h2>
+
+<p>
+نستخدم <span class="highlight">type="email"</span> لإنشاء حقل مخصص للبريد الإلكتروني.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Email</span>
+
+<button
+class="copy-btn"
+data-code='<input type="email" placeholder="example@gmail.com">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;input type="email" placeholder="example@gmail.com"&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🔢 الأرقام</h2>
+
+<p>
+نستخدم <span class="highlight">type="number"</span> لإدخال الأرقام.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Number</span>
+
+<button
+class="copy-btn"
+data-code='<input type="number" min="1" max="100">'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;input type="number" min="1" max="100"&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>☑️ Checkbox</h2>
+
+<p>
+يستخدم <span class="highlight">checkbox</span> عندما نريد السماح للمستخدم باختيار أكثر من خيار.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Checkbox</span>
+
+<button
+class="copy-btn"
+data-code='<label>
+    <input type="checkbox">
+    أوافق على الشروط
+</label>'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;label&gt;
+    &lt;input type="checkbox"&gt;
+    أوافق على الشروط
+&lt;/label&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🔘 Radio Button</h2>
+
+<p>
+يستخدم <span class="highlight">radio</span> عندما نريد السماح للمستخدم باختيار خيار واحد من مجموعة خيارات.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Radio</span>
+
+<button
+class="copy-btn"
+data-code='<label>
+    <input type="radio" name="gender" value="male">
+    ذكر
+</label>
+
+<label>
+    <input type="radio" name="gender" value="female">
+    أنثى
+</label>'>
+
+📋 نسخ
+
+</button>
+
+</div>
+
+<pre><code>&lt;label&gt;
+    &lt;input type="radio" name="gender" value="male"&gt;
+    ذكر
+&lt;/label&gt;
+
+&lt;label&gt;
+    &lt;input type="radio" name="gender" value="female"&gt;
+    أنثى
+&lt;/label&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>📋 القائمة المنسدلة &lt;select&gt;</h2>
+
+<p>
+نستخدم <span class="highlight">&lt;select&gt;</span> لإنشاء قائمة منسدلة.
+</p>
+
+<p>
+وكل اختيار داخل القائمة يتم وضعه باستخدام <span class="highlight">&lt;option&gt;</span>.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Select</span>
+
+<button
+class="copy-btn"
+data-code='<select>
+    <option>HTML</option>
+    <option>CSS</option>
+    <option>JavaScript</option>
+</select>'>
+
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;select&gt;
+    &lt;option&gt;HTML&lt;/option&gt;
+    &lt;option&gt;CSS&lt;/option&gt;
+    &lt;option&gt;JavaScript&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🗒️ مساحة النص &lt;textarea&gt;</h2>
+
+<p>
+نستخدم <span class="highlight">&lt;textarea&gt;</span> لإدخال نص طويل مثل الرسائل والتعليقات.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Textarea</span>
+
+<button
+class="copy-btn"
+data-code='<textarea rows="5" placeholder="اكتب رسالتك"></textarea>'>
+
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;textarea rows="5" placeholder="اكتب رسالتك"&gt;&lt;/textarea&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🚀 زر الإرسال</h2>
+
+<p>
+نستخدم <span class="highlight">&lt;button&gt;</span> لإنشاء زر داخل النموذج.
+</p>
+
+<p>
+وعند استخدام <span class="highlight">type="submit"</span> يصبح الزر مخصصًا لإرسال النموذج.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Submit Button</span>
+
+<button
+class="copy-btn"
+data-code='<button type="submit">
+    إرسال البيانات
+</button>'>
+
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;button type="submit"&gt;
+    إرسال البيانات
+&lt;/button&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🏷️ استخدام label</h2>
+
+<p>
+الوسم <span class="highlight">&lt;label&gt;</span> يستخدم لكتابة وصف لحقل الإدخال.
+</p>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Label</span>
+
+<button
+class="copy-btn"
+data-code='<label for="username">
+    اسم المستخدم
+</label>
+
+<input id="username" type="text">'>
+
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;label for="username"&gt;
+    اسم المستخدم
+&lt;/label&gt;
+
+&lt;input id="username" type="text"&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>🧠 مثال عملي كامل</h2>
+
+<div class="code-box">
+
+<div class="code-header">
+
+<span>Complete Form</span>
+
+<button
+class="copy-btn"
+data-code='<!DOCTYPE html>
+<html lang="ar">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <title>نموذج تسجيل</title>
+
+</head>
+
+<body>
+
+    <h1>إنشاء حساب</h1>
+
+    <form>
+
+        <label>الاسم:</label>
+        <input type="text" placeholder="اكتب اسمك">
+
+        <br><br>
+
+        <label>البريد الإلكتروني:</label>
+        <input type="email" placeholder="example@gmail.com">
+
+        <br><br>
+
+        <label>كلمة المرور:</label>
+        <input type="password">
+
+        <br><br>
+
+        <label>العمر:</label>
+        <input type="number">
+
+        <br><br>
+
+        <label>الجنس:</label>
+
+        <input type="radio" name="gender">
+        ذكر
+
+        <input type="radio" name="gender">
+        أنثى
+
+        <br><br>
+
+        <label>المادة:</label>
+
+        <select>
+
+            <option>HTML</option>
+            <option>CSS</option>
+            <option>JavaScript</option>
+
+        </select>
+
+        <br><br>
+
+        <label>رسالتك:</label>
+
+        <br>
+
+        <textarea rows="5"></textarea>
+
+        <br><br>
+
+        <label>
+            <input type="checkbox">
+            أوافق على الشروط
+        </label>
+
+        <br><br>
+
+        <button type="submit">
+            إنشاء الحساب
+        </button>
+
+    </form>
+
+</body>
+
+</html>'>
+
+📋 نسخ
+</button>
+
+</div>
+
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar"&gt;
+
+&lt;head&gt;
+
+    &lt;meta charset="UTF-8"&gt;
+
+    &lt;title&gt;نموذج تسجيل&lt;/title&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;h1&gt;إنشاء حساب&lt;/h1&gt;
+
+    &lt;form&gt;
+
+        &lt;label&gt;الاسم:&lt;/label&gt;
+        &lt;input type="text" placeholder="اكتب اسمك"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;البريد الإلكتروني:&lt;/label&gt;
+        &lt;input type="email" placeholder="example@gmail.com"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;كلمة المرور:&lt;/label&gt;
+        &lt;input type="password"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;العمر:&lt;/label&gt;
+        &lt;input type="number"&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;الجنس:&lt;/label&gt;
+
+        &lt;input type="radio" name="gender"&gt;
+        ذكر
+
+        &lt;input type="radio" name="gender"&gt;
+        أنثى
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;المادة:&lt;/label&gt;
+
+        &lt;select&gt;
+
+            &lt;option&gt;HTML&lt;/option&gt;
+            &lt;option&gt;CSS&lt;/option&gt;
+            &lt;option&gt;JavaScript&lt;/option&gt;
+
+        &lt;/select&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;رسالتك:&lt;/label&gt;
+
+        &lt;br&gt;
+
+        &lt;textarea rows="5"&gt;&lt;/textarea&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;label&gt;
+            &lt;input type="checkbox"&gt;
+            أوافق على الشروط
+        &lt;/label&gt;
+
+        &lt;br&gt;&lt;br&gt;
+
+        &lt;button type="submit"&gt;
+            إنشاء الحساب
+        &lt;/button&gt;
+
+    &lt;/form&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+
+</div>
+
+</section>
+
+
+<section class="lesson-card">
+
+<h2>📝 ملخص الدرس</h2>
+
+<p>
+<span class="highlight">&lt;form&gt;</span>
+لإنشاء النموذج.
+</p>
+
+<p>
+<span class="highlight">&lt;input&gt;</span>
+لإنشاء حقول الإدخال.
+</p>
+
+<p>
+<span class="highlight">type="text"</span>
+لإدخال النصوص.
+</p>
+
+<p>
+<span class="highlight">type="email"</span>
+لإدخال البريد الإلكتروني.
+</p>
+
+<p>
+<span class="highlight">type="password"</span>
+لإدخال كلمة المرور.
+</p>
+
+<p>
+<span class="highlight">type="number"</span>
+لإدخال الأرقام.
+</p>
+
+<p>
+<span class="highlight">checkbox</span>
+لاختيار أكثر من خيار.
+</p>
+
+<p>
+<span class="highlight">radio</span>
+لاختيار خيار واحد.
+</p>
+
+<p>
+<span class="highlight">&lt;select&gt;</span>
+لإنشاء قائمة منسدلة.
+</p>
+
+<p>
+<span class="highlight">&lt;textarea&gt;</span>
+لإدخال نص طويل.
+</p>
+
+<p>
+<span class="highlight">&lt;button&gt;</span>
+لإنشاء الأزرار.
+</p>
+
+</section>
+
+
+<section class="exam-section">
+
+<div id="examIntro" class="lesson-card exam-intro">
+
+<div class="exam-icon">📝</div>
+
+<h2>اختبار الدرس الخامس عشر</h2>
+
+<p>
+الاختبار يحتوي على <strong>10 أسئلة</strong>
+والوقت المحدد <strong>10 دقائق</strong>.
+<br>
+يجب الحصول على <strong>7 / 10</strong>
+على الأقل للانتقال إلى الدرس السادس عشر.
+</p>
+
+<button id="startExamBtn" class="start-exam-btn">
+🚀 ابدأ الامتحان
+</button>
+
+</div>
+
+
+<div id="examArea">
+
+<div class="exam-header">
+
+<strong>📝 اختبار الدرس الخامس عشر</strong>
+
+<div id="timer" class="timer">
+⏱️ 10:00
+</div>
+
+</div>
+
+
+<form id="examForm">
+
+
+<div class="question">
+
+<h3>1. أي وسم يستخدم لإنشاء نموذج في HTML؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q1" value="a">
+&lt;form&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q1" value="b">
+&lt;input&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q1" value="c">
+&lt;model&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>2. أي وسم يستخدم لإنشاء حقل إدخال؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q2" value="a">
+&lt;input&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q2" value="b">
+&lt;textbox&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q2" value="c">
+&lt;field&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>3. ما قيمة type المستخدمة لكلمة المرور؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q3" value="a">
+password
+</label>
+
+<label class="answer">
+<input type="radio" name="q3" value="b">
+secret
+</label>
+
+<label class="answer">
+<input type="radio" name="q3" value="c">
+hidden-text
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>4. ما قيمة type المستخدمة للبريد الإلكتروني؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q4" value="a">
+email
+</label>
+
+<label class="answer">
+<input type="radio" name="q4" value="b">
+mailbox
+</label>
+
+<label class="answer">
+<input type="radio" name="q4" value="c">
+gmail
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>5. ما العنصر المستخدم لإنشاء قائمة منسدلة؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q5" value="a">
+&lt;select&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q5" value="b">
+&lt;dropdown&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q5" value="c">
+&lt;list&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>6. أي وسم يستخدم لكتابة الخيارات داخل select؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q6" value="a">
+&lt;option&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q6" value="b">
+&lt;choice&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q6" value="c">
+&lt;item&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>7. ما العنصر المناسب لكتابة نص طويل؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q7" value="a">
+&lt;textarea&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q7" value="b">
+&lt;longtext&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q7" value="c">
+&lt;paragraph-input&gt;
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>8. ما وظيفة checkbox؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q8" value="a">
+السماح باختيار أكثر من خيار
+</label>
+
+<label class="answer">
+<input type="radio" name="q8" value="b">
+اختيار لون الصفحة
+</label>
+
+<label class="answer">
+<input type="radio" name="q8" value="c">
+إنشاء جدول
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>9. ما وظيفة radio button؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q9" value="a">
+اختيار خيار واحد من مجموعة
+</label>
+
+<label class="answer">
+<input type="radio" name="q9" value="b">
+إدخال نص طويل
+</label>
+
+<label class="answer">
+<input type="radio" name="q9" value="c">
+رفع ملف
+</label>
+
+</div>
+</div>
+
+
+<div class="question">
+
+<h3>10. أي كود صحيح لإنشاء حقل بريد إلكتروني؟</h3>
+
+<div class="answers">
+
+<label class="answer">
+<input type="radio" name="q10" value="a">
+&lt;input type="email"&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q10" value="b">
+&lt;email&gt;
+</label>
+
+<label class="answer">
+<input type="radio" name="q10" value="c">
+&lt;input email&gt;
+</label>
+
+</div>
+</div>
+
+
+<button type="submit" class="submit-exam">
+✅ إنهاء الامتحان وتسليم الإجابات
+</button>
+
+</form>
+
+</div>
+
+
+<div id="resultArea">
+
+<div class="result">
+
+<div id="resultIcon" class="result-icon">🎉</div>
+
+<h2 id="resultTitle">النتيجة</h2>
+
+<div id="resultScore" class="result-score"></div>
+
+<p id="resultMessage"></p>
+
+<div id="nextLessonContainer"></div>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+</main>
+
+
+<footer>
+
+<h3>HTML Master Academy 🚀</h3>
+
+<p>
+تعلم HTML خطوة بخطوة من الصفر حتى الاحتراف.
+</p>
+
+<p>
+HTML Master Academy 2026 ©
+</p>
+
+</footer>
+
+
+<div id="loginNotice" class="login-notice hidden">
+
+<div class="notice-text">
+💡 سجل الدخول لحفظ تقدمك.
+</div>
+
+<a href="login.html">
+تسجيل الدخول
+</a>
+
+<button id="closeNotice" class="close-notice">
+×
+</button>
+
+</div>
+
+
+<script type="module">
+
+import {
+initializeApp
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+import {
+getAuth,
+onAuthStateChanged
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+import {
+getFirestore,
+doc,
+getDoc,
+setDoc,
+updateDoc
+}
+from
+"https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+const firebaseConfig = {
+
+apiKey:
+"AIzaSyC20M4Hy2vTBI_kzygUlZbQNezCliF3I",
+
+authDomain:
+"html-master-academy.firebaseapp.com",
+
+projectId:
+"html-master-academy",
+
+storageBucket:
+"html-master-academy.firebasestorage.app",
+
+messagingSenderId:
+"785265810868",
+
+appId:
+"1:785265810868:web:c78627e96898b15aaca6e1",
+
+measurementId:
+"G-1283VTPB5W"
+
+};
+
+
+const app = initializeApp(firebaseConfig);
+
+const auth = getAuth(app);
+
+const db = getFirestore(app);
+
+
+const studentName =
+document.getElementById("studentName");
+
+const studentNameText =
+document.getElementById("studentNameText");
+
+const loginNotice =
+document.getElementById("loginNotice");
+
+const closeNotice =
+document.getElementById("closeNotice");
+
+const themeBtn =
+document.getElementById("themeBtn");
+
+const startExamBtn =
+document.getElementById("startExamBtn");
+
+const examIntro =
+document.getElementById("examIntro");
+
+const examArea =
+document.getElementById("examArea");
+
+const examForm =
+document.getElementById("examForm");
+
+const timerElement =
+document.getElementById("timer");
+
+const resultArea =
+document.getElementById("resultArea");
+
+const resultIcon =
+document.getElementById("resultIcon");
+
+const resultTitle =
+document.getElementById("resultTitle");
+
+const resultScore =
+document.getElementById("resultScore");
+
+const resultMessage =
+document.getElementById("resultMessage");
+
+const nextLessonContainer =
+document.getElementById("nextLessonContainer");
+
+
+let currentUser = null;
+
+let timeLeft = 600;
+
+let timerInterval = null;
+
+let examSubmitted = false;
+
+
+onAuthStateChanged(
+auth,
+async user => {
+
+currentUser = user;
+
+if(user){
+
+studentName.classList.add("show");
+
+studentNameText.textContent =
+user.displayName ||
+user.email?.split("@")[0] ||
+"الطالب";
+
+try{
+
+const userRef =
+doc(db,"users",user.uid);
+
+const snap =
+await getDoc(userRef);
+
+if(snap.exists()){
+
+updateProgressUI(
+Number(snap.data().currentLesson || 15)
+);
+
+}
+
+}catch(error){
+
+console.error(error);
+
+}
+
+}else{
+
+studentName.classList.remove("show");
+
+showLoginNotice();
+
+updateProgressUI(
+Number(
+localStorage.getItem("currentLesson") || 15
+)
+);
+
+}
+
+});
+
+
+function showLoginNotice(){
+
+if(
+localStorage.getItem("loginNoticeClosed")
+===
+"true"
+){
+
+return;
+
+}
+
+loginNotice.classList.remove("hidden");
+
+}
+
+
+closeNotice.addEventListener(
+"click",
+()=>{
+
+loginNotice.classList.add("hidden");
+
+localStorage.setItem(
+"loginNoticeClosed",
+"true"
+);
+
+});
+
+
+function updateProgressUI(
+currentLesson
+){
+
+const percentage =
+Math.round(
+((currentLesson - 1) / 20) * 100
+);
+
+document.getElementById(
+"progressNumber"
+).textContent =
+percentage + "%";
+
+document.getElementById(
+"progressFill"
+).style.width =
+Math.max(
+70,
+percentage
+) + "%";
+
+}
+
+
+const savedTheme =
+localStorage.getItem(
+"htmlAcademyTheme"
+);
+
+if(savedTheme === "light"){
+
+document.body.classList.add(
+"light-mode"
+);
+
+themeBtn.textContent = "☀️";
+
+}
+
+
+themeBtn.addEventListener(
+"click",
+()=>{
+
+document.body.classList.toggle(
+"light-mode"
+);
+
+const light =
+document.body.classList.contains(
+"light-mode"
+);
+
+themeBtn.textContent =
+light ? "☀️" : "🌙";
+
+localStorage.setItem(
+"htmlAcademyTheme",
+light ? "light" : "dark"
+);
+
+});
+
+
+document.querySelectorAll(
+".copy-btn"
+).forEach(button => {
+
+button.addEventListener(
+"click",
+async () => {
+
+try{
+
+await navigator.clipboard.writeText(
+button.dataset.code
+);
+
+const oldText =
+button.textContent;
+
+button.textContent =
+"✅ تم النسخ";
+
+setTimeout(
+()=>{
+button.textContent =
+oldText;
+},
+1500
+);
+
+}catch(error){
+
+console.error(error);
+
+}
+
+});
+
+});
+
+
+const correctAnswers = {
+
+q1:"a",
+q2:"a",
+q3:"a",
+q4:"a",
+q5:"a",
+q6:"a",
+q7:"a",
+q8:"a",
+q9:"a",
+q10:"a"
+
+};
+
+
+function updateTimer(){
+
+const minutes =
+Math.floor(timeLeft / 60);
+
+const seconds =
+timeLeft % 60;
+
+timerElement.textContent =
+`⏱️ ${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+if(timeLeft <= 0){
+
+clearInterval(timerInterval);
+
+submitExam(true);
+
+return;
+
+}
+
+timeLeft--;
+
+}
+
+
+startExamBtn.addEventListener(
+"click",
+()=>{
+
+examIntro.style.display = "none";
+
+examArea.style.display = "block";
+
+timeLeft = 600;
+
+updateTimer();
+
+timerInterval =
+setInterval(
+updateTimer,
+1000
+);
+
+examArea.scrollIntoView({
+behavior:"smooth"
+});
+
+});
+
+
+examForm.addEventListener(
+"submit",
+event => {
+
+event.preventDefault();
+
+submitExam(false);
+
+});
+
+
+async function submitExam(
+automatic
+){
+
+if(examSubmitted){
+return;
+}
+
+examSubmitted = true;
+
+clearInterval(timerInterval);
+
+let score = 0;
+
+for(
+const question in correctAnswers
+){
+
+const selected =
+document.querySelector(
+`input[name="${question}"]:checked`
+);
+
+if(
+selected &&
+selected.value ===
+correctAnswers[question]
+){
+
+score++;
+
+}
+
+}
+
+const percentage =
+score * 10;
+
+examArea.style.display = "none";
+
+resultArea.style.display = "block";
+
+
+if(score >= 7){
+
+resultIcon.textContent = "🎉";
+
+resultTitle.textContent =
+"مبروك! نجحت في الدرس الخامس عشر";
+
+resultScore.textContent =
+`درجتك: ${score} / 10 — ${percentage}%`;
+
+resultMessage.textContent =
+automatic
+?
+"انتهى الوقت، لكنك حققت درجة النجاح."
+:
+"أحسنت! تم فتح الدرس السادس عشر وحفظ تقدمك.";
+
+await saveProgress();
+
+
+nextLessonContainer.innerHTML = `
+
+<a
+href="lesson16.html"
+class="next-btn">
+
+🚀 الانتقال إلى الدرس السادس عشر
+
+</a>
+
+`;
+
+}else{
+
+resultIcon.textContent = "📚";
+
+resultTitle.textContent =
+"لم تنجح هذه المرة";
+
+resultScore.textContent =
+`درجتك: ${score} / 10 — ${percentage}%`;
+
+resultMessage.textContent =
+"تحتاج إلى 7 إجابات صحيحة على الأقل. راجع الدرس وحاول مرة أخرى.";
+
+nextLessonContainer.innerHTML = `
+
+<button
+class="start-exam-btn"
+onclick="location.reload()">
+
+🔄 إعادة الدرس والاختبار
+
+</button>
+
+`;
+
+}
+
+
+resultArea.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+async function saveProgress(){
+
+localStorage.setItem(
+"currentLesson",
+"16"
+);
+
+localStorage.setItem(
+"lesson15Completed",
+"true"
+);
+
+updateProgressUI(16);
+
+
+if(!currentUser){
+
+console.log(
+"Progress saved locally."
+);
+
+return;
+
+}
+
+
+try{
+
+const userRef =
+doc(
+db,
+"users",
+currentUser.uid
+);
+
+const userSnap =
+await getDoc(userRef);
+
+
+if(userSnap.exists()){
+
+await updateDoc(
+userRef,
+{
+
+currentLesson:16,
+
+completedLessons:15,
+
+progress:75,
+
+lastLesson:15
+
+}
+);
+
+}else{
+
+await setDoc(
+userRef,
+{
+
+name:
+currentUser.displayName ||
+"الطالب",
+
+email:
+currentUser.email ||
+"",
+
+currentLesson:16,
+
+completedLessons:15,
+
+progress:75,
+
+lastLesson:15
+
+},
+
+{merge:true}
+);
+
+}
+
+}catch(error){
+
+console.error(
+"Firebase save error:",
+error
+);
+
+}
+
+}
+
+</script>
+
+</body>
+</html>

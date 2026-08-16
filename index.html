@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="HTML Master Academy - تعلم HTML من الصفر حتى الاحتراف"
+    >
+
+    <title>HTML Master Academy 🚀</title>
+
+
+    <style>
+
+        /* =====================================================
+           VARIABLES
+        ===================================================== */
+
+        :root {
+
+            --bg-main: #070b14;
+            --bg-secondary: #0d1322;
+
+            --card: rgba(17, 24, 39, 0.82);
+
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --border: rgba(255,255,255,0.09);
+
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --cyan: #06b6d4;
+            --success: #10b981;
+            --danger: #ef4444;
+
+            --radius: 20px;
+        }
+
+
+        /* =====================================================
+           LIGHT MODE
+        ===================================================== */
+
+        body.light-mode {
+
+            --bg-main: #f8fafc;
+            --bg-secondary: #ffffff;
+
+            --card: rgba(255,255,255,0.95);
+
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+
+            --border: #e2e8f0;
+
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --cyan: #0891b2;
+        }
+
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(99,102,241,0.10),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(6,182,212,0.08),
+                    transparent 30%
+                ),
+
+                var(--bg-main);
+
+            color: var(--text-primary);
+
+            font-family:
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Tahoma,
+                Arial,
+                sans-serif;
+
+            line-height: 1.7;
+
+            transition:
+                background 0.4s ease,
+                color 0.4s ease;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 15px 30px;
+
+            background: rgba(7,11,20,0.82);
+
+            border-bottom: 1px solid var(--border);
+
+            backdrop-filter: blur(18px);
+
+            -webkit-backdrop-filter: blur(18px);
+
+            transition: 0.4s ease;
+        }
+
+
+        body.light-mode .navbar {
+
+            background: rgba(255,255,255,0.88);
+        }
+
+
+        /* =====================================================
+           LOGO
+        ===================================================== */
+
+        .logo {
+
+            color: var(--text-primary);
+
+            text-decoration: none;
+
+            font-size: 1.4rem;
+
+            font-weight: 900;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .logo:hover {
+
+            color: var(--primary);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           NAV LINKS
+        ===================================================== */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+
+        .nav-links a {
+
+            color: var(--text-secondary);
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--primary);
+        }
+
+
+        /* =====================================================
+           NAV ACTIONS
+        ===================================================== */
+
+        .nav-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        /* =====================================================
+           THEME BUTTON
+        ===================================================== */
+
+        .theme-toggle-btn {
+
+            width: 46px;
+
+            height: 46px;
+
+            border-radius: 50%;
+
+            border: 1px solid var(--border);
+
+            background: var(--bg-secondary);
+
+            color: var(--text-primary);
+
+            cursor: pointer;
+
+            font-size: 1.2rem;
+
+            transition: 0.3s ease;
+        }
+
+
+        .theme-toggle-btn:hover {
+
+            transform: rotate(15deg) scale(1.05);
+
+            border-color: var(--primary);
+
+            color: var(--primary);
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .btn {
+
+            position: relative;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 13px 24px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+            box-shadow:
+                0 8px 25px rgba(99,102,241,0.25);
+        }
+
+
+        .btn:hover {
+
+            transform: translateY(-4px) scale(1.02);
+
+            box-shadow:
+                0 14px 35px rgba(99,102,241,0.35);
+        }
+
+
+        .btn-success {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #10b981,
+                    #059669
+                );
+        }
+
+
+        .btn-danger {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #dc2626
+                );
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 100px 20px 80px;
+
+            text-align: center;
+        }
+
+
+        .hero-badge {
+
+            display: inline-block;
+
+            padding: 8px 18px;
+
+            margin-bottom: 25px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(99,102,241,0.12);
+
+            border:
+                1px solid rgba(99,102,241,0.25);
+
+            color: var(--primary);
+
+            font-weight: 800;
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                clamp(2.5rem, 7vw, 5rem);
+
+            line-height: 1.15;
+
+            margin-bottom: 25px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary),
+                    var(--cyan)
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .hero p {
+
+            max-width: 750px;
+
+            margin: 0 auto 35px;
+
+            color: var(--text-secondary);
+
+            font-size: 1.15rem;
+        }
+
+
+        /* =====================================================
+           HERO BUTTONS
+        ===================================================== */
+
+        .hero-buttons {
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            gap: 15px;
+
+            flex-wrap: wrap;
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ===================================================== */
+
+        .container {
+
+            max-width: 1150px;
+
+            margin: auto;
+
+            padding: 30px 20px 60px;
+        }
+
+
+        /* =====================================================
+           SECTION TITLE
+        ===================================================== */
+
+        .section-title {
+
+            text-align: center;
+
+            margin-bottom: 40px;
+        }
+
+
+        .section-title span {
+
+            color: var(--primary);
+
+            font-weight: 800;
+        }
+
+
+        .section-title h2 {
+
+            font-size: 2.2rem;
+
+            margin: 10px 0;
+        }
+
+
+        .section-title p {
+
+            color: var(--text-secondary);
+        }
+
+
+        /* =====================================================
+           CARDS
+        ===================================================== */
+
+        .card-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .card {
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            padding: 28px;
+
+            text-align: center;
+
+            backdrop-filter: blur(12px);
+
+            transition: 0.35s ease;
+        }
+
+
+        .card:hover {
+
+            transform: translateY(-7px);
+
+            border-color:
+                rgba(99,102,241,0.5);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.2);
+        }
+
+
+        .feature-icon {
+
+            font-size: 2.5rem;
+
+            margin-bottom: 15px;
+        }
+
+
+        .card h3 {
+
+            margin-bottom: 10px;
+        }
+
+
+        .card p {
+
+            color: var(--text-secondary);
+        }
+
+
+        /* =====================================================
+           LESSON START CARD
+        ===================================================== */
+
+        .lesson-card {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 25px;
+
+            text-align: right;
+        }
+
+
+        .lesson-number {
+
+            color: var(--primary);
+
+            font-weight: 800;
+        }
+
+
+        /* =====================================================
+           EXAM
+        ===================================================== */
+
+        .exam-card {
+
+            text-align: center;
+
+            padding: 50px 25px;
+        }
+
+
+        /* =====================================================
+           LOGIN NOTICE
+        ===================================================== */
+
+        .login-notice {
+
+            position: fixed;
+
+            bottom: 25px;
+
+            right: 25px;
+
+            z-index: 2000;
+
+            max-width: 350px;
+
+            padding: 16px 20px;
+
+            border-radius: 15px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            box-shadow:
+                0 15px 40px rgba(0,0,0,0.25);
+
+            color: var(--text-primary);
+
+            opacity: 0;
+
+            transform: translateY(30px);
+
+            pointer-events: none;
+
+            transition: 0.4s ease;
+        }
+
+
+        .login-notice.show {
+
+            opacity: 1;
+
+            transform: translateY(0);
+        }
+
+
+        .login-notice strong {
+
+            color: var(--primary);
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            margin-top: 50px;
+
+            padding: 35px 20px;
+
+            text-align: center;
+
+            background: var(--bg-secondary);
+
+            border-top:
+                1px solid var(--border);
+
+            color: var(--text-muted);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .card-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+
+            .nav-links {
+
+                gap: 12px;
+
+                font-size: 0.9rem;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                padding: 13px 15px;
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                justify-content: center;
+
+                order: 3;
+
+                flex-wrap: wrap;
+            }
+
+
+            .hero {
+
+                padding-top: 65px;
+            }
+
+
+            .card-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .lesson-card {
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+
+            .lesson-card .btn {
+
+                width: 100%;
+            }
+
+
+            .hero-buttons {
+
+                flex-direction: column;
+            }
+
+
+            .hero-buttons .btn {
+
+                width: 100%;
+
+                max-width: 350px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+
+    <a href="index.html" class="logo">
+        🚀 HTML Master Academy
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            🏠 الرئيسية
+        </a>
+
+        <a href="lessons.html">
+            📚 الدروس
+        </a>
+
+        <a href="leaderboard.html">
+            🏆 المتصدرون
+        </a>
+
+        <a href="final-exam.html">
+            🎓 الامتحان النهائي
+        </a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+
+        <!-- الوضع الليلي / الصباحي -->
+
+        <button
+            class="theme-toggle-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="تفعيل الوضع الليلي"
+        >
+            🌙
+        </button>
+
+
+        <!-- تسجيل الدخول -->
+
+        <a
+            href="login.html"
+            class="btn"
+            data-login-button
+        >
+            🔐 تسجيل الدخول
+        </a>
+
+
+        <!-- اسم الطالب بعد تسجيل الدخول -->
+
+        <span
+            data-user-name
+            style="display:none;"
+        ></span>
+
+
+        <!-- تسجيل الخروج -->
+
+        <button
+            class="btn btn-danger"
+            data-logout-button
+            type="button"
+            style="display:none;"
+        >
+            🚪 تسجيل الخروج
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+
+    <span class="hero-badge">
+        🚀 HTML MASTER ACADEMY
+    </span>
+
+
+    <h1>
+
+        تعلم HTML
+
+        <br>
+
+        من الصفر إلى الاحتراف 🔥
+
+    </h1>
+
+
+    <p>
+
+        منصة تعليمية متكاملة تساعدك على تعلم HTML
+        خطوة بخطوة من البداية حتى بناء صفحات ويب
+        احترافية.
+
+    </p>
+
+
+    <!-- =================================================
+         أهم جزء: أزرار الدروس
+    ================================================== -->
+
+    <div class="hero-buttons">
+
+
+        <!-- يفتح الدرس الأول مباشرة -->
+
+        <a
+            href="Lessons/lesson1.html"
+            class="btn"
+            id="startLessonBtn"
+        >
+            🚀 ابدأ الدرس الأول
+        </a>
+
+
+        <!-- يفتح صفحة الـ20 درس -->
+
+        <a
+            href="lessons.html"
+            class="btn btn-success"
+        >
+            📚 جميع الدروس الـ20
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FEATURES
+===================================================== -->
+
+<section class="container">
+
+
+    <div class="section-title">
+
+        <span>
+            ✨ لماذا HTML Master Academy؟
+        </span>
+
+        <h2>
+            كل ما تحتاجه لتعلم HTML
+        </h2>
+
+        <p>
+            تعلم بطريقة سهلة وتفاعلية وممتعة.
+        </p>
+
+    </div>
+
+
+    <div class="card-grid">
+
+
+        <div class="card">
+
+            <div class="feature-icon">
+                📚
+            </div>
+
+            <h3>
+                20 درسًا
+            </h3>
+
+            <p>
+                محتوى مرتب من الأساسيات حتى المواضيع المتقدمة.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="feature-icon">
+                📝
+            </div>
+
+            <h3>
+                اختبارات تفاعلية
+            </h3>
+
+            <p>
+                اختبر نفسك بعد كل درس واعرف مستواك.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="feature-icon">
+                💻
+            </div>
+
+            <h3>
+                أمثلة برمجية
+            </h3>
+
+            <p>
+                شاهد الأكواد وجربها وتعلم من خلال التطبيق.
+            </p>
+
+        </div>
+
+
+        <div class="card">
+
+            <div class="feature-icon">
+                🏆
+            </div>
+
+            <h3>
+                لوحة المتصدرين
+            </h3>
+
+            <p>
+                تابع نتائجك وتقدمك وتنافس مع الآخرين.
+            </p>
+
+        </div>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LESSONS
+===================================================== -->
+
+<section class="container">
+
+
+    <div class="section-title">
+
+        <span>
+            📖 مسار التعلم
+        </span>
+
+        <h2>
+            ابدأ رحلتك في HTML
+        </h2>
+
+        <p>
+            يمكنك الدخول إلى الدرس الأول مباشرة أو استعراض جميع الدروس.
+        </p>
+
+    </div>
+
+
+    <div class="card lesson-card">
+
+
+        <div>
+
+            <span class="lesson-number">
+                الدرس الأول
+            </span>
+
+            <h2>
+                مقدمة في HTML 🚀
+            </h2>
+
+            <p>
+                تعرف على HTML وكيف تعمل صفحات الويب
+                وتتعلم أول كود لك.
+            </p>
+
+        </div>
+
+
+        <a
+            href="Lessons/lesson1.html"
+            class="btn"
+        >
+            دخول الدرس الأول →
+        </a>
+
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     FINAL EXAM
+===================================================== -->
+
+<section class="container">
+
+
+    <div class="card exam-card">
+
+
+        <div class="feature-icon">
+            🎓
+        </div>
+
+
+        <h2>
+            جاهز للامتحان النهائي؟
+        </h2>
+
+
+        <p>
+
+            بعد إنهاء الدروس العشرين يمكنك دخول
+            الامتحان النهائي واختبار مهاراتك.
+
+        </p>
+
+
+        <a
+            href="final-exam.html"
+            class="btn btn-success"
+        >
+            🎓 دخول الامتحان النهائي
+        </a>
+
+    </div>
+
+</section>
+
+
+
+<!-- =====================================================
+     LOGIN NOTICE
+===================================================== -->
+
+<div
+    class="login-notice"
+    id="loginNotice"
+>
+    💡 <strong>نصيحة:</strong>
+    سجل الدخول لحفظ تقدمك في المنصة.
+</div>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <h2>
+        HTML Master Academy 🚀
+    </h2>
+
+    <p>
+        تعلم HTML خطوة بخطوة من الصفر حتى الاحتراف.
+    </p>
+
+    <p>
+        © 2026 HTML Master Academy
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script>
+
+    /* =====================================================
+       DARK / LIGHT MODE
+    ===================================================== */
+
+    const themeToggle =
+        document.getElementById("themeToggle");
+
+    const savedTheme =
+        localStorage.getItem("site_theme");
+
+
+    if (savedTheme === "light") {
+
+        document.body.classList.add("light-mode");
+
+        themeToggle.textContent = "☀️";
+
+    } else {
+
+        themeToggle.textContent = "🌙";
+    }
+
+
+    themeToggle.addEventListener("click", function () {
+
+        const isLight =
+            document.body.classList.toggle("light-mode");
+
+
+        localStorage.setItem(
+            "site_theme",
+            isLight ? "light" : "dark"
+        );
+
+
+        themeToggle.textContent =
+            isLight ? "☀️" : "🌙";
+
+
+        themeToggle.setAttribute(
+            "aria-label",
+            isLight
+                ? "تفعيل الوضع الليلي"
+                : "تفعيل الوضع الصباحي"
+        );
+
+    });
+
+
+
+    /* =====================================================
+       LOGIN NOTICE
+       تسجيل الدخول اختياري
+    ===================================================== */
+
+    const loginNotice =
+        document.getElementById("loginNotice");
+
+
+    const startLessonBtn =
+        document.getElementById("startLessonBtn");
+
+
+    startLessonBtn.addEventListener(
+        "click",
+        function () {
+
+            loginNotice.classList.add("show");
+
+
+            setTimeout(function () {
+
+                loginNotice.classList.remove("show");
+
+            }, 3500);
+
+        }
+    );
+
+</script>
+
+
+<!-- =====================================================
+     FIREBASE AUTH
+===================================================== -->
+
+<script
+    type="module"
+    src="js/auth.js"
+></script>
+
+
+</body>
+
+</html>

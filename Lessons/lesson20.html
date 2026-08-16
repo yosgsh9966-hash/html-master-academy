@@ -1,0 +1,1711 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<meta name="description" content="الدرس العشرون | المراجعة النهائية والاستعداد للامتحان - HTML Master Academy">
+
+<title>الدرس 20 | المراجعة النهائية | HTML Master Academy</title>
+
+<style>
+
+/* =========================================================
+   RESET
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =========================================================
+   VARIABLES
+========================================================= */
+
+:root {
+
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #8b5cf6;
+
+    --success: #10b981;
+    --warning: #f59e0b;
+
+    --bg: #f5f7fb;
+    --card: #ffffff;
+
+    --text: #111827;
+    --muted: #6b7280;
+
+    --border: #e5e7eb;
+
+    --shadow:
+        0 20px 50px rgba(15, 23, 42, 0.10);
+
+    --radius: 22px;
+}
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+body.dark {
+
+    --bg: #0b1120;
+    --card: #111827;
+
+    --text: #f9fafb;
+    --muted: #9ca3af;
+
+    --border: #263244;
+
+    --shadow:
+        0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   BODY
+========================================================= */
+
+body {
+
+    font-family:
+        Tahoma,
+        Arial,
+        sans-serif;
+
+    background:
+        radial-gradient(
+            circle at top right,
+            rgba(99, 102, 241, 0.10),
+            transparent 35%
+        ),
+        var(--bg);
+
+    color: var(--text);
+
+    min-height: 100vh;
+
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.header {
+
+    position: sticky;
+    top: 0;
+
+    z-index: 100;
+
+    backdrop-filter: blur(15px);
+
+    background:
+        rgba(255, 255, 255, 0.85);
+
+    border-bottom:
+        1px solid var(--border);
+
+    transition: 0.3s;
+}
+
+body.dark .header {
+
+    background:
+        rgba(17, 24, 39, 0.88);
+}
+
+.header-inner {
+
+    max-width: 1150px;
+
+    margin: auto;
+
+    padding:
+        18px 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+/* =========================================================
+   LOGO
+========================================================= */
+
+.logo {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 10px;
+
+    font-size: 20px;
+
+    font-weight: 900;
+}
+
+.logo-icon {
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 14px;
+
+    display: grid;
+
+    place-items: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    color: white;
+
+    box-shadow:
+        0 8px 20px
+        rgba(99, 102, 241, 0.30);
+}
+
+/* =========================================================
+   HEADER BUTTONS
+========================================================= */
+
+.header-actions {
+
+    display: flex;
+
+    gap: 10px;
+}
+
+.icon-button {
+
+    border:
+        1px solid var(--border);
+
+    background: var(--card);
+
+    color: var(--text);
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 13px;
+
+    cursor: pointer;
+
+    font-size: 19px;
+
+    transition: 0.25s;
+}
+
+.icon-button:hover {
+
+    transform:
+        translateY(-2px);
+
+    border-color:
+        var(--primary);
+}
+
+.icon-button:active {
+
+    transform:
+        scale(0.94);
+}
+
+/* =========================================================
+   MAIN
+========================================================= */
+
+.container {
+
+    width:
+        min(1100px, 94%);
+
+    margin:
+        40px auto 70px;
+}
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero {
+
+    text-align: center;
+
+    margin-bottom: 30px;
+}
+
+.badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    gap: 7px;
+
+    padding:
+        8px 15px;
+
+    border-radius:
+        999px;
+
+    background:
+        rgba(99, 102, 241, 0.10);
+
+    color:
+        var(--primary);
+
+    font-weight: 800;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+
+    font-size:
+        clamp(30px, 5vw, 50px);
+
+    line-height: 1.2;
+
+    margin-bottom: 12px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    -webkit-background-clip: text;
+
+    -webkit-text-fill-color:
+        transparent;
+}
+
+.hero p {
+
+    color:
+        var(--muted);
+
+    font-size: 17px;
+
+    line-height: 1.8;
+}
+
+/* =========================================================
+   CARD
+========================================================= */
+
+.card {
+
+    background:
+        var(--card);
+
+    border:
+        1px solid var(--border);
+
+    border-radius:
+        var(--radius);
+
+    box-shadow:
+        var(--shadow);
+
+    padding: 30px;
+
+    margin-bottom: 25px;
+
+    transition:
+        background 0.3s,
+        border-color 0.3s;
+}
+
+/* =========================================================
+   LESSON HEADER
+========================================================= */
+
+.lesson-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 20px;
+
+    margin-bottom: 25px;
+}
+
+.lesson-title h2 {
+
+    font-size: 28px;
+
+    margin-bottom: 8px;
+}
+
+.lesson-title p {
+
+    color:
+        var(--muted);
+
+    line-height: 1.7;
+}
+
+.lesson-number {
+
+    min-width: 80px;
+    height: 80px;
+
+    border-radius: 24px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 27px;
+
+    font-weight: 900;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+        0 15px 30px
+        rgba(99, 102, 241, 0.25);
+}
+
+/* =========================================================
+   PROGRESS
+========================================================= */
+
+.progress-area {
+
+    margin-bottom: 30px;
+}
+
+.progress-info {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-bottom: 9px;
+
+    color:
+        var(--muted);
+
+    font-size: 14px;
+}
+
+.progress-track {
+
+    height: 10px;
+
+    border-radius:
+        999px;
+
+    background:
+        var(--border);
+
+    overflow: hidden;
+}
+
+.progress-bar {
+
+    height: 100%;
+
+    width: 100%;
+
+    border-radius:
+        inherit;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--success),
+            var(--primary)
+        );
+}
+
+/* =========================================================
+   SECTION
+========================================================= */
+
+.section {
+
+    margin-bottom: 30px;
+}
+
+.section:last-child {
+
+    margin-bottom: 0;
+}
+
+.section h3 {
+
+    font-size: 23px;
+
+    margin-bottom: 15px;
+}
+
+.section p {
+
+    color:
+        var(--muted);
+
+    line-height: 1.9;
+
+    margin-bottom: 15px;
+}
+
+/* =========================================================
+   REVIEW GRID
+========================================================= */
+
+.review-grid {
+
+    display: grid;
+
+    grid-template-columns:
+        repeat(2, 1fr);
+
+    gap: 15px;
+}
+
+.review-item {
+
+    padding: 20px;
+
+    border:
+        1px solid var(--border);
+
+    border-radius: 17px;
+
+    background:
+        rgba(99, 102, 241, 0.035);
+
+    transition: 0.25s;
+}
+
+.review-item:hover {
+
+    transform:
+        translateY(-3px);
+
+    border-color:
+        rgba(99, 102, 241, 0.35);
+}
+
+.review-icon {
+
+    font-size: 28px;
+
+    margin-bottom: 10px;
+}
+
+.review-item h4 {
+
+    font-size: 17px;
+
+    margin-bottom: 8px;
+}
+
+.review-item p {
+
+    font-size: 14px;
+
+    margin: 0;
+}
+
+/* =========================================================
+   CODE
+========================================================= */
+
+.code-box {
+
+    position: relative;
+
+    margin-top: 15px;
+
+    border-radius: 17px;
+
+    overflow: hidden;
+
+    background: #0f172a;
+
+    border:
+        1px solid #263244;
+}
+
+.code-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding:
+        12px 15px;
+
+    background:
+        #111827;
+
+    color: #cbd5e1;
+
+    font-size: 13px;
+}
+
+.copy-button {
+
+    border: none;
+
+    padding:
+        8px 13px;
+
+    border-radius: 9px;
+
+    background:
+        rgba(255,255,255,0.10);
+
+    color: white;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.copy-button:hover {
+
+    background:
+        rgba(255,255,255,0.18);
+}
+
+pre {
+
+    margin: 0;
+
+    padding: 20px;
+
+    overflow-x: auto;
+
+    direction: ltr;
+
+    text-align: left;
+
+    color: #e5e7eb;
+
+    font-family:
+        Consolas,
+        Monaco,
+        monospace;
+
+    font-size: 14px;
+
+    line-height: 1.8;
+}
+
+/* =========================================================
+   FINAL MESSAGE
+========================================================= */
+
+.final-box {
+
+    text-align: center;
+
+    padding: 35px 25px;
+
+    border-radius: 22px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(99, 102, 241, 0.10),
+            rgba(139, 92, 246, 0.10)
+        );
+
+    border:
+        1px solid
+        rgba(99, 102, 241, 0.20);
+}
+
+.final-icon {
+
+    width: 90px;
+    height: 90px;
+
+    margin:
+        0 auto 18px;
+
+    border-radius: 28px;
+
+    display: grid;
+
+    place-items: center;
+
+    font-size: 44px;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    box-shadow:
+        0 15px 35px
+        rgba(99, 102, 241, 0.30);
+}
+
+.final-box h2 {
+
+    font-size: 30px;
+
+    margin-bottom: 12px;
+}
+
+.final-box p {
+
+    color:
+        var(--muted);
+
+    line-height: 1.9;
+
+    margin-bottom: 20px;
+}
+
+/* =========================================================
+   EXAM BUTTON
+========================================================= */
+
+.exam-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 10px;
+
+    min-width: 280px;
+
+    padding:
+        17px 25px;
+
+    border: none;
+
+    border-radius: 15px;
+
+    color: white;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--primary),
+            var(--secondary)
+        );
+
+    font-size: 17px;
+
+    font-weight: 900;
+
+    cursor: pointer;
+
+    text-decoration: none;
+
+    box-shadow:
+        0 12px 28px
+        rgba(99, 102, 241, 0.28);
+
+    transition: 0.25s;
+}
+
+.exam-button:hover {
+
+    transform:
+        translateY(-3px);
+
+    box-shadow:
+        0 17px 35px
+        rgba(99, 102, 241, 0.38);
+}
+
+.exam-button:active {
+
+    transform:
+        scale(0.98);
+}
+
+/* =========================================================
+   WARNING
+========================================================= */
+
+.warning-box {
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    border-radius: 14px;
+
+    background:
+        rgba(245, 158, 11, 0.08);
+
+    border:
+        1px solid
+        rgba(245, 158, 11, 0.25);
+
+    color:
+        var(--text);
+
+    line-height: 1.8;
+
+    font-size: 14px;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+.footer {
+
+    text-align: center;
+
+    color:
+        var(--muted);
+
+    font-size: 14px;
+
+    padding: 20px;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 700px) {
+
+    .container {
+
+        margin-top: 25px;
+    }
+
+    .card {
+
+        padding: 20px;
+    }
+
+    .header-inner {
+
+        padding: 14px;
+    }
+
+    .logo {
+
+        font-size: 16px;
+    }
+
+    .lesson-header {
+
+        flex-direction: column;
+
+        text-align: center;
+    }
+
+    .lesson-number {
+
+        width: 75px;
+        height: 75px;
+    }
+
+    .review-grid {
+
+        grid-template-columns: 1fr;
+    }
+
+    .exam-button {
+
+        width: 100%;
+
+        min-width: 0;
+    }
+
+    .hero p {
+
+        font-size: 15px;
+    }
+
+    .section h3 {
+
+        font-size: 20px;
+    }
+
+}
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+.fade-in {
+
+    animation:
+        fadeIn 0.6s ease;
+}
+
+@keyframes fadeIn {
+
+    from {
+
+        opacity: 0;
+
+        transform:
+            translateY(15px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform:
+            translateY(0);
+    }
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     HEADER
+===================================================== -->
+
+<header class="header">
+
+    <div class="header-inner">
+
+        <div class="logo">
+
+            <div class="logo-icon">
+                🚀
+            </div>
+
+            HTML Master Academy
+
+        </div>
+
+
+        <div class="header-actions">
+
+            <button
+                class="icon-button"
+                id="homeButton"
+                type="button"
+                title="الرئيسية">
+
+                🏠
+
+            </button>
+
+
+            <!-- نفس الزر: ليلي / نهاري -->
+
+            <button
+                class="icon-button"
+                id="themeButton"
+                type="button"
+                title="الوضع الليلي"
+                aria-label="تغيير الوضع">
+
+                🌙
+
+            </button>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container fade-in">
+
+
+    <!-- =================================================
+         HERO
+    ================================================= -->
+
+    <section class="hero">
+
+        <div class="badge">
+
+            🏆 الدرس 20 من 20
+
+        </div>
+
+
+        <h1>
+
+            المراجعة النهائية
+
+        </h1>
+
+
+        <p>
+
+            أحسنت! لقد وصلت إلى نهاية دورة HTML Master Academy.
+            <br>
+            الآن حان وقت اختبار مهاراتك في الامتحان النهائي.
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =================================================
+         LESSON CARD
+    ================================================= -->
+
+    <section class="card">
+
+
+        <div class="lesson-header">
+
+            <div class="lesson-title">
+
+                <h2>
+
+                    🎓 الاستعداد للامتحان النهائي
+
+                </h2>
+
+                <p>
+
+                    راجع أهم المفاهيم التي تعلمتها خلال الدروس السابقة
+                    قبل الانتقال إلى الاختبار النهائي.
+
+                </p>
+
+            </div>
+
+
+            <div class="lesson-number">
+
+                20
+
+            </div>
+
+        </div>
+
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-area">
+
+            <div class="progress-info">
+
+                <span>
+                    تقدم الدورة
+                </span>
+
+                <span>
+                    20 / 20
+                </span>
+
+            </div>
+
+
+            <div class="progress-track">
+
+                <div class="progress-bar"></div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             REVIEW
+        ================================================= -->
+
+        <div class="section">
+
+            <h3>
+                📚 ماذا تعلمت خلال الدورة؟
+            </h3>
+
+
+            <p>
+
+                خلال الدروس السابقة تعلمت أساسيات لغة HTML
+                وكيفية بناء صفحات الويب بطريقة منظمة ودلالية.
+
+                قبل دخول الامتحان النهائي، تأكد أنك تتذكر
+                المفاهيم التالية:
+
+            </p>
+
+
+            <div class="review-grid">
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        🏗️
+                    </div>
+
+                    <h4>
+                        هيكل صفحة HTML
+                    </h4>
+
+                    <p>
+                        DOCTYPE و html و head و body.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        📝
+                    </div>
+
+                    <h4>
+                        العناوين والنصوص
+                    </h4>
+
+                    <p>
+                        استخدام h1 إلى h6 و p و strong وغيرها.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        🔗
+                    </div>
+
+                    <h4>
+                        الروابط
+                    </h4>
+
+                    <p>
+                        إنشاء الروابط باستخدام a و href و target.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        🖼️
+                    </div>
+
+                    <h4>
+                        الصور
+                    </h4>
+
+                    <p>
+                        استخدام img و src و alt.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        📋
+                    </div>
+
+                    <h4>
+                        القوائم
+                    </h4>
+
+                    <p>
+                        القوائم المرتبة ol وغير المرتبة ul.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        📦
+                    </div>
+
+                    <h4>
+                        العناصر والحاويات
+                    </h4>
+
+                    <p>
+                        استخدام div و span و id و class.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        📝
+                    </div>
+
+                    <h4>
+                        النماذج
+                    </h4>
+
+                    <p>
+                        form و input و label و select و option.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        🎬
+                    </div>
+
+                    <h4>
+                        الوسائط
+                    </h4>
+
+                    <p>
+                        إضافة الفيديو والصوت باستخدام عناصر HTML.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        🧩
+                    </div>
+
+                    <h4>
+                        العناصر الدلالية
+                    </h4>
+
+                    <p>
+                        مثل header و nav و main و section و article و footer.
+                    </p>
+
+                </div>
+
+
+                <div class="review-item">
+
+                    <div class="review-icon">
+                        ♿
+                    </div>
+
+                    <h4>
+                        Accessibility
+                    </h4>
+
+                    <p>
+                        استخدام alt و label والعناصر الدلالية لتحسين الوصول.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             EXAMPLE
+        ================================================= -->
+
+        <div class="section">
+
+            <h3>
+                💻 مثال سريع للمراجعة
+            </h3>
+
+            <p>
+
+                هذا مثال يجمع عددًا من المفاهيم التي تعلمتها:
+
+            </p>
+
+
+            <div class="code-box">
+
+                <div class="code-header">
+
+                    <span>
+                        example.html
+                    </span>
+
+
+                    <button
+                        class="copy-button"
+                        id="copyButton"
+                        type="button">
+
+                        📋 نسخ الكود
+
+                    </button>
+
+                </div>
+
+
+                <pre id="codeContent"><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="ar" dir="rtl"&gt;
+
+&lt;head&gt;
+
+    &lt;meta charset="UTF-8"&gt;
+
+    &lt;title&gt;موقعي&lt;/title&gt;
+
+&lt;/head&gt;
+
+&lt;body&gt;
+
+    &lt;header&gt;
+
+        &lt;h1&gt;مرحبًا بك&lt;/h1&gt;
+
+        &lt;nav&gt;
+
+            &lt;a href="#about"&gt;من نحن&lt;/a&gt;
+
+        &lt;/nav&gt;
+
+    &lt;/header&gt;
+
+
+    &lt;main&gt;
+
+        &lt;section id="about"&gt;
+
+            &lt;h2&gt;من نحن&lt;/h2&gt;
+
+            &lt;p&gt;
+                هذه صفحة HTML بسيطة.
+            &lt;/p&gt;
+
+            &lt;img
+                src="image.jpg"
+                alt="صورة توضيحية"&gt;
+
+        &lt;/section&gt;
+
+
+        &lt;article&gt;
+
+            &lt;h2&gt;مقال&lt;/h2&gt;
+
+            &lt;p&gt;
+                تعلم HTML خطوة بخطوة.
+            &lt;/p&gt;
+
+        &lt;/article&gt;
+
+    &lt;/main&gt;
+
+
+    &lt;footer&gt;
+
+        &lt;p&gt;
+            HTML Master Academy
+        &lt;/p&gt;
+
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+
+            </div>
+
+        </div>
+
+
+
+        <!-- =================================================
+             FINAL
+        ================================================= -->
+
+        <div class="final-box">
+
+            <div class="final-icon">
+
+                🎓
+
+            </div>
+
+
+            <h2>
+
+                🎉 مبروك! أكملت جميع الدروس
+
+            </h2>
+
+
+            <p>
+
+                لقد وصلت إلى نهاية دورة
+                <strong>HTML Master Academy</strong>.
+
+                <br>
+
+                الآن أصبحت جاهزًا لاختبار معلوماتك
+                في الامتحان النهائي.
+
+                <br>
+
+                ركز جيدًا واقرأ كل سؤال قبل اختيار الإجابة.
+
+            </p>
+
+
+            <button
+                class="exam-button"
+                id="finalExamButton"
+                type="button">
+
+                🎯 دخول الامتحان النهائي
+
+            </button>
+
+
+            <div class="warning-box">
+
+                ⏱️ مدة الامتحان:
+                <strong>25 دقيقة</strong>
+
+                <br>
+
+                📝 عدد الأسئلة:
+                <strong>20 سؤالًا</strong>
+
+                <br>
+
+                🏆 للحصول على أفضل نتيجة،
+                راجع إجاباتك جيدًا قبل التسليم.
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer class="footer">
+
+    🚀 HTML Master Academy
+
+    <br>
+
+    تعلم HTML من الصفر حتى الاحتراف
+
+</footer>
+
+
+
+<!-- =====================================================
+     JAVASCRIPT
+===================================================== -->
+
+<script type="module">
+
+/* =========================================================
+   THEME
+========================================================= */
+
+const themeButton =
+    document.getElementById("themeButton");
+
+
+const savedTheme =
+    localStorage.getItem("htmlMasterTheme");
+
+
+if (savedTheme === "dark") {
+
+    document.body.classList.add("dark");
+
+    themeButton.textContent = "☀️";
+
+    themeButton.title = "الوضع النهاري";
+
+} else {
+
+    themeButton.textContent = "🌙";
+
+    themeButton.title = "الوضع الليلي";
+
+}
+
+
+/*
+    نفس الزر يبدل بين:
+    🌙 الوضع الليلي
+    ☀️ الوضع النهاري
+*/
+
+themeButton.addEventListener(
+    "click",
+    function () {
+
+        document.body.classList.toggle("dark");
+
+
+        const isDark =
+            document.body.classList.contains("dark");
+
+
+        if (isDark) {
+
+            themeButton.textContent = "☀️";
+
+            themeButton.title =
+                "الوضع النهاري";
+
+            localStorage.setItem(
+                "htmlMasterTheme",
+                "dark"
+            );
+
+        } else {
+
+            themeButton.textContent = "🌙";
+
+            themeButton.title =
+                "الوضع الليلي";
+
+            localStorage.setItem(
+                "htmlMasterTheme",
+                "light"
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   HOME
+========================================================= */
+
+const homeButton =
+    document.getElementById("homeButton");
+
+
+homeButton.addEventListener(
+    "click",
+    function () {
+
+        window.location.href =
+            "index.html";
+
+    }
+);
+
+
+/* =========================================================
+   COPY CODE
+========================================================= */
+
+const copyButton =
+    document.getElementById("copyButton");
+
+
+const codeContent =
+    document.getElementById("codeContent");
+
+
+copyButton.addEventListener(
+    "click",
+    async function () {
+
+        const code =
+            codeContent.textContent;
+
+
+        try {
+
+            await navigator.clipboard.writeText(code);
+
+            copyButton.textContent =
+                "✅ تم النسخ!";
+
+
+            setTimeout(
+                function () {
+
+                    copyButton.textContent =
+                        "📋 نسخ الكود";
+
+                },
+                1800
+            );
+
+        } catch (error) {
+
+            /*
+                حل بديل لبعض المتصفحات
+            */
+
+            const textArea =
+                document.createElement("textarea");
+
+            textArea.value = code;
+
+            document.body.appendChild(textArea);
+
+            textArea.select();
+
+            document.execCommand("copy");
+
+            textArea.remove();
+
+
+            copyButton.textContent =
+                "✅ تم النسخ!";
+
+
+            setTimeout(
+                function () {
+
+                    copyButton.textContent =
+                        "📋 نسخ الكود";
+
+                },
+                1800
+            );
+
+        }
+
+    }
+);
+
+
+/* =========================================================
+   FINAL EXAM
+========================================================= */
+
+const finalExamButton =
+    document.getElementById(
+        "finalExamButton"
+    );
+
+
+finalExamButton.addEventListener(
+    "click",
+    function () {
+
+        /*
+            الدرس 20 هو آخر درس.
+            عند الضغط على الزر ينتقل الطالب
+            مباشرة إلى الامتحان النهائي.
+        */
+
+        window.location.href =
+            "final-exam.html";
+
+    }
+);
+
+
+/* =========================================================
+   SAVE LESSON PROGRESS
+========================================================= */
+
+/*
+   نحاول تسجيل إكمال الدرس 20
+   في Firebase إذا كان الطالب مسجلًا.
+
+   لو auth.js موجود في الصفحة الرئيسية
+   فلن نعتمد عليه هنا حتى لا يحدث
+   تعارض في Firebase imports.
+
+   يتم حفظ حالة الدرس محليًا أيضًا
+   كحل احتياطي.
+*/
+
+localStorage.setItem(
+    "htmlMasterLesson20Completed",
+    "true"
+);
+
+localStorage.setItem(
+    "htmlMasterCurrentLesson",
+    "20"
+);
+
+
+console.log(
+    "✅ Lesson 20 Loaded Successfully"
+);
+
+console.log(
+    "🎯 الدرس 20 جاهز للانتقال إلى الامتحان النهائي"
+);
+
+</script>
+
+</body>
+
+</html>

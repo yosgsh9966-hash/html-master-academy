@@ -1,0 +1,3030 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta
+        name="description"
+        content="HTML Master Academy - الامتحان النهائي"
+    >
+
+    <title>الامتحان النهائي | HTML Master Academy 🎓</title>
+
+
+    <style>
+
+        /* =====================================================
+           VARIABLES — نفس تصميم index.html
+        ===================================================== */
+
+        :root {
+
+            --bg-main: #070b14;
+            --bg-secondary: #0d1322;
+
+            --card: rgba(17, 24, 39, 0.82);
+
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+
+            --border: rgba(255,255,255,0.09);
+
+            --primary: #6366f1;
+            --secondary: #8b5cf6;
+            --cyan: #06b6d4;
+            --success: #10b981;
+            --danger: #ef4444;
+
+            --radius: 20px;
+        }
+
+
+        /* =====================================================
+           LIGHT MODE
+        ===================================================== */
+
+        body.light-mode {
+
+            --bg-main: #f8fafc;
+            --bg-secondary: #ffffff;
+
+            --card: rgba(255,255,255,0.95);
+
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --text-muted: #64748b;
+
+            --border: #e2e8f0;
+
+            --primary: #4f46e5;
+            --secondary: #7c3aed;
+            --cyan: #0891b2;
+        }
+
+
+        /* =====================================================
+           RESET
+        ===================================================== */
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+
+        body {
+
+            min-height: 100vh;
+
+            background:
+                radial-gradient(
+                    circle at 10% 10%,
+                    rgba(99,102,241,0.10),
+                    transparent 30%
+                ),
+
+                radial-gradient(
+                    circle at 90% 80%,
+                    rgba(6,182,212,0.08),
+                    transparent 30%
+                ),
+
+                var(--bg-main);
+
+            color: var(--text-primary);
+
+            font-family:
+                system-ui,
+                -apple-system,
+                BlinkMacSystemFont,
+                "Segoe UI",
+                Tahoma,
+                Arial,
+                sans-serif;
+
+            line-height: 1.7;
+
+            transition:
+                background 0.4s ease,
+                color 0.4s ease;
+
+            overflow-x: hidden;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        .navbar {
+
+            position: sticky;
+
+            top: 0;
+
+            z-index: 1000;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 20px;
+
+            padding: 15px 30px;
+
+            background: rgba(7,11,20,0.82);
+
+            border-bottom: 1px solid var(--border);
+
+            backdrop-filter: blur(18px);
+
+            -webkit-backdrop-filter: blur(18px);
+
+            transition: 0.4s ease;
+        }
+
+
+        body.light-mode .navbar {
+
+            background: rgba(255,255,255,0.88);
+        }
+
+
+        /* =====================================================
+           LOGO
+        ===================================================== */
+
+        .logo {
+
+            color: var(--text-primary);
+
+            text-decoration: none;
+
+            font-size: 1.4rem;
+
+            font-weight: 900;
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 8px;
+
+            transition: 0.3s ease;
+        }
+
+
+        .logo:hover {
+
+            color: var(--primary);
+
+            transform: translateY(-2px);
+        }
+
+
+        /* =====================================================
+           NAV LINKS
+        ===================================================== */
+
+        .nav-links {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 25px;
+        }
+
+
+        .nav-links a {
+
+            color: var(--text-secondary);
+
+            text-decoration: none;
+
+            font-weight: 600;
+
+            transition: 0.3s ease;
+        }
+
+
+        .nav-links a:hover {
+
+            color: var(--primary);
+        }
+
+
+        /* =====================================================
+           NAV ACTIONS
+        ===================================================== */
+
+        .nav-actions {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 10px;
+        }
+
+
+        /* =====================================================
+           THEME BUTTON
+        ===================================================== */
+
+        .theme-toggle-btn {
+
+            width: 46px;
+
+            height: 46px;
+
+            border-radius: 50%;
+
+            border: 1px solid var(--border);
+
+            background: var(--bg-secondary);
+
+            color: var(--text-primary);
+
+            cursor: pointer;
+
+            font-size: 1.2rem;
+
+            transition: 0.3s ease;
+        }
+
+
+        .theme-toggle-btn:hover {
+
+            transform: rotate(15deg) scale(1.05);
+
+            border-color: var(--primary);
+
+            color: var(--primary);
+        }
+
+
+        /* =====================================================
+           BUTTONS
+        ===================================================== */
+
+        .btn {
+
+            position: relative;
+
+            display: inline-flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            padding: 13px 24px;
+
+            border: none;
+
+            border-radius: 12px;
+
+            background:
+                linear-gradient(
+                    135deg,
+                    var(--primary),
+                    var(--secondary)
+                );
+
+            color: white;
+
+            text-decoration: none;
+
+            font-weight: 800;
+
+            cursor: pointer;
+
+            transition: 0.3s ease;
+
+            box-shadow:
+                0 8px 25px rgba(99,102,241,0.25);
+        }
+
+
+        .btn:hover {
+
+            transform: translateY(-4px) scale(1.02);
+
+            box-shadow:
+                0 14px 35px rgba(99,102,241,0.35);
+        }
+
+
+        .btn:disabled {
+
+            opacity: 0.6;
+
+            cursor: not-allowed;
+
+            transform: none;
+        }
+
+
+        .btn-success {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #10b981,
+                    #059669
+                );
+        }
+
+
+        .btn-danger {
+
+            background:
+                linear-gradient(
+                    135deg,
+                    #ef4444,
+                    #dc2626
+                );
+        }
+
+
+        /* =====================================================
+           CONTAINER
+        ===================================================== */
+
+        .container {
+
+            max-width: 950px;
+
+            margin: auto;
+
+            padding: 40px 20px 70px;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            max-width: 950px;
+
+            margin: auto;
+
+            padding: 70px 20px 35px;
+
+            text-align: center;
+        }
+
+
+        .hero-badge {
+
+            display: inline-block;
+
+            padding: 8px 18px;
+
+            margin-bottom: 20px;
+
+            border-radius: 50px;
+
+            background:
+                rgba(99,102,241,0.12);
+
+            border:
+                1px solid rgba(99,102,241,0.25);
+
+            color: var(--primary);
+
+            font-weight: 800;
+        }
+
+
+        .hero h1 {
+
+            font-size:
+                clamp(2.3rem, 6vw, 4rem);
+
+            line-height: 1.15;
+
+            margin-bottom: 20px;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary),
+                    var(--cyan)
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .hero p {
+
+            color: var(--text-secondary);
+
+            font-size: 1.1rem;
+        }
+
+
+        /* =====================================================
+           CARDS
+        ===================================================== */
+
+        .card {
+
+            background: var(--card);
+
+            border:
+                1px solid var(--border);
+
+            border-radius: var(--radius);
+
+            padding: 30px;
+
+            backdrop-filter: blur(12px);
+
+            transition: 0.35s ease;
+        }
+
+
+        .card:hover {
+
+            border-color:
+                rgba(99,102,241,0.5);
+
+            box-shadow:
+                0 20px 50px rgba(0,0,0,0.2);
+        }
+
+
+        /* =====================================================
+           STUDENT NAME BOX
+        ===================================================== */
+
+        .student-box {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .student-box h2 {
+
+            margin-bottom: 10px;
+        }
+
+
+        .student-box p {
+
+            color: var(--text-secondary);
+
+            margin-bottom: 25px;
+        }
+
+
+        .name-grid {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 15px;
+        }
+
+
+        .input-group {
+
+            text-align: right;
+        }
+
+
+        .input-group label {
+
+            display: block;
+
+            margin-bottom: 7px;
+
+            font-weight: 700;
+
+            color: var(--text-secondary);
+        }
+
+
+        .input-group input {
+
+            width: 100%;
+
+            padding: 14px 16px;
+
+            border-radius: 12px;
+
+            border: 1px solid var(--border);
+
+            outline: none;
+
+            background: var(--bg-secondary);
+
+            color: var(--text-primary);
+
+            font-size: 1rem;
+
+            transition: 0.3s ease;
+        }
+
+
+        .input-group input:focus {
+
+            border-color: var(--primary);
+
+            box-shadow:
+                0 0 0 3px rgba(99,102,241,0.15);
+        }
+
+
+        .start-area {
+
+            text-align: center;
+
+            margin-top: 25px;
+        }
+
+
+        /* =====================================================
+           EXAM HEADER
+        ===================================================== */
+
+        .exam-header {
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: space-between;
+
+            gap: 15px;
+
+            margin-bottom: 25px;
+
+            padding: 20px;
+
+            border-radius: 18px;
+
+            background: var(--card);
+
+            border: 1px solid var(--border);
+
+            position: sticky;
+
+            top: 85px;
+
+            z-index: 100;
+        }
+
+
+        .exam-title {
+
+            font-weight: 900;
+
+            font-size: 1.1rem;
+        }
+
+
+        .timer {
+
+            min-width: 125px;
+
+            padding: 10px 18px;
+
+            border-radius: 12px;
+
+            background:
+                rgba(99,102,241,0.12);
+
+            border:
+                1px solid rgba(99,102,241,0.3);
+
+            color: var(--primary);
+
+            font-size: 1.4rem;
+
+            font-weight: 900;
+
+            text-align: center;
+
+            direction: ltr;
+        }
+
+
+        .timer.warning {
+
+            color: #f59e0b;
+
+            border-color: #f59e0b;
+
+            background:
+                rgba(245,158,11,0.12);
+        }
+
+
+        .timer.danger {
+
+            color: var(--danger);
+
+            border-color: var(--danger);
+
+            background:
+                rgba(239,68,68,0.12);
+
+            animation: pulse 1s infinite;
+        }
+
+
+        @keyframes pulse {
+
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+
+        /* =====================================================
+           PROGRESS
+        ===================================================== */
+
+        .progress-box {
+
+            margin-bottom: 25px;
+        }
+
+
+        .progress-info {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            margin-bottom: 8px;
+
+            color: var(--text-secondary);
+
+            font-weight: 700;
+        }
+
+
+        .progress-bar {
+
+            height: 10px;
+
+            background: var(--bg-secondary);
+
+            border-radius: 20px;
+
+            overflow: hidden;
+
+            border: 1px solid var(--border);
+        }
+
+
+        .progress-fill {
+
+            height: 100%;
+
+            width: 0%;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary),
+                    var(--cyan)
+                );
+
+            transition: width 0.3s ease;
+        }
+
+
+        /* =====================================================
+           QUESTION
+        ===================================================== */
+
+        .question-card {
+
+            margin-bottom: 20px;
+
+            padding: 25px;
+        }
+
+
+        .question-number {
+
+            color: var(--primary);
+
+            font-weight: 900;
+
+            margin-bottom: 8px;
+        }
+
+
+        .question-text {
+
+            font-size: 1.2rem;
+
+            font-weight: 800;
+
+            margin-bottom: 20px;
+        }
+
+
+        .options {
+
+            display: grid;
+
+            gap: 12px;
+        }
+
+
+        .option {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+
+            padding: 14px 16px;
+
+            border-radius: 12px;
+
+            border: 1px solid var(--border);
+
+            background: var(--bg-secondary);
+
+            cursor: pointer;
+
+            transition: 0.25s ease;
+        }
+
+
+        .option:hover {
+
+            border-color: var(--primary);
+
+            transform: translateX(-3px);
+        }
+
+
+        .option input {
+
+            accent-color: var(--primary);
+
+            width: 18px;
+
+            height: 18px;
+
+            cursor: pointer;
+        }
+
+
+        .option.selected {
+
+            border-color: var(--primary);
+
+            background:
+                rgba(99,102,241,0.10);
+        }
+
+
+        /* =====================================================
+           SUBMIT
+        ===================================================== */
+
+        .submit-area {
+
+            text-align: center;
+
+            margin-top: 30px;
+
+            padding: 25px;
+        }
+
+
+        /* =====================================================
+           RESULT
+        ===================================================== */
+
+        .result {
+
+            display: none;
+
+            text-align: center;
+
+            margin-top: 30px;
+        }
+
+
+        .result.show {
+
+            display: block;
+
+            animation: resultIn 0.5s ease;
+        }
+
+
+        @keyframes resultIn {
+
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+
+        .result-icon {
+
+            font-size: 4rem;
+
+            margin-bottom: 15px;
+        }
+
+
+        .score {
+
+            font-size: 3rem;
+
+            font-weight: 900;
+
+            margin: 15px 0;
+
+            background:
+                linear-gradient(
+                    90deg,
+                    var(--primary),
+                    var(--secondary),
+                    var(--cyan)
+                );
+
+            -webkit-background-clip: text;
+
+            background-clip: text;
+
+            color: transparent;
+        }
+
+
+        .result-message {
+
+            font-size: 1.2rem;
+
+            color: var(--text-secondary);
+
+            margin-bottom: 20px;
+        }
+
+
+        .certificate {
+
+            margin-top: 25px;
+
+            padding: 30px;
+
+            border-radius: 20px;
+
+            border:
+                2px solid var(--primary);
+
+            background: var(--card);
+        }
+
+
+        .certificate h2 {
+
+            color: var(--primary);
+
+            margin-bottom: 15px;
+        }
+
+
+        .certificate-name {
+
+            font-size: 1.8rem;
+
+            font-weight: 900;
+
+            margin: 15px 0;
+
+            color: var(--text-primary);
+        }
+
+
+        .wrong-answer {
+
+            text-align: right;
+
+            margin-top: 15px;
+
+            padding: 15px;
+
+            border-radius: 12px;
+
+            border:
+                1px solid rgba(239,68,68,0.35);
+
+            background:
+                rgba(239,68,68,0.08);
+        }
+
+
+        /* =====================================================
+           HIDDEN
+        ===================================================== */
+
+        .hidden {
+            display: none !important;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            margin-top: 50px;
+
+            padding: 35px 20px;
+
+            text-align: center;
+
+            background: var(--bg-secondary);
+
+            border-top:
+                1px solid var(--border);
+
+            color: var(--text-muted);
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .name-grid {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .navbar {
+
+                gap: 12px;
+            }
+
+            .nav-links {
+
+                gap: 12px;
+
+                font-size: 0.9rem;
+            }
+        }
+
+
+        @media (max-width: 650px) {
+
+            .navbar {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+
+                padding: 13px 15px;
+            }
+
+
+            .nav-links {
+
+                width: 100%;
+
+                justify-content: center;
+
+                order: 3;
+
+                flex-wrap: wrap;
+            }
+
+
+            .nav-actions {
+
+                flex-wrap: wrap;
+
+                justify-content: center;
+            }
+
+
+            .name-grid {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .container {
+
+                padding:
+                    25px 15px 50px;
+            }
+
+
+            .hero {
+
+                padding-top: 50px;
+            }
+
+
+            .exam-header {
+
+                position: static;
+
+                flex-direction: column;
+
+                text-align: center;
+            }
+
+
+            .timer {
+
+                width: 100%;
+            }
+
+
+            .card {
+
+                padding: 22px 17px;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================================
+     NAVBAR
+===================================================== -->
+
+<header class="navbar">
+
+
+    <a href="index.html" class="logo">
+        🚀 HTML Master Academy
+    </a>
+
+
+    <nav class="nav-links">
+
+        <a href="index.html">
+            🏠 الرئيسية
+        </a>
+
+        <a href="lessons.html">
+            📚 الدروس
+        </a>
+
+        <a href="leaderboard.html">
+            🏆 المتصدرون
+        </a>
+
+        <a href="final-exam.html">
+            🎓 الامتحان النهائي
+        </a>
+
+    </nav>
+
+
+    <div class="nav-actions">
+
+
+        <button
+            class="theme-toggle-btn"
+            id="themeToggle"
+            type="button"
+            aria-label="تفعيل الوضع الليلي"
+        >
+            🌙
+        </button>
+
+
+        <a
+            href="login.html"
+            class="btn"
+            data-login-button
+        >
+            🔐 تسجيل الدخول
+        </a>
+
+
+        <span
+            data-user-name
+            style="display:none;"
+        ></span>
+
+
+        <button
+            class="btn btn-danger"
+            data-logout-button
+            type="button"
+            style="display:none;"
+        >
+            🚪 تسجيل الخروج
+        </button>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================================
+     HERO
+===================================================== -->
+
+<section class="hero">
+
+    <span class="hero-badge">
+        🎓 HTML MASTER ACADEMY
+    </span>
+
+    <h1>
+        الامتحان النهائي
+    </h1>
+
+    <p>
+        اختبر مهاراتك في HTML بعد إنهاء الدروس العشرين.
+    </p>
+
+</section>
+
+
+
+<!-- =====================================================
+     MAIN
+===================================================== -->
+
+<main class="container">
+
+
+    <!-- =================================================
+         STUDENT NAME
+    ================================================== -->
+
+    <section
+        class="card student-box"
+        id="studentSetup"
+    >
+
+        <h2>
+            👤 أدخل اسمك الثلاثي
+        </h2>
+
+        <p>
+            اكتب اسمك الثلاثي كما تريد أن يظهر في شهادة النجاح.
+        </p>
+
+
+        <div class="name-grid">
+
+
+            <div class="input-group">
+
+                <label for="firstName">
+                    الاسم الأول
+                </label>
+
+                <input
+                    type="text"
+                    id="firstName"
+                    placeholder="أحمد"
+                    autocomplete="given-name"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="secondName">
+                    الاسم الثاني
+                </label>
+
+                <input
+                    type="text"
+                    id="secondName"
+                    placeholder="إيهاب"
+                    autocomplete="additional-name"
+                >
+
+            </div>
+
+
+            <div class="input-group">
+
+                <label for="thirdName">
+                    الاسم الثالث
+                </label>
+
+                <input
+                    type="text"
+                    id="thirdName"
+                    placeholder="محمد"
+                    autocomplete="family-name"
+                >
+
+            </div>
+
+        </div>
+
+
+        <div class="start-area">
+
+            <button
+                class="btn btn-success"
+                id="startExamButton"
+                type="button"
+            >
+                🚀 ابدأ الامتحان
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         EXAM
+    ================================================== -->
+
+    <section
+        id="examSection"
+        class="hidden"
+    >
+
+
+        <div class="exam-header">
+
+            <div class="exam-title">
+                🎓 الامتحان النهائي
+            </div>
+
+
+            <div
+                class="timer"
+                id="timer"
+            >
+                25:00
+            </div>
+
+        </div>
+
+
+
+        <div class="progress-box">
+
+            <div class="progress-info">
+
+                <span>
+                    تقدم الامتحان
+                </span>
+
+                <span id="progressText">
+                    0 / 20
+                </span>
+
+            </div>
+
+
+            <div class="progress-bar">
+
+                <div
+                    class="progress-fill"
+                    id="progressFill"
+                ></div>
+
+            </div>
+
+        </div>
+
+
+
+        <form id="examForm">
+
+            <!-- الأسئلة سيتم إضافتها بواسطة JavaScript -->
+
+        </form>
+
+
+        <div class="submit-area">
+
+            <button
+                class="btn btn-success"
+                id="submitExamButton"
+                type="button"
+            >
+                📝 إنهاء وتسليم الامتحان
+            </button>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- =================================================
+         RESULT
+    ================================================== -->
+
+    <section
+        class="card result"
+        id="resultSection"
+    >
+
+        <div
+            class="result-icon"
+            id="resultIcon"
+        >
+            🎉
+        </div>
+
+
+        <h2 id="resultTitle">
+            النتيجة
+        </h2>
+
+
+        <div
+            class="score"
+            id="scoreText"
+        >
+            0%
+        </div>
+
+
+        <p
+            class="result-message"
+            id="resultMessage"
+        ></p>
+
+
+        <div
+            id="certificateBox"
+            class="certificate hidden"
+        >
+
+            <h2>
+                🏆 شهادة إتمام HTML
+            </h2>
+
+            <p>
+                تشهد HTML Master Academy بأن الطالب:
+            </p>
+
+            <div
+                class="certificate-name"
+                id="certificateName"
+            ></div>
+
+            <p>
+                قد اجتاز الامتحان النهائي بنجاح.
+            </p>
+
+        </div>
+
+
+        <div id="wrongAnswers"></div>
+
+
+        <div
+            style="
+                margin-top:25px;
+                display:flex;
+                justify-content:center;
+                gap:12px;
+                flex-wrap:wrap;
+            "
+        >
+
+            <a
+                href="index.html"
+                class="btn"
+            >
+                🏠 الرئيسية
+            </a>
+
+            <a
+                href="leaderboard.html"
+                class="btn btn-success hidden"
+                id="leaderboardButton"
+            >
+                🥇 لوحة المتصدرين
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+
+<!-- =====================================================
+     FOOTER
+===================================================== -->
+
+<footer>
+
+    <h2>
+        HTML Master Academy 🚀
+    </h2>
+
+    <p>
+        تعلم HTML خطوة بخطوة من الصفر حتى الاحتراف.
+    </p>
+
+    <p>
+        © 2026 HTML Master Academy
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================================
+     FIREBASE AUTH
+===================================================== -->
+
+<script
+    type="module"
+    src="js/auth.js"
+></script>
+
+
+
+<!-- =====================================================
+     EXAM JAVASCRIPT
+===================================================== -->
+
+<script type="module">
+
+    /* =====================================================
+       FIREBASE IMPORTS
+    ===================================================== */
+
+    import {
+        getAuth,
+        onAuthStateChanged
+    }
+    from
+        "https://www.gstatic.com/firebasejs/12.1.0/firebase-auth.js";
+
+    import {
+        getFirestore,
+        doc,
+        getDoc,
+        setDoc,
+        serverTimestamp
+    }
+    from
+        "https://www.gstatic.com/firebasejs/12.1.0/firebase-firestore.js";
+
+
+    /* =====================================================
+       FIREBASE CONFIG
+    ===================================================== */
+
+    const firebaseConfig = {
+
+        apiKey:
+            "AIzaSyC20M4Hy2vTBI_kzygUlZbQNezCliFz3I",
+
+        authDomain:
+            "html-master-academy.firebaseapp.com",
+
+        projectId:
+            "html-master-academy",
+
+        storageBucket:
+            "html-master-academy.firebasestorage.app",
+
+        messagingSenderId:
+            "785265810868",
+
+        appId:
+            "1:785265810868:web:c78627e96898b15aaca6e1",
+
+        measurementId:
+            "G-1283VTPB5W"
+    };
+
+
+    /* =====================================================
+       FIREBASE APP
+    ===================================================== */
+
+    import {
+        initializeApp,
+        getApps
+    }
+    from
+        "https://www.gstatic.com/firebasejs/12.1.0/firebase-app.js";
+
+
+    const firebaseApp =
+        getApps().length
+            ? getApps()[0]
+            : initializeApp(firebaseConfig);
+
+
+    const auth =
+        getAuth(firebaseApp);
+
+
+    const db =
+        getFirestore(firebaseApp);
+
+
+    /* =====================================================
+       ELEMENTS
+    ===================================================== */
+
+    const themeToggle =
+        document.getElementById("themeToggle");
+
+
+    const studentSetup =
+        document.getElementById("studentSetup");
+
+
+    const examSection =
+        document.getElementById("examSection");
+
+
+    const examForm =
+        document.getElementById("examForm");
+
+
+    const startExamButton =
+        document.getElementById("startExamButton");
+
+
+    const submitExamButton =
+        document.getElementById("submitExamButton");
+
+
+    const timerElement =
+        document.getElementById("timer");
+
+
+    const progressText =
+        document.getElementById("progressText");
+
+
+    const progressFill =
+        document.getElementById("progressFill");
+
+
+    const resultSection =
+        document.getElementById("resultSection");
+
+
+    const resultIcon =
+        document.getElementById("resultIcon");
+
+
+    const resultTitle =
+        document.getElementById("resultTitle");
+
+
+    const scoreText =
+        document.getElementById("scoreText");
+
+
+    const resultMessage =
+        document.getElementById("resultMessage");
+
+
+    const certificateBox =
+        document.getElementById("certificateBox");
+
+
+    const certificateName =
+        document.getElementById("certificateName");
+
+
+    const wrongAnswers =
+        document.getElementById("wrongAnswers");
+
+
+    const leaderboardButton =
+        document.getElementById("leaderboardButton");
+
+
+    /* =====================================================
+       DARK / LIGHT MODE
+       نفس index.html بالضبط
+    ===================================================== */
+
+    const savedTheme =
+        localStorage.getItem("site_theme");
+
+
+    if (savedTheme === "light") {
+
+        document.body.classList.add("light-mode");
+
+        themeToggle.textContent = "☀️";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "تفعيل الوضع الليلي"
+        );
+
+    } else {
+
+        themeToggle.textContent = "🌙";
+
+        themeToggle.setAttribute(
+            "aria-label",
+            "تفعيل الوضع الصباحي"
+        );
+    }
+
+
+    themeToggle.addEventListener(
+        "click",
+        function () {
+
+            const isLight =
+                document.body.classList.toggle(
+                    "light-mode"
+                );
+
+
+            localStorage.setItem(
+                "site_theme",
+                isLight
+                    ? "light"
+                    : "dark"
+            );
+
+
+            themeToggle.textContent =
+                isLight
+                    ? "☀️"
+                    : "🌙";
+
+
+            themeToggle.setAttribute(
+                "aria-label",
+                isLight
+                    ? "تفعيل الوضع الليلي"
+                    : "تفعيل الوضع الصباحي"
+            );
+
+        }
+    );
+
+
+    /* =====================================================
+       QUESTIONS
+    ===================================================== */
+
+    const questions = [
+
+        {
+            question:
+                "ما اللغة المستخدمة لبناء هيكل صفحة الويب؟",
+
+            options:
+                ["HTML", "CSS", "JavaScript", "Python"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لكتابة أكبر عنوان؟",
+
+            options:
+                ["<h1>", "<h6>", "<heading>", "<title>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لإنشاء رابط؟",
+
+            options:
+                ["<a>", "<link>", "<href>", "<url>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لإضافة صورة؟",
+
+            options:
+                ["<img>", "<image>", "<picture>", "<photo>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "ما الخاصية المستخدمة لتحديد مصدر الصورة؟",
+
+            options:
+                ["src", "href", "link", "source"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لإنشاء قائمة غير مرتبة؟",
+
+            options:
+                ["<ul>", "<ol>", "<li>", "<list>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لإنشاء عنصر داخل القائمة؟",
+
+            options:
+                ["<li>", "<ul>", "<item>", "<list>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لكتابة فقرة؟",
+
+            options:
+                ["<p>", "<paragraph>", "<text>", "<para>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "ما الوسم المستخدم لإنشاء زر؟",
+
+            options:
+                ["<button>", "<btn>", "<input-button>", "<click>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لإدخال بيانات من المستخدم؟",
+
+            options:
+                ["<input>", "<data>", "<form-input>", "<field>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "ما الوسم الذي يحتوي على محتوى الصفحة الظاهر؟",
+
+            options:
+                ["<body>", "<head>", "<mainpage>", "<content>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أين يتم وضع عنوان الصفحة الذي يظهر في تبويب المتصفح؟",
+
+            options:
+                ["<title>", "<h1>", "<head-title>", "<name>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "ما الوسم المستخدم لربط ملف CSS خارجي؟",
+
+            options:
+                ["<link>", "<css>", "<style>", "<stylesheet>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "ما الوسم المستخدم لكتابة JavaScript داخل HTML؟",
+
+            options:
+                ["<script>", "<js>", "<javascript>", "<code>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "ما الخاصية التي تحدد رابط الصفحة في الوسم <a>؟",
+
+            options:
+                ["href", "src", "link", "url"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "ما الخاصية التي تعطي الصورة نصًا بديلًا؟",
+
+            options:
+                ["alt", "text", "title", "description"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لإنشاء نموذج؟",
+
+            options:
+                ["<form>", "<input>", "<model>", "<data>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لإنشاء جدول؟",
+
+            options:
+                ["<table>", "<grid>", "<tab>", "<data>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لصف داخل الجدول؟",
+
+            options:
+                ["<tr>", "<td>", "<th>", "<row>"],
+
+            answer: 0
+        },
+
+
+        {
+            question:
+                "أي وسم يستخدم لخلية داخل الجدول؟",
+
+            options:
+                ["<td>", "<tr>", "<cell>", "<table-cell>"],
+
+            answer: 0
+        }
+
+    ];
+
+
+    /* =====================================================
+       VARIABLES
+    ===================================================== */
+
+    let studentFullName = "";
+
+    let examStarted = false;
+
+    let examFinished = false;
+
+    let timerInterval = null;
+
+    let remainingSeconds = 25 * 60;
+
+
+    /* =====================================================
+       CHECK FIREBASE USER
+    ===================================================== */
+
+    onAuthStateChanged(
+        auth,
+        async function (user) {
+
+            if (!user) {
+                return;
+            }
+
+
+            const name =
+                user.displayName ||
+                "";
+
+
+            /*
+             لو Firebase فيه اسم،
+             نحاول تقسيمه إلى 3 أجزاء.
+            */
+
+            const parts =
+                name
+                    .trim()
+                    .split(/\s+/)
+                    .filter(Boolean);
+
+
+            if (parts.length >= 3) {
+
+                document.getElementById(
+                    "firstName"
+                ).value = parts[0];
+
+
+                document.getElementById(
+                    "secondName"
+                ).value = parts[1];
+
+
+                document.getElementById(
+                    "thirdName"
+                ).value =
+                    parts.slice(2).join(" ");
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       RENDER QUESTIONS
+    ===================================================== */
+
+    function renderQuestions() {
+
+        examForm.innerHTML = "";
+
+
+        questions.forEach(
+            function (item, index) {
+
+                const questionCard =
+                    document.createElement("div");
+
+
+                questionCard.className =
+                    "card question-card";
+
+
+                let optionsHTML = "";
+
+
+                item.options.forEach(
+                    function (option, optionIndex) {
+
+                        optionsHTML += `
+
+                            <label
+                                class="option"
+                                data-question="${index}"
+                            >
+
+                                <input
+                                    type="radio"
+                                    name="question${index}"
+                                    value="${optionIndex}"
+                                >
+
+                                <span>
+                                    ${option}
+                                </span>
+
+                            </label>
+
+                        `;
+
+                    }
+                );
+
+
+                questionCard.innerHTML = `
+
+                    <div class="question-number">
+                        السؤال ${index + 1} من ${questions.length}
+                    </div>
+
+                    <div class="question-text">
+                        ${item.question}
+                    </div>
+
+                    <div class="options">
+                        ${optionsHTML}
+                    </div>
+
+                `;
+
+
+                examForm.appendChild(
+                    questionCard
+                );
+
+            }
+        );
+
+
+        setupOptionEvents();
+
+        updateProgress();
+
+    }
+
+
+    /* =====================================================
+       OPTIONS
+    ===================================================== */
+
+    function setupOptionEvents() {
+
+        document
+            .querySelectorAll(".option")
+            .forEach(
+                function (option) {
+
+                    option.addEventListener(
+                        "click",
+                        function () {
+
+                            const questionNumber =
+                                option.dataset.question;
+
+
+                            document
+                                .querySelectorAll(
+                                    `.option[data-question="${questionNumber}"]`
+                                )
+                                .forEach(
+                                    function (item) {
+
+                                        item.classList.remove(
+                                            "selected"
+                                        );
+
+                                    }
+                                );
+
+
+                            option.classList.add(
+                                "selected"
+                            );
+
+
+                            updateProgress();
+
+                        }
+                    );
+
+                }
+            );
+
+    }
+
+
+    /* =====================================================
+       PROGRESS
+    ===================================================== */
+
+    function updateProgress() {
+
+        let answered = 0;
+
+
+        questions.forEach(
+            function (_, index) {
+
+                const selected =
+                    document.querySelector(
+                        `input[name="question${index}"]:checked`
+                    );
+
+
+                if (selected) {
+
+                    answered++;
+
+                }
+
+            }
+        );
+
+
+        progressText.textContent =
+            `${answered} / ${questions.length}`;
+
+
+        const percentage =
+            (answered / questions.length) * 100;
+
+
+        progressFill.style.width =
+            percentage + "%";
+
+    }
+
+
+    /* =====================================================
+       START EXAM
+    ===================================================== */
+
+    startExamButton.addEventListener(
+        "click",
+        function () {
+
+            if (examStarted) {
+                return;
+            }
+
+
+            const first =
+                document.getElementById(
+                    "firstName"
+                ).value.trim();
+
+
+            const second =
+                document.getElementById(
+                    "secondName"
+                ).value.trim();
+
+
+            const third =
+                document.getElementById(
+                    "thirdName"
+                ).value.trim();
+
+
+            if (!first || !second || !third) {
+
+                alert(
+                    "⚠️ من فضلك اكتب الاسم الثلاثي كاملًا."
+                );
+
+                return;
+            }
+
+
+            studentFullName =
+                `${first} ${second} ${third}`;
+
+
+            localStorage.setItem(
+                "htmlMasterExamStudentName",
+                studentFullName
+            );
+
+
+            examStarted = true;
+
+
+            studentSetup.classList.add(
+                "hidden"
+            );
+
+
+            examSection.classList.remove(
+                "hidden"
+            );
+
+
+            renderQuestions();
+
+
+            startTimer();
+
+
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth"
+            });
+
+        }
+    );
+
+
+    /* =====================================================
+       TIMER
+       25 MINUTES
+    ===================================================== */
+
+    function startTimer() {
+
+        remainingSeconds = 25 * 60;
+
+        updateTimer();
+
+
+        clearInterval(timerInterval);
+
+
+        timerInterval =
+            setInterval(
+                function () {
+
+                    if (examFinished) {
+
+                        clearInterval(
+                            timerInterval
+                        );
+
+                        return;
+                    }
+
+
+                    remainingSeconds--;
+
+
+                    updateTimer();
+
+
+                    if (remainingSeconds <= 0) {
+
+                        remainingSeconds = 0;
+
+                        updateTimer();
+
+
+                        clearInterval(
+                            timerInterval
+                        );
+
+
+                        alert(
+                            "⏰ انتهى وقت الامتحان! سيتم تسليم إجاباتك تلقائيًا."
+                        );
+
+
+                        finishExam(true);
+
+                    }
+
+                },
+                1000
+            );
+
+    }
+
+
+    /* =====================================================
+       UPDATE TIMER
+    ===================================================== */
+
+    function updateTimer() {
+
+        const minutes =
+            Math.floor(
+                remainingSeconds / 60
+            );
+
+
+        const seconds =
+            remainingSeconds % 60;
+
+
+        timerElement.textContent =
+            `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+
+
+        timerElement.classList.remove(
+            "warning",
+            "danger"
+        );
+
+
+        if (remainingSeconds <= 300) {
+
+            timerElement.classList.add(
+                "danger"
+            );
+
+        } else if (remainingSeconds <= 600) {
+
+            timerElement.classList.add(
+                "warning"
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       SUBMIT BUTTON
+    ===================================================== */
+
+    submitExamButton.addEventListener(
+        "click",
+        function () {
+
+            if (!examStarted || examFinished) {
+                return;
+            }
+
+
+            const answered =
+                document.querySelectorAll(
+                    'input[type="radio"]:checked'
+                ).length;
+
+
+            if (
+                answered <
+                questions.length
+            ) {
+
+                const confirmSubmit =
+                    confirm(
+                        `⚠️ لم تجب عن جميع الأسئلة.\n\nأجبت عن ${answered} من ${questions.length}.\n\nهل تريد تسليم الامتحان الآن؟`
+                    );
+
+
+                if (!confirmSubmit) {
+                    return;
+                }
+
+            } else {
+
+                const confirmSubmit =
+                    confirm(
+                        "هل أنت متأكد من تسليم الامتحان؟"
+                    );
+
+
+                if (!confirmSubmit) {
+                    return;
+                }
+
+            }
+
+
+            finishExam(false);
+
+        }
+    );
+
+
+    /* =====================================================
+       FINISH EXAM
+    ===================================================== */
+
+    async function finishExam(timeEnded) {
+
+        if (examFinished) {
+            return;
+        }
+
+
+        examFinished = true;
+
+
+        clearInterval(
+            timerInterval
+        );
+
+
+        submitExamButton.disabled =
+            true;
+
+
+        const answers = [];
+
+
+        let correct = 0;
+
+
+        questions.forEach(
+            function (question, index) {
+
+                const selected =
+                    document.querySelector(
+                        `input[name="question${index}"]:checked`
+                    );
+
+
+                const selectedAnswer =
+                    selected
+                        ? Number(selected.value)
+                        : null;
+
+
+                answers.push(
+                    selectedAnswer
+                );
+
+
+                if (
+                    selectedAnswer !== null &&
+                    selectedAnswer === question.answer
+                ) {
+
+                    correct++;
+
+                }
+
+            }
+        );
+
+
+        const percentage =
+            Math.round(
+                (correct / questions.length) * 100
+            );
+
+
+        const passed =
+            percentage >= 70;
+
+
+        const resultData = {
+
+            studentName:
+                studentFullName,
+
+            score:
+                correct,
+
+            total:
+                questions.length,
+
+            percentage:
+                percentage,
+
+            passed:
+                passed,
+
+            timeEnded:
+                timeEnded,
+
+            submittedAt:
+                serverTimestamp()
+
+        };
+
+
+        /* =================================================
+           SAVE RESULT
+        ================================================= */
+
+        try {
+
+            const user =
+                auth.currentUser;
+
+
+            if (user) {
+
+                await setDoc(
+                    doc(
+                        db,
+                        "users",
+                        user.uid
+                    ),
+                    {
+
+                        finalExam:
+                            resultData,
+
+                        finalExamCompleted:
+                            true,
+
+                        finalExamScore:
+                            percentage,
+
+                        finalExamPassed:
+                            passed,
+
+                        finalExamStudentName:
+                            studentFullName,
+
+                        updatedAt:
+                            serverTimestamp()
+
+                    },
+                    {
+                        merge: true
+                    }
+                );
+
+
+                /*
+                   حفظ النتيجة في مجموعة النتائج
+                   لاستخدامها في leaderboard.
+                */
+
+                await setDoc(
+                    doc(
+                        db,
+                        "examResults",
+                        user.uid
+                    ),
+                    {
+
+                        uid:
+                            user.uid,
+
+                        name:
+                            studentFullName,
+
+                        score:
+                            correct,
+
+                        total:
+                            questions.length,
+
+                        percentage:
+                            percentage,
+
+                        passed:
+                            passed,
+
+                        completedAt:
+                            serverTimestamp()
+
+                    },
+                    {
+                        merge: true
+                    }
+                );
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Firestore Result Error:",
+                error
+            );
+
+        }
+
+
+        showResult(
+            percentage,
+            correct,
+            passed,
+            timeEnded,
+            answers
+        );
+
+    }
+
+
+    /* =====================================================
+       SHOW RESULT
+    ===================================================== */
+
+    function showResult(
+        percentage,
+        correct,
+        passed,
+        timeEnded,
+        answers
+    ) {
+
+        examSection.classList.add(
+            "hidden"
+        );
+
+
+        resultSection.classList.add(
+            "show"
+        );
+
+
+        if (passed) {
+
+            resultIcon.textContent =
+                "🎉";
+
+
+            resultTitle.textContent =
+                `مبروك يا ${studentFullName}! 🎓`;
+
+
+            resultMessage.textContent =
+                timeEnded
+                    ? `انتهى الوقت، وتم تسليم الامتحان تلقائيًا. حصلت على ${correct} من ${questions.length}.`
+                    : `أحسنت! لقد اجتزت الامتحان بنجاح وحصلت على ${correct} من ${questions.length}.`;
+
+
+            certificateBox.classList.remove(
+                "hidden"
+            );
+
+
+            certificateName.textContent =
+                studentFullName;
+
+
+            /*
+               100% فقط → leaderboard
+            */
+
+            if (percentage === 100) {
+
+                leaderboardButton.classList.remove(
+                    "hidden"
+                );
+
+            }
+
+        } else {
+
+            resultIcon.textContent =
+                "📚";
+
+
+            resultTitle.textContent =
+                "حاول مرة أخرى في المراجعة 💪";
+
+
+            resultMessage.textContent =
+                `حصلت على ${correct} من ${questions.length} بنسبة ${percentage}%. النجاح يحتاج إلى 70% على الأقل.`;
+
+        }
+
+
+        scoreText.textContent =
+            percentage + "%";
+
+
+        showWrongAnswers(
+            answers
+        );
+
+
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+
+    }
+
+
+    /* =====================================================
+       WRONG ANSWERS
+    ===================================================== */
+
+    function showWrongAnswers(
+        answers
+    ) {
+
+        wrongAnswers.innerHTML = "";
+
+
+        const wrong =
+            document.createElement("div");
+
+
+        wrong.innerHTML =
+            "<h3 style='margin-top:25px;'>📋 مراجعة الإجابات</h3>";
+
+
+        questions.forEach(
+            function (question, index) {
+
+                const userAnswer =
+                    answers[index];
+
+
+                if (
+                    userAnswer ===
+                    question.answer
+                ) {
+
+                    return;
+                }
+
+
+                const box =
+                    document.createElement("div");
+
+
+                box.className =
+                    "wrong-answer";
+
+
+                const userText =
+                    userAnswer === null
+                        ? "لم تتم الإجابة"
+                        : question.options[userAnswer];
+
+
+                const correctText =
+                    question.options[
+                        question.answer
+                    ];
+
+
+                box.innerHTML = `
+
+                    <strong>
+                        السؤال ${index + 1}
+                    </strong>
+
+                    <p>
+                        ${question.question}
+                    </p>
+
+                    <p>
+                        ❌ إجابتك:
+                        ${userText}
+                    </p>
+
+                    <p>
+                        ✅ الإجابة الصحيحة:
+                        ${correctText}
+                    </p>
+
+                `;
+
+
+                wrong.appendChild(
+                    box
+                );
+
+            }
+        );
+
+
+        wrongAnswers.appendChild(
+            wrong
+        );
+
+    }
+
+
+    /* =====================================================
+       PREVENT REFRESH / BACK DURING EXAM
+    ===================================================== */
+
+    window.addEventListener(
+        "beforeunload",
+        function (event) {
+
+            if (
+                examStarted &&
+                !examFinished
+            ) {
+
+                event.preventDefault();
+
+                event.returnValue = "";
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       PREVENT ENTER FROM SUBMITTING FORM
+    ===================================================== */
+
+    examForm.addEventListener(
+        "keydown",
+        function (event) {
+
+            if (
+                event.key === "Enter"
+            ) {
+
+                event.preventDefault();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       CHECK IF EXAM WAS ALREADY COMPLETED
+    ===================================================== */
+
+    async function checkPreviousExam() {
+
+        const user =
+            auth.currentUser;
+
+
+        if (!user) {
+            return;
+        }
+
+
+        try {
+
+            const snapshot =
+                await getDoc(
+                    doc(
+                        db,
+                        "users",
+                        user.uid
+                    )
+                );
+
+
+            if (
+                snapshot.exists()
+            ) {
+
+                const data =
+                    snapshot.data();
+
+
+                if (
+                    data.finalExamCompleted === true
+                ) {
+
+                    studentSetup.innerHTML = `
+
+                        <div
+                            style="
+                                text-align:center;
+                                padding:15px;
+                            "
+                        >
+
+                            <div
+                                style="
+                                    font-size:4rem;
+                                    margin-bottom:15px;
+                                "
+                            >
+                                🔒
+                            </div>
+
+                            <h2>
+                                تم دخول الامتحان بالفعل
+                            </h2>
+
+                            <p
+                                style="
+                                    color:var(--text-secondary);
+                                    margin:15px 0;
+                                "
+                            >
+                                لا يمكنك إعادة الامتحان النهائي مرة أخرى.
+                            </p>
+
+                            <p>
+                                الطالب:
+                                <strong>
+                                    ${data.finalExamStudentName || "الطالب"}
+                                </strong>
+                            </p>
+
+                            <p
+                                style="
+                                    margin-top:10px;
+                                    color:var(--primary);
+                                    font-size:1.5rem;
+                                    font-weight:900;
+                                "
+                            >
+                                النتيجة:
+                                ${data.finalExamScore ?? 0}%
+                            </p>
+
+                            <a
+                                href="index.html"
+                                class="btn"
+                                style="
+                                    margin-top:20px;
+                                "
+                            >
+                                🏠 العودة للرئيسية
+                            </a>
+
+                        </div>
+
+                    `;
+
+                }
+
+            }
+
+        } catch (error) {
+
+            console.error(
+                "Check Exam Error:",
+                error
+            );
+
+        }
+
+    }
+
+
+    /* =====================================================
+       WAIT FOR AUTH THEN CHECK EXAM
+    ===================================================== */
+
+    onAuthStateChanged(
+        auth,
+        function (user) {
+
+            if (user) {
+
+                checkPreviousExam();
+
+            }
+
+        }
+    );
+
+
+    /* =====================================================
+       CONSOLE
+    ===================================================== */
+
+    console.log(
+        "🎓 HTML Master Academy Final Exam Loaded"
+    );
+
+    console.log(
+        "⏱️ Timer: 25 Minutes"
+    );
+
+    console.log(
+        "🌙 Dark / ☀️ Light Mode Ready"
+    );
+
+</script>
+
+
+</body>
+
+</html>
